@@ -61,15 +61,19 @@ engines. Only do this if you are comfortable with the contact names being
 public. (The pages carry `noindex`, which discourages but does not prevent
 indexing.)
 
+Published at **https://humanbeing42.github.io/msv-oem/** from
+`https://github.com/humanbeing42/msv-oem` (Settings → Pages → Deploy from a
+branch → `main` / `/docs`).
+
+To update the live site after editing markdown in `content/`:
+
 ```bash
-git init && git add . && git commit -m "Markdown viewer"
-git branch -M main
-git remote add origin https://github.com/<user>/<repo>.git
-git push -u origin main
+npm run build
+git add -A && git commit -m "update" && git push
 ```
 
-Then **Settings → Pages → Deploy from a branch → `main` / `/docs`**. Live at
-`https://<user>.github.io/<repo>/` in a minute or two.
+The site is unlisted, not protected: every page carries a `noindex` meta tag and
+`docs/robots.txt` disallows crawlers, but anyone with the URL can read it.
 
 Pages from a *private* repository requires a paid GitHub plan. If you need a
 private link rather than a private file, Netlify or Cloudflare Pages with
