@@ -364,6 +364,8 @@ function navFor(currentHref, currentSection) {
 fs.rmSync(OUT, { recursive: true, force: true, maxRetries: 8, retryDelay: 120 });
 mkdir(OUT);
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+// unlisted: keep the site out of search engines (every page also carries a noindex meta tag)
+fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 
 function buildAll() {
   // contents page
