@@ -1,0 +1,1293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero VIDA — Problem Ownership Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 9 — Hero VIDA Problem-Ownership Map</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html" class="on">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Hero VIDA · Research appendix</p>
+        <h1>Task 9 — Hero VIDA Problem-Ownership Map</h1>
+        <p class="src">Hero_VIDA_Problem_Ownership_Map.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">68 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Purpose:</strong> Identify the functions and people inside Hero MotoCorp / VIDA most likely to own the charging-infrastructure problem diagnosed in Tasks 7–8.<br><strong>Lens:</strong> External candidate using public information.<br><strong>Important:</strong> This is an ownership map, not yet the final contact shortlist. Task 10 will build the 4–6 person longlist; Tasks 11–12 will validate and rank the final primary + alternate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-problem-we-are-mapping-ownership-for">
+        <summary><span class="chev"></span><h2>1. Problem We Are Mapping Ownership For</h2></summary>
+        <div class="secbody prose"><p>Our working VIDA partnership hypothesis is:</p>
+<blockquote>
+<p><strong>Massive should complement VIDA&#39;s existing Ather/LECCS fast-charging ecosystem by helping execute community charging, fixed-battery home/parking installation and selected dealer/service O&amp;M in a defined geography such as Lucknow or NCR.</strong></p>
+</blockquote>
+<p>The internal ownership question is:</p>
+<blockquote>
+<p><strong>Who inside Hero/VIDA is accountable for extending charging beyond the public fast-charging backbone into the customer&#39;s property, parking location, dealer/service network and day-to-day charger operations?</strong></p>
+</blockquote>
+<p>The likely ownership chain spans:</p>
+<ol>
+<li><strong>Emerging Mobility Business — commercial outcome</strong></li>
+<li><strong>Customer Success / Aftersales — customer installation and service experience</strong></li>
+<li><strong>Charging Infrastructure O&amp;M — charger uptime and field operations</strong></li>
+<li><strong>Charging Infrastructure / Technical — hardware and LECCS execution</strong></li>
+<li><strong>Product / Engineering — vehicle-side charging compatibility</strong></li>
+<li><strong>Network / Dealer Development — dealer/service physical rollout</strong></li>
+<li><strong>Procurement — vendor qualification and commercial contracting</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-primary-business-owner">
+        <summary><span class="chev"></span><h2>2. Primary Business Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-nandakumar">
+        <summary><span class="chev"></span><h2>Kausalya Nandakumar</h2></summary>
+        <div class="secbody prose"><p><strong>Chief Business Officer — Emerging Mobility Business Unit, Hero MotoCorp</strong></p>
+<p><strong>Ownership confidence: Very High</strong></p>
+<p>Hero MotoCorp&#39;s current 2026 official communications identify Kausalya Nandakumar as the Chief Business Officer of the Emerging Mobility Business Unit, which includes VIDA.</p>
+<p>She is publicly representing VIDA on:</p>
+<ul>
+<li>business growth;</li>
+<li>product expansion;</li>
+<li>global market entry;</li>
+<li>charging-infrastructure initiatives;</li>
+<li>ecosystem development.</li>
+</ul>
+<p>Hero&#39;s February 2026 earnings call also identifies her as the EV Business Chief Business Officer.</p>
+<h3>What she likely owns</h3>
+<ul>
+<li>VIDA business performance;</li>
+<li>EV growth strategy;</li>
+<li>product-market expansion;</li>
+<li>ecosystem partnerships;</li>
+<li>charging strategy at the business level;</li>
+<li>prioritisation of customer infrastructure initiatives;</li>
+<li>allocation of attention/resources across VIDA.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Highest strategic relevance.</strong></p>
+<p>If our thesis is:</p>
+<blockquote>
+<p>&quot;VIDA needs a complementary physical execution layer around Ather/LECCS,&quot;</p>
+</blockquote>
+<p>Kausalya is the clearest senior business owner of whether that problem matters.</p>
+<h3>Working role</h3>
+<p><strong>Primary business sponsor / senior decision-maker.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-customer-success-aftersales-owner">
+        <summary><span class="chev"></span><h2>3. Customer Success / Aftersales Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="ashutosh-dugal">
+        <summary><span class="chev"></span><h2>Ashutosh Dugal</h2></summary>
+        <div class="secbody prose"><p><strong>Head — Customer Success, VIDA / Hero MotoCorp</strong></p>
+<p><strong>Ownership confidence: High</strong><br><strong>Current-role confidence: High</strong></p>
+<p>Current May 2026 industry reporting identifies Ashutosh Dugal as having joined Hero MotoCorp to lead the customer-success function for VIDA.</p>
+<p>His background covers:</p>
+<ul>
+<li>aftersales;</li>
+<li>service operations;</li>
+<li>customer support;</li>
+<li>network management.</li>
+</ul>
+<h3>Why he matters to our exact hypothesis</h3>
+<p>Our two strongest VIDA gaps are:</p>
+<ol>
+<li>fixed-battery home/parking installation;</li>
+<li>community charging close to where the customer lives.</li>
+</ol>
+<p>Both create customer-experience consequences:</p>
+<ul>
+<li>installation delay;</li>
+<li>RWA friction;</li>
+<li>unsafe electrical setup;</li>
+<li>failed charging;</li>
+<li>service escalation;</li>
+<li>ownership dissatisfaction.</li>
+</ul>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>post-purchase customer journey;</li>
+<li>aftersales;</li>
+<li>service quality;</li>
+<li>customer escalations;</li>
+<li>installation/service experience;</li>
+<li>dealer/service support.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High.</strong></p>
+<p>For a home-installation pilot, Ashutosh may be closer to the actual pain than a broad strategy executive.</p>
+<h3>Working role</h3>
+<p><strong>Primary operational owner for customer/home-charging execution.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-charging-infrastructure-o-m-owner">
+        <summary><span class="chev"></span><h2>4. Charging Infrastructure O&amp;M Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>VIDA Charging Infrastructure — Operations &amp; Maintenance</strong></h3>
+<p>This is the most directly relevant charging-specific operational function surfaced in public research.</p>
+</div>
+      </details>
+      <details class="sec" id="publicly-surfaced-person">
+        <summary><span class="chev"></span><h2>Publicly surfaced person</h2></summary>
+        <div class="secbody prose"><h3><strong>Ajay Kumar Soni</strong></h3>
+<p><strong>Operation &amp; Maintenance Manager — Charging Infrastructure, Hero MotoCorp / VIDA</strong></p>
+<p><strong>Ownership confidence: High for function</strong><br><strong>Current-role confidence: Medium–High</strong></p>
+<p>Ajay Kumar Soni&#39;s current public professional profile states that he took responsibility for operations and maintenance of VIDA&#39;s charging infrastructure.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>charger uptime;</li>
+<li>maintenance;</li>
+<li>field operations;</li>
+<li>fault response;</li>
+<li>preventive maintenance;</li>
+<li>station availability;</li>
+<li>charging-network operating performance.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High for:</strong></p>
+<ul>
+<li>community-charger O&M;</li>
+<li>dealer charger O&M;</li>
+<li>supplemental public LECCS sites;</li>
+<li>SLA discussions;</li>
+<li>field-service integration.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Direct operational gatekeeper for the charging-infrastructure layer.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-charging-infrastructure-technical-deployment-function">
+        <summary><span class="chev"></span><h2>5. Charging Infrastructure Technical / Deployment Function</h2></summary>
+        <div class="secbody prose"><p>Public research also surfaces a broader VIDA charging-infrastructure team.</p>
+</div>
+      </details>
+      <details class="sec" id="publicly-surfaced-people">
+        <summary><span class="chev"></span><h2>Publicly surfaced people</h2></summary>
+        <div class="secbody prose"><h3><strong>Suneel Kumar</strong></h3>
+<p><strong>Manager — EV Charging Infrastructure, Hero MotoCorp</strong></p>
+<p><strong>Confidence: Medium</strong></p>
+<p>Professional organisation data associates him with Hero MotoCorp&#39;s EV charging-infrastructure function.</p>
+<h3><strong>Mayank Sinha</strong></h3>
+<p><strong>Technical Expert — EV Charging Infrastructure, Hero MotoCorp</strong></p>
+<p><strong>Confidence: Medium</strong></p>
+<p>Professional organisation data describes his work around:</p>
+<ul>
+<li>fast chargers;</li>
+<li>charging ecosystem;</li>
+<li>implementation of the light-EV DC charging standard.</li>
+</ul>
+<h3>Why this function matters</h3>
+<p>Massive&#39;s proposition cannot move forward only through business approval.</p>
+<p>Someone must validate:</p>
+<ul>
+<li>LECCS / Type 7 compatibility;</li>
+<li>charger power;</li>
+<li>communication;</li>
+<li>hardware standards;</li>
+<li>safety/certification;</li>
+<li>charger approval;</li>
+<li>backend requirements.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High technically.</strong></p>
+<h3>Working role</h3>
+<p><strong>Technical/deployment gatekeepers.</strong></p>
+<h3>Caveat</h3>
+<p>These titles should be revalidated through a stronger primary source before appearing in the final assignment.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-product-vehicle-engineering-owner">
+        <summary><span class="chev"></span><h2>6. Product / Vehicle Engineering Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>EV Product / Vehicle Engineering</strong></h3>
+<p>This function should own:</p>
+<ul>
+<li>fixed-battery vehicle charging interface;</li>
+<li>removable vs fixed charging architecture;</li>
+<li>charger compatibility;</li>
+<li>vehicle-side communication;</li>
+<li>warranty implications;</li>
+<li>future product charging requirements.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet confidently identified at the right operating level.</strong></p>
+<p>Hero&#39;s senior technology leadership exists above the programme, but for our contact strategy we should avoid jumping directly to a corporate CTO unless necessary.</p>
+<h3>Why this matters</h3>
+<p>For the new fixed-battery VX2 architecture, Massive must understand:</p>
+<ul>
+<li>approved AC charging setup;</li>
+<li>fast-charging interface;</li>
+<li>connector;</li>
+<li>safety requirements;</li>
+<li>whether third-party installation affects warranty.</li>
+</ul>
+<h3>Task 10 requirement</h3>
+<p>Find a current person in:</p>
+<ul>
+<li>VIDA Product;</li>
+<li>EV Product Engineering;</li>
+<li>EV Charging Engineering;</li>
+<li>Electrical / E&E;</li>
+<li>Emerging Mobility Product.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-network-dealer-development-owner">
+        <summary><span class="chev"></span><h2>7. Network / Dealer Development Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>VIDA Network / Dealer Development</strong></h3>
+<p>VIDA operates through a large and growing physical network.</p>
+<p>Current public ecosystem material references:</p>
+<ul>
+<li>hundreds of dealers;</li>
+<li>700+ service stations;</li>
+<li>400+ cities / customer touchpoints.</li>
+</ul>
+<p>For our hypothesis this function matters because:</p>
+<ul>
+<li>dealer chargers;</li>
+<li>service charging;</li>
+<li>home-installation referrals;</li>
+<li>local customer handoff</li>
+</ul>
+<p>may be controlled through the dealer network.</p>
+<h3>Current named owner</h3>
+<p><strong>Not yet confidently identified from strong public evidence.</strong></p>
+<h3>Why it matters</h3>
+<p>If Massive becomes:</p>
+<ul>
+<li>approved home installer;</li>
+<li>dealer charging vendor;</li>
+<li>regional O&amp;M provider;</li>
+</ul>
+<p>network/dealer leadership will likely influence rollout.</p>
+<h3>Task 10 requirement</h3>
+<p>Search for:</p>
+<ul>
+<li>VIDA Network Development;</li>
+<li>Dealer Development — Emerging Mobility;</li>
+<li>EV Sales &amp; Network;</li>
+<li>Channel Development — VIDA.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-community-charging-ownership">
+        <summary><span class="chev"></span><h2>8. Community Charging Ownership</h2></summary>
+        <div class="secbody prose"><p>Community charging sits between several functions.</p>
+<p>It is not purely:</p>
+<ul>
+<li>product;</li>
+<li>service;</li>
+<li>charging network;</li>
+<li>property.</li>
+</ul>
+<p>A community charging programme requires:</p>
+<h3>Business</h3>
+<ul>
+<li>Kausalya / Emerging Mobility.</li>
+</ul>
+<h3>Charging infrastructure</h3>
+<ul>
+<li>charger deployment + O&amp;M team.</li>
+</ul>
+<h3>Customer Success</h3>
+<ul>
+<li>customer demand and experience.</li>
+</ul>
+<h3>Property / Site acquisition</h3>
+<ul>
+<li>potential infrastructure/site partnerships.</li>
+</ul>
+<h3>Network</h3>
+<ul>
+<li>dealer/customer referrals.</li>
+</ul>
+<p>Therefore:</p>
+<blockquote>
+<p><strong>Community charging is likely cross-functional rather than owned by one single executive.</strong></p>
+</blockquote>
+<p>For Massive, the most useful initial combination is probably:</p>
+<p><strong>business sponsor + charging-operations owner</strong></p>
+<p>rather than searching for a single &quot;Head of Community Charging.&quot;</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-fixed-battery-home-installation-ownership">
+        <summary><span class="chev"></span><h2>9. Fixed-Battery Home Installation Ownership</h2></summary>
+        <div class="secbody prose"><p>The new fixed-battery architecture creates a different ownership chain.</p>
+</div>
+      </details>
+      <details class="sec" id="customer-side-owner">
+        <summary><span class="chev"></span><h2>Customer-side owner</h2></summary>
+        <div class="secbody prose"><h3>Ashutosh Dugal / Customer Success</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Can the customer actually charge safely where the scooter is parked?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="technical-owner">
+        <summary><span class="chev"></span><h2>Technical owner</h2></summary>
+        <div class="secbody prose"><h3>VIDA Product / Charging Engineering</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;What installation is technically approved?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="network-owner">
+        <summary><span class="chev"></span><h2>Network owner</h2></summary>
+        <div class="secbody prose"><p>Dealer / VIDA retail network</p>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;How is the service offered during the sale/delivery journey?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="business-sponsor">
+        <summary><span class="chev"></span><h2>Business sponsor</h2></summary>
+        <div class="secbody prose"><h3>Kausalya Nandakumar</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Should VIDA build a formal programme around this?&quot;</p>
+</blockquote>
+<p>This is why home charging is not simply a charger-team issue.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-ather-relationship-who-owns-the-strategic-constraint">
+        <summary><span class="chev"></span><h2>10. Ather Relationship — Who Owns the Strategic Constraint?</h2></summary>
+        <div class="secbody prose"><p>Hero&#39;s deep investment in Ather makes Ather part of the strategic context.</p>
+<p>Massive must not position itself as replacing Ather.</p>
+<p>The relevant business ownership therefore sits with senior VIDA leadership.</p>
+<h3>Kausalya Nandakumar</h3>
+<p>Likely closest to:</p>
+<ul>
+<li>ecosystem design;</li>
+<li>partnership positioning;</li>
+<li>commercial complementarity.</li>
+</ul>
+<h3>Corporate Hero leadership</h3>
+<p>May influence:</p>
+<ul>
+<li>strategic investment alignment.</li>
+</ul>
+<h3>Charging team</h3>
+<p>Likely owns:</p>
+<ul>
+<li>practical interoperability.</li>
+</ul>
+<h3>Massive implication</h3>
+<p>The pitch must pass two tests:</p>
+<ol>
+<li><strong>Does it add value beyond Ather?</strong></li>
+<li><strong>Does it preserve LECCS/interoperability?</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-procurement-vendor-qualification">
+        <summary><span class="chev"></span><h2>11. Procurement / Vendor Qualification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Procurement / Strategic Sourcing</strong></h3>
+<p>A partnership that moves beyond a pilot will likely require:</p>
+<ul>
+<li>vendor onboarding;</li>
+<li>charger qualification;</li>
+<li>installation contracts;</li>
+<li>SLA;</li>
+<li>commercial terms;</li>
+<li>warranty/liability;</li>
+<li>deployment capacity;</li>
+<li>pricing.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet identified specifically for VIDA charging.</strong></p>
+<h3>Correct sequence</h3>
+<p>Do not start with procurement.</p>
+<p>Use:</p>
+<p><strong>Business / Customer / Charging Operations</strong>
+→ validate problem</p>
+<p><strong>Technical</strong>
+→ validate solution</p>
+<p><strong>Procurement</strong>
+→ validate supplier</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-ownership-map">
+        <summary><span class="chev"></span><h2>12. Ownership Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Probable Owner</th>
+<th>Why It Matters</th>
+<th>Ownership of Our Problem</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Emerging Mobility Business</strong></td>
+<td><strong>Kausalya Nandakumar</strong></td>
+<td>VIDA P&amp;L, growth, ecosystem strategy</td>
+<td><strong>Primary business owner</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Customer Success</strong></td>
+<td><strong>Ashutosh Dugal</strong></td>
+<td>Home-installation experience, aftersales, service</td>
+<td><strong>Primary operational owner</strong></td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>Charging Infrastructure O&amp;M</strong></td>
+<td><strong>Ajay Kumar Soni</strong></td>
+<td>Charger uptime, field operations, maintenance</td>
+<td><strong>Direct operational gatekeeper</strong></td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>EV Charging Infrastructure</strong></td>
+<td><strong>Suneel Kumar / charging team</strong></td>
+<td>Deployment, infrastructure standards</td>
+<td>Technical/operational stakeholder</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Charging Technical Expert</strong></td>
+<td><strong>Mayank Sinha / charging team</strong></td>
+<td>LECCS, hardware, technical integration</td>
+<td>Technical gatekeeper</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>VIDA Product / Engineering</strong></td>
+<td><strong>TBD</strong></td>
+<td>Fixed-battery vehicle interface, warranty</td>
+<td>Vehicle technical owner</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>VIDA Network / Dealer Development</strong></td>
+<td><strong>TBD</strong></td>
+<td>Dealer rollout, local installation/referral</td>
+<td>Deployment owner</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>Procurement / Sourcing</strong></td>
+<td><strong>TBD</strong></td>
+<td>Vendor approval/contracts</td>
+<td>Later-stage commercial gatekeeper</td>
+<td>Function High / Person Unknown</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-decision-chain-for-a-massive-pilot">
+        <summary><span class="chev"></span><h2>13. Decision Chain for a Massive Pilot</h2></summary>
+        <div class="secbody prose"><p>A realistic VIDA pilot may follow this path.</p>
+</div>
+      </details>
+      <details class="sec" id="step-1-business-relevance">
+        <summary><span class="chev"></span><h2>Step 1 — Business relevance</h2></summary>
+        <div class="secbody prose"><h3>Kausalya Nandakumar</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does community/fixed-battery physical execution matter enough to VIDA&#39;s growth to test a partner?</p>
+</blockquote>
+<p>If no:</p>
+<ul>
+<li>hypothesis weakens.</li>
+</ul>
+<p>If yes:</p>
+<ul>
+<li>define use case.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-2-customer-pain">
+        <summary><span class="chev"></span><h2>Step 2 — Customer pain</h2></summary>
+        <div class="secbody prose"><h3>Ashutosh Dugal</h3>
+<p>Questions:</p>
+<ul>
+<li>Are fixed-battery buyers facing parking/electrical issues?</li>
+<li>Are customers asking for installation help?</li>
+<li>Are RWA/society issues meaningful?</li>
+<li>Would a formal installer improve the ownership journey?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-3-charging-operations">
+        <summary><span class="chev"></span><h2>Step 3 — Charging operations</h2></summary>
+        <div class="secbody prose"><h3>Ajay Kumar Soni / charging-infrastructure team</h3>
+<p>Questions:</p>
+<ul>
+<li>How are community chargers deployed today?</li>
+<li>Who maintains them?</li>
+<li>What uptime/SLA applies?</li>
+<li>Where are O&amp;M gaps?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-4-technical-validation">
+        <summary><span class="chev"></span><h2>Step 4 — Technical validation</h2></summary>
+        <div class="secbody prose"><h3>Charging / Product Engineering</h3>
+<p>Questions:</p>
+<ul>
+<li>Is Massive Type 7/LECCS hardware compatible?</li>
+<li>What standards/certification apply?</li>
+<li>What backend/authentication is required?</li>
+<li>Does home installation affect warranty?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-5-dealer-network-rollout">
+        <summary><span class="chev"></span><h2>Step 5 — Dealer / network rollout</h2></summary>
+        <div class="secbody prose"><h3>VIDA Network</h3>
+<p>Questions:</p>
+<ul>
+<li>How does dealer referral work?</li>
+<li>Can Massive be embedded into the delivery journey?</li>
+<li>Which cities should pilot?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-6-vendor-onboarding">
+        <summary><span class="chev"></span><h2>Step 6 — Vendor onboarding</h2></summary>
+        <div class="secbody prose"><h3>Procurement</h3>
+<p>Questions:</p>
+<ul>
+<li>qualification;</li>
+<li>price;</li>
+<li>capacity;</li>
+<li>contract;</li>
+<li>SLA.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-primary-owner-vs-gatekeepers">
+        <summary><span class="chev"></span><h2>14. Primary Owner vs Gatekeepers</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-business-owner">
+        <summary><span class="chev"></span><h2>Primary business owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Kausalya Nandakumar</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Should VIDA invest attention in this partnership?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="customer-operational-owner">
+        <summary><span class="chev"></span><h2>Customer / operational owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Ashutosh Dugal</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Does this solve a real rider problem?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="charging-o-m-owner">
+        <summary><span class="chev"></span><h2>Charging O&amp;M owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Ajay Kumar Soni</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Can this infrastructure be operated reliably?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="technical-gatekeeper">
+        <summary><span class="chev"></span><h2>Technical gatekeeper</h2></summary>
+        <div class="secbody prose"><h3><strong>VIDA charging/product engineering</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Is the hardware technically acceptable?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="network-gatekeeper">
+        <summary><span class="chev"></span><h2>Network gatekeeper</h2></summary>
+        <div class="secbody prose"><h3><strong>VIDA dealer/network function</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Can this be rolled out through dealers and cities?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-who-is-most-likely-to-feel-the-pain-internally">
+        <summary><span class="chev"></span><h2>15. Who Is Most Likely to Feel the Pain Internally?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="fixed-battery-installation">
+        <summary><span class="chev"></span><h2>Fixed-battery installation</h2></summary>
+        <div class="secbody prose"><p>Most likely internal pain:</p>
+<ul>
+<li>Customer Success;</li>
+<li>dealer/network;</li>
+<li>business.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="community-charging">
+        <summary><span class="chev"></span><h2>Community charging</h2></summary>
+        <div class="secbody prose"><p>Most likely internal pain:</p>
+<ul>
+<li>charging infrastructure;</li>
+<li>customer success;</li>
+<li>business.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer-charging-o-m">
+        <summary><span class="chev"></span><h2>Dealer charging/O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Most likely internal pain:</p>
+<ul>
+<li>charging O&M;</li>
+<li>network;</li>
+<li>customer success.</li>
+</ul>
+<p>This means the contact strategy should not rely on only one senior executive.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-people-we-should-not-prioritise-yet">
+        <summary><span class="chev"></span><h2>16. People We Should Not Prioritise Yet</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="brand-marketing">
+        <summary><span class="chev"></span><h2>Brand / Marketing</h2></summary>
+        <div class="secbody prose"><p>VIDA marketing is highly active, but our proposition is infrastructure execution, not campaign activation.</p>
+</div>
+      </details>
+      <details class="sec" id="corporate-sustainability">
+        <summary><span class="chev"></span><h2>Corporate sustainability</h2></summary>
+        <div class="secbody prose"><p>Relevant to the narrative, not operational ownership.</p>
+</div>
+      </details>
+      <details class="sec" id="ather-leadership">
+        <summary><span class="chev"></span><h2>Ather leadership</h2></summary>
+        <div class="secbody prose"><p>Ather is strategically important, but the assignment asks who to contact inside Hero/VIDA.</p>
+</div>
+      </details>
+      <details class="sec" id="hero-ice-sales-leadership">
+        <summary><span class="chev"></span><h2>Hero ICE sales leadership</h2></summary>
+        <div class="secbody prose"><p>The broader Hero network may support VIDA, but our first conversation should remain within Emerging Mobility / VIDA.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-most-important-ownership-insight">
+        <summary><span class="chev"></span><h2>17. Most Important Ownership Insight</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>VIDA is the first OEM in our list where a dedicated charging-infrastructure operations function is publicly visible and directly relevant to Massive.</strong></p>
+</blockquote>
+<p>This matters.</p>
+<p>The contact chain is more explicit than River&#39;s:</p>
+<p><strong>Kausalya</strong>
+→ business strategy</p>
+<p><strong>Ashutosh</strong>
+→ customer success / aftersales</p>
+<p><strong>Ajay / charging team</strong>
+→ physical charging operations</p>
+<p><strong>technical charging/product team</strong>
+→ interoperability</p>
+<p>This gives us a potentially strong Task 10 longlist.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-working-contact-priority-by-function">
+        <summary><span class="chev"></span><h2>18. Working Contact Priority by Function</h2></summary>
+        <div class="secbody prose"><p>This is not yet the final person ranking.</p>
+</div>
+      </details>
+      <details class="sec" id="tier-1-must-reach">
+        <summary><span class="chev"></span><h2>Tier 1 — Must reach</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Emerging Mobility Business</strong></li>
+<li><strong>Customer Success</strong></li>
+<li><strong>Charging Infrastructure / O&amp;M</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-2-technical-rollout">
+        <summary><span class="chev"></span><h2>Tier 2 — Technical / rollout</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li><strong>Charging Technical / Engineering</strong></li>
+<li><strong>VIDA Product Engineering</strong></li>
+<li><strong>Network / Dealer Development</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-3-later-stage">
+        <summary><span class="chev"></span><h2>Tier 3 — Later-stage</h2></summary>
+        <div class="secbody prose"><ol start="7">
+<li><strong>Procurement / Sourcing</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-what-task-10-must-find">
+        <summary><span class="chev"></span><h2>19. What Task 10 Must Find</h2></summary>
+        <div class="secbody prose"><p>Strong current candidates already surfaced:</p>
+<ol>
+<li><strong>Kausalya Nandakumar — CBO, Emerging Mobility</strong></li>
+<li><strong>Ashutosh Dugal — Head, Customer Success</strong></li>
+<li><strong>Ajay Kumar Soni — O&amp;M Manager, Charging Infrastructure</strong></li>
+<li><strong>Suneel Kumar — Manager, EV Charging Infrastructure</strong> — revalidate</li>
+<li><strong>Mayank Sinha — Technical Expert, EV Charging Infrastructure</strong> — revalidate</li>
+</ol>
+<p>Task 10 should additionally identify:</p>
+<ul>
+<li>the current <strong>VIDA Network / Dealer Development leader</strong>;</li>
+<li>the current <strong>VIDA Product / Charging Engineering leader</strong>;</li>
+<li>potentially the person who owns <strong>community-charging rollout/site acquisition</strong>.</li>
+</ul>
+<p>The goal is a 4–6 person longlist covering:</p>
+<blockquote>
+<p><strong>business → customer → charging ops → technical → network</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-confidence-classification">
+        <summary><span class="chev"></span><h2>20. Confidence Classification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="high-confidence-current">
+        <summary><span class="chev"></span><h2>High-confidence current</h2></summary>
+        <div class="secbody prose"><h3>Kausalya Nandakumar</h3>
+<p>Confirmed by current 2026 official Hero communications.</p>
+<h3>Ashutosh Dugal</h3>
+<p>Confirmed through multiple current May 2026 industry reports and current professional profile.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="medium-high-confidence">
+        <summary><span class="chev"></span><h2>Medium–High confidence</h2></summary>
+        <div class="secbody prose"><h3>Ajay Kumar Soni</h3>
+<p>Current professional profile explicitly identifies VIDA charging-infrastructure O&amp;M responsibility.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="medium-confidence">
+        <summary><span class="chev"></span><h2>Medium confidence</h2></summary>
+        <div class="secbody prose"><h3>Suneel Kumar</h3>
+<p>Professional organisation data identifies EV Charging Infrastructure Manager; primary-source validation needed.</p>
+<h3>Mayank Sinha</h3>
+<p>Professional organisation data identifies technical EV charging-infrastructure role and LEV DC standards work; primary-source validation needed.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-final-vida-ownership-diagnosis">
+        <summary><span class="chev"></span><h2>21. Final VIDA Ownership Diagnosis</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-business-owner-x">
+        <summary><span class="chev"></span><h2>Primary business owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Kausalya Nandakumar</strong></h3>
+<p><strong>Chief Business Officer — Emerging Mobility Business Unit</strong></p>
+<p>Best fit for:</p>
+<ul>
+<li>partnership strategy;</li>
+<li>ecosystem alignment;</li>
+<li>commercial sponsorship.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="primary-operational-customer-owner">
+        <summary><span class="chev"></span><h2>Primary operational/customer owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Ashutosh Dugal</strong></h3>
+<p><strong>Head — Customer Success</strong></p>
+<p>Best fit for:</p>
+<ul>
+<li>fixed-battery home installation;</li>
+<li>aftersales;</li>
+<li>customer journey;</li>
+<li>service escalation.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="charging-operations-owner">
+        <summary><span class="chev"></span><h2>Charging operations owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Ajay Kumar Soni</strong></h3>
+<p><strong>O&amp;M Manager — Charging Infrastructure</strong></p>
+<p>Best fit for:</p>
+<ul>
+<li>community/public charger operations;</li>
+<li>uptime;</li>
+<li>O&M;</li>
+<li>SLA.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="technical-charging-owner">
+        <summary><span class="chev"></span><h2>Technical charging owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Charging Infrastructure / Engineering team</strong></h3>
+<p>Working surfaced names:</p>
+<ul>
+<li>Suneel Kumar;</li>
+<li>Mayank Sinha.</li>
+</ul>
+<p>Best fit for:</p>
+<ul>
+<li>LECCS;</li>
+<li>charger approval;</li>
+<li>integration;</li>
+<li>technical standards.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="network-owner-x">
+        <summary><span class="chev"></span><h2>Network owner</h2></summary>
+        <div class="secbody prose"><h3><strong>TBD</strong></h3>
+<p>Still required for:</p>
+<ul>
+<li>dealer rollout;</li>
+<li>city implementation;</li>
+<li>installation referral.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-task-9-conclusion">
+        <summary><span class="chev"></span><h2>22. Task 9 Conclusion</h2></summary>
+        <div class="secbody prose"><p><strong>VIDA problem ownership identified: YES</strong></p>
+<h3>Highest-confidence organisational conclusion</h3>
+<blockquote>
+<p><strong>The correct doorway is Emerging Mobility leadership, but the strongest operational validation should come from Customer Success and the dedicated Charging Infrastructure team.</strong></p>
+</blockquote>
+<p>This makes VIDA structurally different from the first two OEMs:</p>
+<ul>
+<li><strong>TVS:</strong> Commercial Mobility business first.</li>
+<li><strong>River:</strong> Dealer Development / Customer Experience first.</li>
+<li><strong>VIDA:</strong> EV Business + Customer Success + Charging Infrastructure.</li>
+</ul>
+<h3>Main unresolved question for Task 10</h3>
+<blockquote>
+<p><strong>Who owns VIDA network/dealer rollout and who is the senior technical owner above the charging-infrastructure managers?</strong></p>
+</blockquote>
+<p>Those are the two missing pieces needed before ranking the final contacts.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-source-register">
+        <summary><span class="chev"></span><h2>23. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-official">
+        <summary><span class="chev"></span><h2>Primary / Official</h2></summary>
+        <div class="secbody prose"><ol>
+<li><p><strong>Hero MotoCorp — VIDA Nepal launch, 26 July 2026</strong><br>Confirms Kausalya Nandakumar as Chief Business Officer, Emerging Mobility Business Unit.<br><a href="https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/july-pdf%27s/Press_Release_VIDA_Marks_its_Global_Debut_with_Entry_into_Nepal.pdf">https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/july-pdf%27s/Press_Release_VIDA_Marks_its_Global_Debut_with_Entry_into_Nepal.pdf</a></p>
+</li>
+<li><p><strong>Hero MotoCorp Q3 FY26 earnings-call transcript, February 2026</strong><br>Identifies Kausalya Nandakumar as EV Business Chief Business Officer.<br><a href="https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/annual-report/call-transcripts/2025-2026/Transcript12022026.pdf">https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/annual-report/call-transcripts/2025-2026/Transcript12022026.pdf</a></p>
+</li>
+<li><p><strong>VIDA — charging ecosystem</strong><br>Public charging, service and dealer ecosystem context.<br><a href="https://www.vidaworld.com/blogs/ecosystem.html">https://www.vidaworld.com/blogs/ecosystem.html</a></p>
+</li>
+<li><p><strong>VIDA — Community Chargers</strong><br>Confirms community charging as a deliberate ecosystem use case.<br><a href="https://www.vidaworld.com/blogs/community-chargers-how-they-work.html">https://www.vidaworld.com/blogs/community-chargers-how-they-work.html</a></p>
+</li>
+<li><p><strong>VIDA — Fast Charging Network</strong><br>Public fast-charging and community-charging context.<br><a href="https://www.vidaworld.com/blogs/indias-largest-fast-charging-network.html">https://www.vidaworld.com/blogs/indias-largest-fast-charging-network.html</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="strong-current-secondary-sources">
+        <summary><span class="chev"></span><h2>Strong Current Secondary Sources</h2></summary>
+        <div class="secbody prose"><ol start="6">
+<li><p><strong>Autocar Professional — Ashutosh Dugal joins VIDA, 21 May 2026</strong><br>Identifies him as leader of Customer Success.<br><a href="https://www.autocarpro.in/news/ashutosh-dugal-joins-hero-motocorps-vida-to-lead-customer-success-function-132719">https://www.autocarpro.in/news/ashutosh-dugal-joins-hero-motocorps-vida-to-lead-customer-success-function-132719</a></p>
+</li>
+<li><p><strong>Autoguide India — Ashutosh Dugal appointment, 22 May 2026</strong><br>Additional current confirmation.<br><a href="https://www.autoguideindia.com/people/new-appointments/ashutosh-dugal-joins-vida-customer-success-head/">https://www.autoguideindia.com/people/new-appointments/ashutosh-dugal-joins-vida-customer-success-head/</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="professional-organisational-sources-revalidate-before-final-">
+        <summary><span class="chev"></span><h2>Professional / Organisational Sources — Revalidate Before Final Submission</h2></summary>
+        <div class="secbody prose"><ol start="8">
+<li><p><strong>Ajay Kumar Soni — LinkedIn</strong><br>Publicly identifies role as Operation &amp; Maintenance Manager for VIDA charging infrastructure.<br><a href="https://in.linkedin.com/in/ajay-kumar-soni-20905539">https://in.linkedin.com/in/ajay-kumar-soni-20905539</a></p>
+</li>
+<li><p><strong>Suneel Kumar — The Org</strong><br>Identifies Manager — EV Charging Infrastructure, Hero MotoCorp.<br><a href="https://theorg.com/org/hero-motocorp-ltd/org-chart/suneel-kumar">https://theorg.com/org/hero-motocorp-ltd/org-chart/suneel-kumar</a></p>
+</li>
+<li><p><strong>Mayank Sinha — The Org</strong><br>Identifies Technical Expert — EV Charging Infrastructure, including fast charger / light-EV DC standard work.<br><a href="https://theorg.com/org/hero-motocorp-ltd/org-chart/mayank-sinha">https://theorg.com/org/hero-motocorp-ltd/org-chart/mayank-sinha</a></p>
+</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

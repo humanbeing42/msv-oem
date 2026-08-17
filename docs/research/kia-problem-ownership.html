@@ -1,0 +1,1427 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kia India — Problem Ownership Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 9 — Kia India Problem-Ownership Map</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html" class="on">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Kia India · Research appendix</p>
+        <h1>Task 9 — Kia India Problem-Ownership Map</h1>
+        <p class="src">Kia_India_Problem_Ownership_Map.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">71 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Purpose:</strong> Identify the functions and people inside Kia India most likely to own the physical EV-infrastructure problem diagnosed in Tasks 7–8.<br><strong>Lens:</strong> External candidate using public information.<br><strong>Important:</strong> This is an ownership map, not yet the final contact shortlist. Task 10 will build the 4–6 person longlist; Tasks 11–12 will validate and rank the final primary + alternate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-problem-we-are-mapping-ownership-for">
+        <summary><span class="chev"></span><h2>1. Problem We Are Mapping Ownership For</h2></summary>
+        <div class="secbody prose"><p>Our working Kia partnership hypothesis is:</p>
+<blockquote>
+<p><strong>Massive should support Kia as a physical EV-infrastructure fulfilment partner for home charging, dealer fast-charger rollout/O&amp;M and selected regional EV-ready execution, while operating underneath—not replacing—K-Charge.</strong></p>
+</blockquote>
+<p>The internal ownership question is:</p>
+<blockquote>
+<p><strong>Who inside Kia owns the partner ecosystem and customer outcomes associated with the physical chargers, installations and service operations underneath K-Charge?</strong></p>
+</blockquote>
+<p>The likely ownership chain spans:</p>
+<ol>
+<li><strong>Sales &amp; Marketing / EV ecosystem partnerships</strong></li>
+<li><strong>Chief Business Office / strategic partnerships</strong></li>
+<li><strong>Sales / dealer and partner ecosystem</strong></li>
+<li><strong>Customer Experience / Aftersales</strong></li>
+<li><strong>EV charging/service-network operations</strong></li>
+<li><strong>Technical / Product / Connected ecosystem</strong></li>
+<li><strong>Procurement / Strategic Sourcing</strong></li>
+<li><strong>MD &amp; CEO — executive sponsorship</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-most-important-organisational-finding">
+        <summary><span class="chev"></span><h2>2. Most Important Organisational Finding</h2></summary>
+        <div class="secbody prose"><p>Kia has already outsourced much of the physical charging layer.</p>
+<p>Its public model states that:</p>
+<ul>
+<li>K-Charge provides the customer-facing discovery/access/payment layer;</li>
+<li>charging is actually delivered by third-party CPOs;</li>
+<li>Kia&#39;s home charger is supplied/installed by an authorised manufacturer/designated partner rather than manufactured by Kia itself.</li>
+</ul>
+<p>Therefore Massive does <strong>not</strong> need to convince Kia to create a supplier category.</p>
+<p>The category already exists.</p>
+<p>The ownership question is instead:</p>
+<blockquote>
+<p><strong>Who chooses, manages and evaluates those physical partners?</strong></p>
+</blockquote>
+<p>Public evidence suggests the answer is split across:</p>
+<ul>
+<li>Sales &amp; Marketing / EV partnerships;</li>
+<li>Customer Experience / Aftersales;</li>
+<li>Sales/dealer network;</li>
+<li>strategic business leadership.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-primary-charging-partnership-owner">
+        <summary><span class="chev"></span><h2>3. Primary Charging-Partnership Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="atul-sood">
+        <summary><span class="chev"></span><h2>Atul Sood</h2></summary>
+        <div class="secbody prose"><p><strong>Senior Vice President — Sales &amp; Marketing, Kia India</strong></p>
+<p><strong>Ownership confidence: Very High for charging partnerships</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>Atul Sood joined Kia India in July 2025 as Senior Vice President — Sales &amp; Marketing.</p>
+<p>Most importantly for our task, he publicly represented Kia in the February 2026 BPCL partnership that expanded K-Charge by more than 3,000 charging points.</p>
+<p>Current August 2026 reporting also quotes him on:</p>
+<ul>
+<li>Kia&#39;s 2030 India growth plan;</li>
+<li>portfolio electrification;</li>
+<li>Tier-3/Tier-4 expansion;</li>
+<li>network growth.</li>
+</ul>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>EV commercial strategy;</li>
+<li>customer-facing charging partnerships;</li>
+<li>K-Charge ecosystem expansion;</li>
+<li>sales/network planning;</li>
+<li>market expansion;</li>
+<li>partner propositions supporting EV adoption.</li>
+</ul>
+<h3>Why he is highly relevant to Massive</h3>
+<p>Our partnership proposal asks Kia to consider:</p>
+<ul>
+<li>another physical infrastructure partner;</li>
+<li>home-charging execution;</li>
+<li>dealer charger/O&amp;M support;</li>
+<li>potentially additional CPO coverage.</li>
+</ul>
+<p>Atul has already represented Kia in exactly the kind of <strong>external charging partnership</strong> we would be proposing.</p>
+<h3>Working role</h3>
+<p><strong>Primary charging-business / partnership owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-senior-business-strategic-partnerships-owner">
+        <summary><span class="chev"></span><h2>4. Senior Business / Strategic Partnerships Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="joonsu-cho">
+        <summary><span class="chev"></span><h2>Joonsu Cho</h2></summary>
+        <div class="secbody prose"><p><strong>Chief Business Officer — Kia India</strong></p>
+<p><strong>Ownership confidence: Very High</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>Important update:</p>
+<p>In July 2025, Joonsu Cho was Kia India&#39;s <strong>Chief Sales Officer</strong> and publicly launched Kia&#39;s integrated EV ecosystem, including:</p>
+<ul>
+<li>K-Charge;</li>
+<li>11,000+ charging points at the time;</li>
+<li>EV-ready workshops;</li>
+<li>dealer fast charging;</li>
+<li>home charging.</li>
+</ul>
+<p>In October 2025, Kia reorganised leadership and appointed him:</p>
+<h3><strong>Chief Business Officer</strong></h3>
+<p>His current CBO remit includes:</p>
+<ul>
+<li>comprehensive business strategy;</li>
+<li>cross-functional leadership;</li>
+<li>strategic partnerships;</li>
+<li>operational excellence;</li>
+<li>production planning/export logistics.</li>
+</ul>
+<h3>Why this matters</h3>
+<p>Joonsu has unusually strong continuity with our problem:</p>
+<ol>
+<li>he publicly launched the EV ecosystem;</li>
+<li>he now holds a broader strategic-business role.</li>
+</ol>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High as senior sponsor.</strong></p>
+<p>He is likely more appropriate for:</p>
+<ul>
+<li>strategic partner approval;</li>
+<li>cross-functional coordination;</li>
+<li>scaling a successful pilot;</li>
+</ul>
+<p>than for day-to-day home installation or charger O&amp;M.</p>
+<h3>Working role</h3>
+<p><strong>Senior strategic sponsor / cross-functional business owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-sales-dealer-partner-ecosystem-owner">
+        <summary><span class="chev"></span><h2>5. Sales / Dealer &amp; Partner Ecosystem Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="sunhack-park">
+        <summary><span class="chev"></span><h2>Sunhack Park</h2></summary>
+        <div class="secbody prose"><p><strong>Chief Sales Officer — Kia India</strong></p>
+<p><strong>Ownership confidence: High</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>Kia appointed Sunhack Park Chief Sales Officer in October 2025.</p>
+<p>His stated mandate includes:</p>
+<ul>
+<li>sales strategy;</li>
+<li>sustainable growth;</li>
+<li>market expansion;</li>
+<li>operational efficiency;</li>
+<li>strengthening Kia&#39;s dealer and partner ecosystem.</li>
+</ul>
+<h3>Why he matters</h3>
+<p>Our partnership involves physical execution through:</p>
+<ul>
+<li>dealerships;</li>
+<li>new cities;</li>
+<li>regional rollout;</li>
+<li>partner operations.</li>
+</ul>
+<p>That is directly adjacent to his remit.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>dealer ecosystem;</li>
+<li>sales network;</li>
+<li>expansion markets;</li>
+<li>partner performance;</li>
+<li>physical customer touchpoints.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High for:</strong></p>
+<ul>
+<li>dealer charger rollout;</li>
+<li>EV-ready city execution;</li>
+<li>new dealer/site charging;</li>
+<li>regional partner deployment.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Primary network/dealer owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-customer-experience-aftersales-owner">
+        <summary><span class="chev"></span><h2>6. Customer Experience / Aftersales Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="bhimsen-gulabani">
+        <summary><span class="chev"></span><h2>Bhimsen Gulabani</h2></summary>
+        <div class="secbody prose"><p><strong>Vice President — Customer Experience, Kia India</strong></p>
+<p><strong>Ownership confidence: Very High</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>Current July 2026 reporting identifies Bhimsen Gulabani as Vice President — Customer Experience.</p>
+<p>He publicly represents Kia&#39;s aftersales/customer-experience agenda across a service network of:</p>
+<ul>
+<li>521 authorised workshops;</li>
+<li>365 cities</li>
+</ul>
+<p>in the July 2026 Ownership Service Camp.</p>
+<h3>Why he matters to our exact hypothesis</h3>
+<p>The strongest Massive entry point is <strong>home charging fulfilment</strong>.</p>
+<p>That creates customer issues such as:</p>
+<ul>
+<li>site-survey delays;</li>
+<li>electrical work;</li>
+<li>apartment/RWA approvals;</li>
+<li>charger installation quality;</li>
+<li>commissioning;</li>
+<li>service escalation.</li>
+</ul>
+<p>Dealer charger downtime also becomes:</p>
+<ul>
+<li>a customer complaint;</li>
+<li>a service issue;</li>
+<li>an ownership-experience problem.</li>
+</ul>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>aftersales;</li>
+<li>customer satisfaction;</li>
+<li>workshop/service standards;</li>
+<li>ownership experience;</li>
+<li>service-network performance;</li>
+<li>customer escalation.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High.</strong></p>
+<p>For:</p>
+<ul>
+<li>home installation;</li>
+<li>dealer charger O&M;</li>
+<li>field-service SLA;</li>
+</ul>
+<p>Bhimsen&#39;s organisation may be one of the most operationally important.</p>
+<h3>Working role</h3>
+<p><strong>Primary customer/aftersales owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-evidence-that-customer-experience-owns-ev-charging-operati">
+        <summary><span class="chev"></span><h2>7. Evidence That Customer Experience Owns EV-Charging Operations</h2></summary>
+        <div class="secbody prose"><p>A current Kia India hiring brief for:</p>
+<h3><strong>Field Service Specialist — Service Network Expansion</strong></h3>
+<p>includes responsibility to:</p>
+<ul>
+<li>track utilisation;</li>
+<li>monitor operational efficiency of EV charging infrastructure.</li>
+</ul>
+<p>This is valuable organisational evidence.</p>
+<p>It suggests that EV charging infrastructure is not managed only as a commercial partnership.</p>
+<p>Parts of its physical performance sit within:</p>
+<blockquote>
+<p><strong>Service Network / Customer Experience operations.</strong></p>
+</blockquote>
+<h3>Implication for Massive</h3>
+<p>For a dealer-O&amp;M or uptime proposition, we should not speak only to:</p>
+<ul>
+<li>sales;</li>
+<li>K-Charge partnerships.</li>
+</ul>
+<p>We should also reach the:</p>
+<ul>
+<li>Customer Experience / Service Network organisation.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-home-charging-ownership">
+        <summary><span class="chev"></span><h2>8. Home-Charging Ownership</h2></summary>
+        <div class="secbody prose"><p>Kia&#39;s public home-charging model states that:</p>
+<ul>
+<li>Kia itself does not manufacture the home charger;</li>
+<li>authorised manufacturer/designated partner conducts site inspection and installation;</li>
+<li>the external manufacturer/service ecosystem supports the physical charger.</li>
+</ul>
+<p>That means home charging likely spans several owners.</p>
+</div>
+      </details>
+      <details class="sec" id="commercial-customer-owner">
+        <summary><span class="chev"></span><h2>Commercial/customer owner</h2></summary>
+        <div class="secbody prose"><h3>Bhimsen Gulabani / Customer Experience</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Was the installation experience good for the customer?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="sales-dealer-owner">
+        <summary><span class="chev"></span><h2>Sales / dealer owner</h2></summary>
+        <div class="secbody prose"><h3>Sunhack Park / Sales organisation</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;How is the home-charging proposition delivered through dealers?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="charging-partnership-commercial-owner">
+        <summary><span class="chev"></span><h2>Charging partnership / commercial owner</h2></summary>
+        <div class="secbody prose"><h3>Atul Sood</h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Which external EV-infrastructure partners support the customer proposition?&quot;</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="procurement">
+        <summary><span class="chev"></span><h2>Procurement</h2></summary>
+        <div class="secbody prose"><p>Closest to:</p>
+<blockquote>
+<p>&quot;Which charger/installer vendors are approved and on what commercial terms?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-dealer-fast-charging-ownership">
+        <summary><span class="chev"></span><h2>9. Dealer Fast-Charging Ownership</h2></summary>
+        <div class="secbody prose"><p>Kia publicly reports:</p>
+<ul>
+<li>100+ dealerships with DC fast chargers;</li>
+<li>60–240 kW charger range;</li>
+<li>267+ EV-ready workshops in current EV material.</li>
+</ul>
+<p>A dealership charger sits across:</p>
+<h3>Sales / Dealer Network</h3>
+<ul>
+<li>location;</li>
+<li>dealer investment;</li>
+<li>rollout.</li>
+</ul>
+<h3>Customer Experience / Service</h3>
+<ul>
+<li>uptime;</li>
+<li>workshop use;</li>
+<li>customer escalation.</li>
+</ul>
+<h3>EV Ecosystem / K-Charge</h3>
+<ul>
+<li>digital visibility;</li>
+<li>charging access;</li>
+<li>Auto Charge.</li>
+</ul>
+<h3>Procurement / Vendor</h3>
+<ul>
+<li>hardware;</li>
+<li>installation;</li>
+<li>O&amp;M contract.</li>
+</ul>
+<h3>Best public owners</h3>
+<ul>
+<li><strong>Sunhack Park</strong> — dealer/partner ecosystem.</li>
+<li><strong>Bhimsen Gulabani</strong> — service/customer operation.</li>
+<li><strong>Atul Sood</strong> — EV charging partnerships/commercial strategy.</li>
+</ul>
+<p>This is a multi-owner problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-k-charge-cpo-partnership-ownership">
+        <summary><span class="chev"></span><h2>10. K-Charge / CPO Partnership Ownership</h2></summary>
+        <div class="secbody prose"><p>The strongest public signal is:</p>
+<h3><strong>Atul Sood</strong></h3>
+<p>He represented Kia in the 2026 BPCL charging-integration MoU.</p>
+<p>That partnership:</p>
+<ul>
+<li>integrated 3,000+ BPCL charging points;</li>
+<li>expanded K-Charge;</li>
+<li>involved external CPO infrastructure.</li>
+</ul>
+<p>This makes Atul the strongest current public candidate for:</p>
+<blockquote>
+<p><strong>external charging/CPO partnership conversations.</strong></p>
+</blockquote>
+<h3>Joonsu Cho</h3>
+<p>Remains strategically relevant because:</p>
+<ul>
+<li>he publicly launched the broader EV ecosystem in 2025;</li>
+<li>he is now CBO with strategic-partnership responsibility.</li>
+</ul>
+<h3>Working conclusion</h3>
+<p>For a <strong>CPO integration pitch</strong>:</p>
+<ol>
+<li>Atul Sood — first business owner.</li>
+<li>Joonsu Cho — strategic sponsor.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-technical-ev-ecosystem-owner">
+        <summary><span class="chev"></span><h2>11. Technical / EV Ecosystem Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>EV Product / Charging / Connected Ecosystem</strong></h3>
+<p>This function must validate:</p>
+<ul>
+<li>Type 2 / CCS2 technical compatibility;</li>
+<li>charger/backend integration;</li>
+<li>OCPP;</li>
+<li>Auto Charge;</li>
+<li>K-Charge APIs;</li>
+<li>home charger requirements;</li>
+<li>cybersecurity;</li>
+<li>charger communication.</li>
+</ul>
+<h3>Current senior named owner</h3>
+<p><strong>Not yet confidently identified from strong public sources.</strong></p>
+<p>Professional-search results surface Kia employees connected to:</p>
+<ul>
+<li>new technology;</li>
+<li>EV ecosystem;</li>
+<li>product management;</li>
+<li>supply chain.</li>
+</ul>
+<p>But evidence is not yet strong enough to assign a definitive senior owner.</p>
+<h3>Task 10 requirement</h3>
+<p>Search specifically for:</p>
+<ul>
+<li>EV Ecosystem Lead;</li>
+<li>Connected Car / MyKia;</li>
+<li>Product Planning — EV;</li>
+<li>EV Infrastructure;</li>
+<li>Charging / New Technology;</li>
+<li>Service Network EV Infrastructure.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-procurement-vendor-qualification-owner">
+        <summary><span class="chev"></span><h2>12. Procurement / Vendor-Qualification Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Procurement / Strategic Sourcing / SCM</strong></h3>
+<p>This function likely controls:</p>
+<ul>
+<li>charger vendor qualification;</li>
+<li>home-charger manufacturer contract;</li>
+<li>installer commercial terms;</li>
+<li>dealer charger sourcing;</li>
+<li>hardware pricing;</li>
+<li>warranty;</li>
+<li>vendor audits.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet reliably identified for this use case.</strong></p>
+<h3>Important</h3>
+<p>Procurement is a gatekeeper, not the best initial problem-discovery owner.</p>
+<p>Correct sequence:</p>
+<p><strong>Business / Sales / CX</strong>
+→ validates need</p>
+<p><strong>Technical</strong>
+→ validates solution</p>
+<p><strong>Procurement</strong>
+→ validates supplier</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-executive-sponsor">
+        <summary><span class="chev"></span><h2>13. Executive Sponsor</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="gwanggu-lee">
+        <summary><span class="chev"></span><h2>Gwanggu Lee</h2></summary>
+        <div class="secbody prose"><p><strong>Managing Director &amp; CEO — Kia India</strong></p>
+<p>Current 2026 public reporting continues to identify Gwanggu Lee as MD &amp; CEO.</p>
+<h3>Why relevant</h3>
+<p>He sits above:</p>
+<ul>
+<li>business growth;</li>
+<li>service network;</li>
+<li>EV expansion;</li>
+<li>investment decisions.</li>
+</ul>
+<h3>But should we call him first?</h3>
+<p><strong>No.</strong></p>
+<p>For our specific infrastructure proposition, there are several closer owners:</p>
+<ul>
+<li>Atul Sood;</li>
+<li>Bhimsen Gulabani;</li>
+<li>Sunhack Park;</li>
+<li>Joonsu Cho.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Executive escalation / top-level sponsor.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-ownership-map">
+        <summary><span class="chev"></span><h2>14. Ownership Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Probable Owner</th>
+<th>Why It Matters</th>
+<th>Ownership of Our Problem</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Charging partnerships / Sales &amp; Marketing</strong></td>
+<td><strong>Atul Sood</strong></td>
+<td>BPCL/K-Charge partnership, EV growth, market expansion</td>
+<td><strong>Primary charging-business owner</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Chief Business Office</strong></td>
+<td><strong>Joonsu Cho</strong></td>
+<td>Strategy, cross-functional partnerships, prior EV ecosystem ownership</td>
+<td>Senior strategic sponsor</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Sales / Dealer &amp; Partner Ecosystem</strong></td>
+<td><strong>Sunhack Park</strong></td>
+<td>Dealer network, market expansion, partner ecosystem</td>
+<td><strong>Primary network owner</strong></td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>Customer Experience / Aftersales</strong></td>
+<td><strong>Bhimsen Gulabani</strong></td>
+<td>Home installation, service, uptime/customer impact</td>
+<td><strong>Primary operational owner</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Service Network EV Operations</strong></td>
+<td><strong>Team under Customer Experience — person TBD</strong></td>
+<td>EV charger utilisation/operational efficiency</td>
+<td>Operational gatekeeper</td>
+<td>Function High / Person TBD</td>
+</tr>
+<tr>
+<td><strong>EV Product / Technical / Connected</strong></td>
+<td><strong>TBD</strong></td>
+<td>OCPP, Auto Charge, charger/API compatibility</td>
+<td>Technical gatekeeper</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>Procurement / SCM</strong></td>
+<td><strong>TBD</strong></td>
+<td>Vendor approval/contracts</td>
+<td>Later-stage gatekeeper</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>MD &amp; CEO</strong></td>
+<td><strong>Gwanggu Lee</strong></td>
+<td>Executive sponsorship</td>
+<td>Executive sponsor</td>
+<td>High</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-decision-chain-for-a-massive-pilot">
+        <summary><span class="chev"></span><h2>15. Decision Chain for a Massive Pilot</h2></summary>
+        <div class="secbody prose"><p>A realistic Kia pilot may follow this path.</p>
+</div>
+      </details>
+      <details class="sec" id="step-1-commercial-relevance">
+        <summary><span class="chev"></span><h2>Step 1 — Commercial relevance</h2></summary>
+        <div class="secbody prose"><h3>Atul Sood</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does Kia need additional physical infrastructure capacity or a new regional partner in home charging / dealer charging / CPO coverage?</p>
+</blockquote>
+<p>If no:</p>
+<ul>
+<li>hypothesis weakens.</li>
+</ul>
+<p>If yes:</p>
+<ul>
+<li>define pilot.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-2-customer-service-pain">
+        <summary><span class="chev"></span><h2>Step 2 — Customer / service pain</h2></summary>
+        <div class="secbody prose"><h3>Bhimsen Gulabani</h3>
+<p>Questions:</p>
+<ul>
+<li>Where does home installation create friction?</li>
+<li>What is current install SLA?</li>
+<li>Are dealer chargers creating service escalations?</li>
+<li>Where is O&amp;M capacity constrained?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-3-dealer-rollout">
+        <summary><span class="chev"></span><h2>Step 3 — Dealer rollout</h2></summary>
+        <div class="secbody prose"><h3>Sunhack Park / Sales organisation</h3>
+<p>Questions:</p>
+<ul>
+<li>Which dealers/new cities require EV infrastructure?</li>
+<li>Who pays for dealer chargers?</li>
+<li>Can Massive participate in Tier-2/3/4 rollout?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-4-technical-approval">
+        <summary><span class="chev"></span><h2>Step 4 — Technical approval</h2></summary>
+        <div class="secbody prose"><h3>EV / Charging / Connected team</h3>
+<p>Questions:</p>
+<ul>
+<li>Is Massive hardware approved?</li>
+<li>What OCPP/API/Auto Charge requirements apply?</li>
+<li>Can Massive integrate into K-Charge?</li>
+<li>What cybersecurity requirements apply?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-5-strategic-scaling">
+        <summary><span class="chev"></span><h2>Step 5 — Strategic scaling</h2></summary>
+        <div class="secbody prose"><h3>Joonsu Cho</h3>
+<p>Question:</p>
+<blockquote>
+<p>If the pilot works, does Massive fit Kia&#39;s broader business/partner strategy?</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-6-procurement">
+        <summary><span class="chev"></span><h2>Step 6 — Procurement</h2></summary>
+        <div class="secbody prose"><p>Questions:</p>
+<ul>
+<li>vendor qualification;</li>
+<li>pricing;</li>
+<li>capacity;</li>
+<li>warranty;</li>
+<li>liability;</li>
+<li>SLA;</li>
+<li>contracts.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-primary-owner-vs-operational-owner-vs-sponsor">
+        <summary><span class="chev"></span><h2>16. Primary Owner vs Operational Owner vs Sponsor</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-charging-business-owner">
+        <summary><span class="chev"></span><h2>Primary charging-business owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Atul Sood</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Should Kia add/use this charging partner?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="primary-customer-operational-owner">
+        <summary><span class="chev"></span><h2>Primary customer/operational owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Bhimsen Gulabani</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Does this improve installation, charger uptime and ownership experience?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="network-dealer-owner">
+        <summary><span class="chev"></span><h2>Network/dealer owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Sunhack Park</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Can this partner help us roll out through dealers and new markets?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="senior-strategic-sponsor">
+        <summary><span class="chev"></span><h2>Senior strategic sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Joonsu Cho</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Does this fit Kia&#39;s broader business and strategic-partner architecture?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="technical-gatekeeper">
+        <summary><span class="chev"></span><h2>Technical gatekeeper</h2></summary>
+        <div class="secbody prose"><h3><strong>EV / Connected / Charging team — TBD</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>&quot;Will this work technically inside Kia&#39;s ecosystem?&quot;</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-who-most-directly-feels-each-gap">
+        <summary><span class="chev"></span><h2>17. Who Most Directly Feels Each Gap?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="home-charging">
+        <summary><span class="chev"></span><h2>Home charging</h2></summary>
+        <div class="secbody prose"><p>Likely internal pain:</p>
+<ul>
+<li>Customer Experience;</li>
+<li>dealer/sales network.</li>
+</ul>
+<p>Primary public owner:</p>
+<ul>
+<li><strong>Bhimsen Gulabani</strong></li>
+</ul>
+<p>Supporting owner:</p>
+<ul>
+<li><strong>Sunhack Park</strong></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="dealer-charger-rollout">
+        <summary><span class="chev"></span><h2>Dealer charger rollout</h2></summary>
+        <div class="secbody prose"><p>Likely internal pain:</p>
+<ul>
+<li>dealer/sales network;</li>
+<li>customer experience.</li>
+</ul>
+<p>Primary public owner:</p>
+<ul>
+<li><strong>Sunhack Park</strong></li>
+</ul>
+<p>Supporting owner:</p>
+<ul>
+<li><strong>Bhimsen Gulabani</strong></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="dealer-charger-o-m-uptime">
+        <summary><span class="chev"></span><h2>Dealer charger O&amp;M / uptime</h2></summary>
+        <div class="secbody prose"><p>Likely internal pain:</p>
+<ul>
+<li>Customer Experience / Service Network.</li>
+</ul>
+<p>Primary public owner:</p>
+<ul>
+<li><strong>Bhimsen Gulabani</strong></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="k-charge-cpo-integration">
+        <summary><span class="chev"></span><h2>K-Charge CPO integration</h2></summary>
+        <div class="secbody prose"><p>Likely internal pain/ownership:</p>
+<ul>
+<li>charging partnership / sales &amp; marketing.</li>
+</ul>
+<p>Primary public owner:</p>
+<ul>
+<li><strong>Atul Sood</strong></li>
+</ul>
+<p>Strategic sponsor:</p>
+<ul>
+<li><strong>Joonsu Cho</strong></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tier-2-3-4-ev-ready-city-rollout">
+        <summary><span class="chev"></span><h2>Tier-2/3/4 EV-ready city rollout</h2></summary>
+        <div class="secbody prose"><p>Likely ownership:</p>
+<ul>
+<li>Sales;</li>
+<li>dealer network;</li>
+<li>customer experience.</li>
+</ul>
+<p>Primary public owner:</p>
+<ul>
+<li><strong>Sunhack Park</strong></li>
+</ul>
+<p>Supporting:</p>
+<ul>
+<li>Atul Sood;</li>
+<li>Bhimsen Gulabani.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-people-we-should-not-prioritise-yet">
+        <summary><span class="chev"></span><h2>18. People We Should Not Prioritise Yet</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="md-ceo-gwanggu-lee">
+        <summary><span class="chev"></span><h2>MD &amp; CEO — Gwanggu Lee</h2></summary>
+        <div class="secbody prose"><p>Too senior for first-line discovery unless other channels fail.</p>
+</div>
+      </details>
+      <details class="sec" id="manufacturing-leadership">
+        <summary><span class="chev"></span><h2>Manufacturing leadership</h2></summary>
+        <div class="secbody prose"><p>Our proposition is customer/dealer infrastructure, not factory production.</p>
+</div>
+      </details>
+      <details class="sec" id="corporate-communications-marketing-brand-team">
+        <summary><span class="chev"></span><h2>Corporate communications / marketing brand team</h2></summary>
+        <div class="secbody prose"><p>Not the owner of charger installations/O&amp;M.</p>
+</div>
+      </details>
+      <details class="sec" id="generic-sustainability-team">
+        <summary><span class="chev"></span><h2>Generic sustainability team</h2></summary>
+        <div class="secbody prose"><p>The proposition has sustainability value but is fundamentally an EV ownership / infrastructure execution problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-most-important-ownership-insight">
+        <summary><span class="chev"></span><h2>19. Most Important Ownership Insight</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Kia does not have a single &quot;charging owner&quot; publicly visible because its model separates customer orchestration from physical infrastructure.</strong></p>
+</blockquote>
+<p>That mirrors the architecture itself:</p>
+<h3>K-Charge / Sales ecosystem</h3>
+<ul>
+<li>partnerships;</li>
+<li>customer access.</li>
+</ul>
+<h3>Customer Experience / Service</h3>
+<ul>
+<li>physical operating quality.</li>
+</ul>
+<h3>Dealer Network</h3>
+<ul>
+<li>site rollout.</li>
+</ul>
+<h3>External suppliers / CPOs</h3>
+<ul>
+<li>actual infrastructure.</li>
+</ul>
+<p>Therefore our contact strategy should cover <strong>both the commercial partnership owner and the operational owner</strong>.</p>
+<p>Calling only the K-Charge/business person risks missing:</p>
+<ul>
+<li>installation pain;</li>
+<li>uptime;</li>
+<li>service operations.</li>
+</ul>
+<p>Calling only aftersales risks missing:</p>
+<ul>
+<li>partner onboarding;</li>
+<li>K-Charge strategy.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-working-contact-priority-by-function">
+        <summary><span class="chev"></span><h2>20. Working Contact Priority by Function</h2></summary>
+        <div class="secbody prose"><p>This is not yet Task 10&#39;s final ranking.</p>
+</div>
+      </details>
+      <details class="sec" id="tier-1-must-reach">
+        <summary><span class="chev"></span><h2>Tier 1 — Must reach</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Charging partnerships / Sales &amp; Marketing</strong></li>
+<li><strong>Customer Experience / Aftersales</strong></li>
+<li><strong>Sales / Dealer &amp; Partner Ecosystem</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-2-strategic-technical">
+        <summary><span class="chev"></span><h2>Tier 2 — Strategic / technical</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li><strong>Chief Business Office</strong></li>
+<li><strong>EV Product / Charging / Connected</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-3-later-stage">
+        <summary><span class="chev"></span><h2>Tier 3 — Later-stage</h2></summary>
+        <div class="secbody prose"><ol start="6">
+<li><strong>Procurement / SCM</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-4-escalation">
+        <summary><span class="chev"></span><h2>Tier 4 — Escalation</h2></summary>
+        <div class="secbody prose"><ol start="7">
+<li><strong>MD &amp; CEO</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-what-task-10-must-find">
+        <summary><span class="chev"></span><h2>21. What Task 10 Must Find</h2></summary>
+        <div class="secbody prose"><p>Strong named candidates already surfaced:</p>
+<ol>
+<li><strong>Atul Sood — SVP, Sales &amp; Marketing</strong></li>
+<li><strong>Bhimsen Gulabani — VP, Customer Experience</strong></li>
+<li><strong>Sunhack Park — Chief Sales Officer</strong></li>
+<li><strong>Joonsu Cho — Chief Business Officer</strong></li>
+</ol>
+<p>Task 10 should specifically find:</p>
+<ol start="5">
+<li>a current <strong>EV/K-Charge technical or programme owner</strong>;</li>
+<li>a current <strong>procurement / charging-infrastructure sourcing owner</strong>, if publicly reachable.</li>
+</ol>
+<p>Optional lower-level operational candidate:</p>
+<ul>
+<li>person responsible for <strong>Service Network EV charging infrastructure operations</strong>, suggested by Kia&#39;s current field-service hiring structure.</li>
+</ul>
+<p>The ideal 4–6 person list should cover:</p>
+<blockquote>
+<p><strong>charging partnerships → customer operations → dealer rollout → technical integration → strategic sponsorship</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-confidence-classification">
+        <summary><span class="chev"></span><h2>22. Confidence Classification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="very-high-current">
+        <summary><span class="chev"></span><h2>Very High / Current</h2></summary>
+        <div class="secbody prose"><h3>Atul Sood</h3>
+<p>Current February and August 2026 sources confirm SVP Sales &amp; Marketing and direct EV-charging partnership involvement.</p>
+<h3>Bhimsen Gulabani</h3>
+<p>Current July 2026 sources confirm VP — Customer Experience.</p>
+<h3>Sunhack Park</h3>
+<p>October 2025 appointment as CSO remains the current public leadership structure.</p>
+<h3>Joonsu Cho</h3>
+<p>October 2025 appointment as CBO; important correction from his earlier CSO title.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="high">
+        <summary><span class="chev"></span><h2>High</h2></summary>
+        <div class="secbody prose"><h3>Gwanggu Lee</h3>
+<p>Current 2026 reporting identifies him as MD &amp; CEO.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="unknown-must-find">
+        <summary><span class="chev"></span><h2>Unknown / Must Find</h2></summary>
+        <div class="secbody prose"><h3>EV / K-Charge technical owner</h3>
+<h3>Procurement / SCM owner for charger vendors</h3>
+<p>These are the two main ownership gaps.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-final-kia-ownership-diagnosis">
+        <summary><span class="chev"></span><h2>23. Final Kia Ownership Diagnosis</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-charging-partnership-owner">
+        <summary><span class="chev"></span><h2>Primary charging-partnership owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Atul Sood — Senior Vice President, Sales &amp; Marketing</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>K-Charge partnerships;</li>
+<li>external CPO discussions;</li>
+<li>EV ecosystem growth.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="primary-operational-customer-owner">
+        <summary><span class="chev"></span><h2>Primary operational/customer owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Bhimsen Gulabani — Vice President, Customer Experience</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>home installation;</li>
+<li>dealer charger uptime;</li>
+<li>service operations;</li>
+<li>customer experience.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer-network-owner">
+        <summary><span class="chev"></span><h2>Dealer/network owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Sunhack Park — Chief Sales Officer</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>dealer rollout;</li>
+<li>new city expansion;</li>
+<li>partner ecosystem.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="senior-strategic-sponsor-x">
+        <summary><span class="chev"></span><h2>Senior strategic sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Joonsu Cho — Chief Business Officer</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>cross-functional strategic partnership;</li>
+<li>pilot-to-scale decision.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="technical-owner">
+        <summary><span class="chev"></span><h2>Technical owner</h2></summary>
+        <div class="secbody prose"><h3><strong>TBD — EV/Charging/Connected team</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>OCPP;</li>
+<li>Auto Charge;</li>
+<li>K-Charge integration;</li>
+<li>charger qualification.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-task-9-conclusion">
+        <summary><span class="chev"></span><h2>24. Task 9 Conclusion</h2></summary>
+        <div class="secbody prose"><p><strong>Kia problem ownership identified: YES</strong></p>
+<h3>Highest-confidence organisational conclusion</h3>
+<blockquote>
+<p><strong>The strongest first doorway is Atul Sood for the charging-partnership proposition, with Bhimsen Gulabani as the essential operational counterpart for home installation and charger O&amp;M.</strong></p>
+</blockquote>
+<p>For the dealer-expansion angle:</p>
+<blockquote>
+<p><strong>Sunhack Park becomes highly relevant.</strong></p>
+</blockquote>
+<p>For strategic scaling:</p>
+<blockquote>
+<p><strong>Joonsu Cho is the senior sponsor.</strong></p>
+</blockquote>
+<h3>Main unresolved question for Task 10</h3>
+<blockquote>
+<p><strong>Who is the current EV/K-Charge technical programme owner below this leadership layer, and who owns charger/vendor sourcing?</strong></p>
+</blockquote>
+<p>Those two searches will complete the Kia longlist.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="25-source-register">
+        <summary><span class="chev"></span><h2>25. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kia-primary-product-and-ecosystem-sources">
+        <summary><span class="chev"></span><h2>Kia / primary product and ecosystem sources</h2></summary>
+        <div class="secbody prose"><ol>
+<li><p><strong>Kia Syros EV — current K-Charge ecosystem / 20,000+ points</strong><br><a href="https://www.kia.com/in/our-vehicles/syros-ev/showroom.html">https://www.kia.com/in/our-vehicles/syros-ev/showroom.html</a></p>
+</li>
+<li><p><strong>Kia Smart Connected Home Charger</strong><br>Confirms the charger/installation model is partner-manufactured/partner-executed.<br><a href="https://www.kia.com/in/kia-ev-edge/ev-charging-infra/ev-home-charger.html">https://www.kia.com/in/kia-ev-edge/ev-charging-infra/ev-home-charger.html</a></p>
+</li>
+<li><p><strong>Kia Syros EV Terms</strong><br>Confirms public charging is delivered by third-party CPOs.<br><a href="https://www.kia.com/in/utility/Syros-EV-t-c.html">https://www.kia.com/in/utility/Syros-EV-t-c.html</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="strong-current-industry-sources">
+        <summary><span class="chev"></span><h2>Strong current industry sources</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li><p><strong>Kia–BPCL charging partnership — February 2026</strong><br>Confirms Atul Sood, SVP Sales &amp; Marketing, representing Kia in K-Charge expansion.<br><a href="https://www.autocarpro.in/news/kia-india-partners-with-bpcl-to-expand-ev-charging-network-to-15000-points-131008">https://www.autocarpro.in/news/kia-india-partners-with-bpcl-to-expand-ev-charging-network-to-15000-points-131008</a></p>
+</li>
+<li><p><strong>Economic Times — Kia 2030 growth strategy, 13 August 2026</strong><br>Current confirmation of Atul Sood and Tier-3/Tier-4/electrification remit.<br><a href="https://economictimes.indiatimes.com/industry/auto/auto-news/kia-plans-india-plant-expansion-as-sales-surge-aims-410000-units-by-2030/articleshow/133187811.cms">https://economictimes.indiatimes.com/industry/auto/auto-news/kia-plans-india-plant-expansion-as-sales-surge-aims-410000-units-by-2030/articleshow/133187811.cms</a></p>
+</li>
+<li><p><strong>Autocar Professional — Kia leadership transition, October 2025</strong><br>Confirms Sunhack Park as CSO and Joonsu Cho as CBO.<br><a href="https://www.autocarpro.in/news/kia-india-appoints-sunhack-park-as-cso-and-joonsu-cho-as-cbo-129060">https://www.autocarpro.in/news/kia-india-appoints-sunhack-park-as-cso-and-joonsu-cho-as-cbo-129060</a></p>
+</li>
+<li><p><strong>Autocar Professional — Kia EV ecosystem launch, July 2025</strong><br>Shows Joonsu Cho&#39;s direct historical ownership of the EV ecosystem before moving to CBO.<br><a href="https://www.autocarpro.in/news/kia-india-launches-ev-ecosystem-with-11000-charging-points-ahead-of-carens-clavis-ev-launch-127436">https://www.autocarpro.in/news/kia-india-launches-ev-ecosystem-with-11000-charging-points-ahead-of-carens-clavis-ev-launch-127436</a></p>
+</li>
+<li><p><strong>ETAuto — Kia Ownership Service Camp, 6 July 2026</strong><br>Confirms Bhimsen Gulabani as Vice President — Customer Experience and current aftersales remit.<br><a href="https://auto.economictimes.indiatimes.com/news/passenger-vehicle/kia-india-rolls-out-nationwide-ownership-service-camp-across-521-workshops/132213314">https://auto.economictimes.indiatimes.com/news/passenger-vehicle/kia-india-rolls-out-nationwide-ownership-service-camp-across-521-workshops/132213314</a></p>
+</li>
+<li><p><strong>Kia India Field Service Specialist — Service Network Expansion</strong><br>Current hiring brief includes tracking utilisation/operational efficiency of EV charging infrastructure.<br><a href="https://in.linkedin.com/jobs/view/field-service-specialist-%E2%80%93-service-network-expansion-at-kia-india-4410493245">https://in.linkedin.com/jobs/view/field-service-specialist-%E2%80%93-service-network-expansion-at-kia-india-4410493245</a></p>
+</li>
+<li><p><strong>Kia 500th service workshop — April 2026</strong><br>Current confirmation of Gwanggu Lee as MD &amp; CEO and EV-ready workshop infrastructure.<br><a href="https://emobilityplus.com/2026/04/27/kia-india-hits-500-service-workshops-milestone-expands-aftersales-network-with-ahmedabad-facility/">https://emobilityplus.com/2026/04/27/kia-india-hits-500-service-workshops-milestone-expands-aftersales-network-with-ahmedabad-facility/</a></p>
+</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3 — Overall Priority — Massive — OEM Partnership Assignment</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Part 3 — Overall Priority</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl"><a href="part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="research/tvs-base-research.html">Base Research File</a></li><li><a href="research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="research/vida-base-research.html">Base Research File</a></li><li><a href="research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="research/vida-contact-validation.html">Contact Validation</a></li><li><a href="research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="research/river-base-research.html">Base Research File</a></li><li><a href="research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="research/river-contact-validation.html">Contact Validation</a></li><li><a href="research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="research/kia-base-research.html">Base Research File</a></li><li><a href="research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="research/kia-contact-validation.html">Contact Validation</a></li><li><a href="research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="research/bmw-base-research.html">Base Research File</a></li><li><a href="research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="research/logbook-logbook.html">Project Logbook</a></li><li><a href="research/logbook-task-list.html">Actionable Task List</a></li><li><a href="research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Part 3</p>
+        <h1>Part 3 — Overall Priority</h1>
+        <p class="src">Part_03_Overall_Priority_Structured.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">6 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="1-tvs-motor-company-1-priority-aggressive-reachout" open>
+        <summary><span class="chev"></span><h2>1. TVS Motor Company — #1 Priority | Aggressive Reachout</h2></summary>
+        <div class="secbody prose"><p>TVS is the clear first priority for Massive because it offers the strongest combination of <strong>fitment, timing, geography, operating relevance and revenue potential</strong>. Its growing electric 3W portfolio across passenger and cargo use cases creates a direct need for the capabilities Massive already has — <strong>fleet/depot charging, city charging, 24/7 CPO operations, remote monitoring, charger uptime, fleet tools and scalable urban infrastructure</strong>. The Delhi-NCR / UP geography makes the fit even stronger because Massive already understands dense urban charging operations there. This is the relationship where Massive has the best chance of moving from a conversation to a <strong>high-value charging deployment, fleet project or larger network partnership</strong>.</p>
+</div>
+      </details>
+      <details class="sec" id="2-kia-india-high-priority-warm-and-structurally-open">
+        <summary><span class="chev"></span><h2>2. Kia India — High Priority | Warm and Structurally Open</h2></summary>
+        <div class="secbody prose"><p>Kia should be second because there is already a clear partnership architecture available through <strong>K-Charge and its external CPO ecosystem</strong>. Massive does not need to invent a new category for Kia; it can position itself as another CPO and charging-infrastructure partner underneath Kia’s existing digital layer. The opportunity spans <strong>network expansion, home AC charging, dealer charging, regional O&amp;M, CMS/API integration and premium community/destination charging</strong>. This makes Kia both strategically interesting and practically approachable, because the model of working with outside charging partners already exists.</p>
+</div>
+      </details>
+      <details class="sec" id="3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">
+        <summary><span class="chev"></span><h2>3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</h2></summary>
+        <div class="secbody prose"><p>VIDA ranks third because Hero’s backing and wider mobility ecosystem make the relationship potentially more valuable than the immediate 2W charging opportunity suggests. The primary offer can be <strong>Community Charging, home/parking charging and dealer charging</strong>, supported by Massive’s broader stack of CPO operations, CMS, charger products, APIs and O&amp;M. More importantly, a successful VIDA relationship could become an <strong>entry point into other Hero mobility projects, fleets, dealer infrastructure or future charging programmes</strong> that may not be visible at the start. The immediate use case is narrower than TVS or Kia, but the strategic upside is significant.</p>
+</div>
+      </details>
+      <details class="sec" id="4-river-mobility-attractive-emerging-partnership-build-early">
+        <summary><span class="chev"></span><h2>4. River Mobility — Attractive Emerging Partnership | Build Early</h2></summary>
+        <div class="secbody prose"><p>River is a strong emerging opportunity because it is <strong>young, recently funded, rapidly expanding its dealer network and likely to be more open to new infrastructure partnerships</strong>. The fit is particularly strong around <strong>Home + Dealer + Community Charging</strong>, where Massive can help River standardise charging readiness as it enters new cities. River’s local operating model, dealer expansion and customer-experience focus make it a good company to build a relationship with early. The reason it ranks below VIDA is primarily scale and near-term revenue potential, not lack of fit.</p>
+</div>
+      </details>
+      <details class="sec" id="5-bmw-india-selective-opportunity-low-immediate-priority">
+        <summary><span class="chev"></span><h2>5. BMW India — Selective Opportunity | Low Immediate Priority</h2></summary>
+        <div class="secbody prose"><p>BMW should remain the lowest immediate priority. It is strategically attractive as a premium reference account, but the company already has a mature charging ecosystem across <strong>home Wallbox installation, public charging partnerships, destination charging and high-power corridors</strong>. Massive therefore has less obvious whitespace and would need to win on <strong>premium destination charging, regional O&amp;M, difficult home installations, Retail.NEXT execution or selective DC charging</strong> rather than broad network expansion. The relationship is worth pursuing selectively, but compared with TVS, Kia, VIDA and River, it is a <strong>colder and narrower opportunity</strong>.</p>
+</div>
+      </details>
+      <details class="sec" id="overall-ranking">
+        <summary><span class="chev"></span><h2>Overall Ranking</h2></summary>
+        <div class="secbody prose"><p><strong>TVS → Kia → VIDA → River → BMW</strong></p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

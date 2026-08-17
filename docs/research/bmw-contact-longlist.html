@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW India — Contact Longlist</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 10 — BMW India Contact Longlist</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html" class="on">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">BMW India · Research appendix</p>
+        <h1>Task 10 — BMW India Contact Longlist</h1>
+        <p class="src">BMW_India_Contact_Longlist_Task10.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">12 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Research cut-off:</strong> 16 August 2026<br><strong>Purpose:</strong> Build a 4–6 person BMW Group India contact longlist against the specific Massive hypothesis: premium destination charging, home Wallbox execution, Retail.NEXT/dealer charging, and regional O&amp;M.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-partnership-we-are-staffing-against">
+        <summary><span class="chev"></span><h2>1. Partnership We Are Staffing Against</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Massive should approach BMW Group India as a premium physical charging-execution partner for selected destination, home-installation and Retail.NEXT/dealer use cases — not as a replacement for BMW’s existing public charging ecosystem.</strong></p>
+</blockquote>
+<p>The contact set should cover:</p>
+<p><strong>network rollout → customer support/aftersales → operating delivery → strategy → procurement → executive sponsorship</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-recommended-six-person-longlist">
+        <summary><span class="chev"></span><h2>2. Recommended Six-Person Longlist</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="1-david-kim">
+        <summary><span class="chev"></span><h2>1. David Kim</h2></summary>
+        <div class="secbody prose"><h3>Director — Sales &amp; Network Development, BMW Group India</h3>
+<p><strong>Rank:</strong> #1<br><strong>Current-title confidence:</strong> Very High<br><strong>Role relevance:</strong> Exceptional</p>
+<p>BMW’s own PressClub identified David Kim as Director Sales, while current 2026 BMW dealer leadership posts identify him more specifically as <strong>Director — Sales &amp; Network Development</strong>.</p>
+<h3>Why he matters</h3>
+<p>Massive’s strongest BMW use cases are:</p>
+<ul>
+<li>Retail.NEXT/dealer charging;</li>
+<li>new-market rollout;</li>
+<li>premium destination sites;</li>
+<li>regional physical expansion.</li>
+</ul>
+<p>These are network-development problems before they are generic EV problems.</p>
+<h3>Massive conversation</h3>
+<blockquote>
+<p>Can Massive add premium physical charging execution around selected BMW dealer/new-market locations where site quality and regional responsiveness matter more than network breadth?</p>
+</blockquote>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP — strongest primary candidate.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-ulrich-schlindwein">
+        <summary><span class="chev"></span><h2>2. Ulrich Schlindwein</h2></summary>
+        <div class="secbody prose"><h3>Director — Customer Support, BMW Group India</h3>
+<p><strong>Rank:</strong> #2<br><strong>Current-title confidence:</strong> Very High<br><strong>Role relevance:</strong> Exceptional for home charging and O&amp;M</p>
+<p>Multiple current 2026 BMW authorised-dealer leadership posts identify Ulrich as Director — Customer Support.</p>
+<h3>Why he matters</h3>
+<p>BMW already includes Wallbox/home installation in its EV ownership proposition. The whitespace is therefore execution quality:</p>
+<ul>
+<li>installation;</li>
+<li>RWA/electrical complexity;</li>
+<li>service response;</li>
+<li>charger support;</li>
+<li>dealer charging uptime.</li>
+</ul>
+<h3>Massive conversation</h3>
+<blockquote>
+<p>Can Massive strengthen premium charging execution in selected regions through better home-installation and charger-support SLAs?</p>
+</blockquote>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP — strongest operational/customer candidate.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-vimal-sharma">
+        <summary><span class="chev"></span><h2>3. Vimal Sharma</h2></summary>
+        <div class="secbody prose"><h3>Head Aftersales / Head of Sales — Customer Support &amp; Aftersales, BMW Group India</h3>
+<p><strong>Rank:</strong> #3<br><strong>Current-title confidence:</strong> High for function / Medium–High for exact wording<br><strong>Role relevance:</strong> Very High</p>
+<p>Current BMW dealer leadership material identifies Vimal as <strong>Head Aftersales</strong>, while current professional-directory data describes him as Head of Sales — Customer Support/Aftersales.</p>
+<h3>Why he matters</h3>
+<p>Likely closer to day-to-day operating execution:</p>
+<ul>
+<li>dealer aftersales;</li>
+<li>service standards;</li>
+<li>field support;</li>
+<li>Wallbox service;</li>
+<li>O&amp;M.</li>
+</ul>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP — operational aftersales owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-shashank-shekhar">
+        <summary><span class="chev"></span><h2>4. Shashank Shekhar</h2></summary>
+        <div class="secbody prose"><h3>Head of Strategy, BMW Group India</h3>
+<p><strong>Rank:</strong> #4<br><strong>Current-title confidence:</strong> Very High<br><strong>Role relevance:</strong> Medium–High strategically</p>
+<p>A current 2026 BMW Group LinkedIn feature states that Shashank moved into the Head of Strategy role around two years ago after experience across channel sales, sales channel development and product planning.</p>
+<h3>Why he matters</h3>
+<p>Relevant if Massive’s proposition becomes:</p>
+<ul>
+<li>cross-functional;</li>
+<li>multi-city;</li>
+<li>linked to future retail/EV strategy;</li>
+<li>broader than a single operational pilot.</li>
+</ul>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP AS STRATEGIC BRIDGE.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-arvind-gupta">
+        <summary><span class="chev"></span><h2>5. Arvind Gupta</h2></summary>
+        <div class="secbody prose"><h3>Head — Indirect Purchasing, BMW</h3>
+<p><strong>Rank:</strong> #5<br><strong>Current-title confidence:</strong> High<br><strong>Role relevance:</strong> High later-stage</p>
+<p>Current 2025–26 industry and professional sources identify Arvind Gupta as Head — Indirect Purchasing at BMW.</p>
+<h3>Why he matters</h3>
+<p>A formal infrastructure/vendor relationship may require:</p>
+<ul>
+<li>supplier qualification;</li>
+<li>service contracting;</li>
+<li>electrical/install partner onboarding;</li>
+<li>commercial terms.</li>
+</ul>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP AS PROCUREMENT GATEKEEPER.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-hardeep-singh-brar">
+        <summary><span class="chev"></span><h2>6. Hardeep Singh Brar</h2></summary>
+        <div class="secbody prose"><h3>President &amp; CEO — BMW Group India</h3>
+<p><strong>Rank:</strong> #6<br><strong>Current-title confidence:</strong> Very High<br><strong>Role relevance:</strong> High strategically</p>
+<p>BMW officially appointed Hardeep Singh Brar President &amp; CEO effective 1 September 2025. Current 2026 BMW releases confirm he remains in the role and is publicly driving EV growth and Retail.NEXT expansion.</p>
+<h3>Why he matters</h3>
+<p>Relevant for:</p>
+<ul>
+<li>strategic scale;</li>
+<li>executive sponsorship;</li>
+<li>EV ecosystem positioning;</li>
+<li>expansion into new premium markets.</li>
+</ul>
+<h3>Preliminary verdict</h3>
+<p><strong>KEEP AS SENIOR SPONSOR — not first operational contact.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-important-ownership-gap">
+        <summary><span class="chev"></span><h2>3. Important Ownership Gap</h2></summary>
+        <div class="secbody prose"><p>A dedicated current India-level <strong>charging/eMobility programme owner</strong> was not cleanly surfaced from sufficiently strong public evidence.</p>
+<p>That is a real limitation in the public-source map.</p>
+<p>However, this does not block the contact strategy because the Massive hypothesis is deliberately focused on:</p>
+<ul>
+<li>physical rollout;</li>
+<li>customer support;</li>
+<li>aftersales;
+rather than building BMW’s core charging platform.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-longlist-summary">
+        <summary><span class="chev"></span><h2>4. Longlist Summary</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Person</th>
+<th>Role</th>
+<th>Main Relevance</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><strong>David Kim</strong></td>
+<td>Director — Sales &amp; Network Development</td>
+<td>Retail.NEXT / dealer / destination rollout</td>
+<td>KEEP</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>Ulrich Schlindwein</strong></td>
+<td>Director — Customer Support</td>
+<td>Home installation / O&amp;M / service quality</td>
+<td>KEEP</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>Vimal Sharma</strong></td>
+<td>Head Aftersales</td>
+<td>Operating delivery / field service</td>
+<td>KEEP</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>Shashank Shekhar</strong></td>
+<td>Head of Strategy</td>
+<td>Strategic alignment</td>
+<td>KEEP</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>Arvind Gupta</strong></td>
+<td>Head — Indirect Purchasing</td>
+<td>Vendor onboarding</td>
+<td>KEEP LATER</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>Hardeep Singh Brar</strong></td>
+<td>President &amp; CEO</td>
+<td>Executive sponsorship</td>
+<td>KEEP STRATEGIC</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-task-10-status">
+        <summary><span class="chev"></span><h2>5. Task 10 Status</h2></summary>
+        <div class="secbody prose"><p><strong>BMW 4–6 person contact longlist: COMPLETE</strong></p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,1024 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BMW India — Problem Ownership Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 9 — BMW India Problem-Ownership Map</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html" class="on">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">BMW India · Research appendix</p>
+        <h1>Task 9 — BMW India Problem-Ownership Map</h1>
+        <p class="src">BMW_India_Problem_Ownership_Map.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">52 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 16 August 2026<br><strong>Purpose:</strong> Identify the functions and people inside BMW Group India most likely to own the premium charging-execution problem diagnosed in Tasks 7–8.<br><strong>Lens:</strong> External candidate using public information.<br><strong>Important:</strong> This is an ownership map, not yet the final contact shortlist. Task 10 will build the 4–6 person longlist; Tasks 11–12 will validate and rank the final primary + alternate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-problem-we-are-mapping-ownership-for">
+        <summary><span class="chev"></span><h2>1. Problem We Are Mapping Ownership For</h2></summary>
+        <div class="secbody prose"><p>Our working BMW partnership hypothesis is:</p>
+<blockquote>
+<p><strong>Massive should support BMW Group India as a premium physical charging-execution partner for selected destination, home-installation and new Retail.NEXT/dealer use cases, rather than as a national public-charging-network challenger.</strong></p>
+</blockquote>
+<p>The ownership question is:</p>
+<blockquote>
+<p><strong>Who inside BMW Group India decides whether a new premium charging site, Wallbox-installation partner, dealer-charging vendor or regional O&amp;M partner adds enough incremental value to BMW’s existing ecosystem?</strong></p>
+</blockquote>
+<p>The likely ownership chain spans:</p>
+<ol>
+<li>Sales &amp; Network Development.</li>
+<li>Customer Support / Aftersales.</li>
+<li>Charging / eMobility programme.</li>
+<li>Senior business sponsorship.</li>
+<li>Procurement / vendor qualification.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-most-important-organisational-finding">
+        <summary><span class="chev"></span><h2>2. Most Important Organisational Finding</h2></summary>
+        <div class="secbody prose"><p>BMW’s opportunity is narrow because its charging ecosystem is already mature. Ownership therefore follows the use case rather than sitting with one generic “EV” executive.</p>
+<ul>
+<li><strong>Destination / dealer rollout</strong> → Sales &amp; Network Development.</li>
+<li><strong>Home Wallbox / charger support</strong> → Customer Support / Aftersales.</li>
+<li><strong>Charging-network integration</strong> → eMobility / charging programme.</li>
+<li><strong>Strategic scaling</strong> → President &amp; CEO / senior management.</li>
+</ul>
+<p>This means Massive should not search only for a “Head of EV.”</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-sales-network-development-owner">
+        <summary><span class="chev"></span><h2>3. Sales &amp; Network Development Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="david-kim">
+        <summary><span class="chev"></span><h2>David Kim</h2></summary>
+        <div class="secbody prose"><p><strong>Director — Sales &amp; Network Development, BMW Group India</strong></p>
+<p><strong>Ownership confidence: Very High</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>BMW’s own PressClub identified David Kim as Director Sales at a Retail.NEXT launch, while multiple current 2026 BMW authorised-dealer leadership posts identify him more specifically as <strong>Director — Sales &amp; Network Development</strong>.</p>
+<h3>Why he matters</h3>
+<p>Our BMW hypothesis includes:</p>
+<ul>
+<li>charging at new Retail.NEXT outlets;</li>
+<li>premium destination expansion around dealer markets;</li>
+<li>regional physical rollout;</li>
+<li>new-city execution.</li>
+</ul>
+<p>BMW is actively expanding Retail.NEXT and entering new premium markets, so this function sits very close to the physical rollout problem.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>dealer-network expansion;</li>
+<li>Retail.NEXT rollout;</li>
+<li>dealer standards;</li>
+<li>dealer-partner coordination;</li>
+<li>new-market readiness;</li>
+<li>physical retail infrastructure.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Primary network / physical rollout owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-customer-support-owner">
+        <summary><span class="chev"></span><h2>4. Customer Support Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="ulrich-schlindwein">
+        <summary><span class="chev"></span><h2>Ulrich Schlindwein</h2></summary>
+        <div class="secbody prose"><p><strong>Director — Customer Support, BMW Group India</strong></p>
+<p><strong>Ownership confidence: Very High</strong><br><strong>Current-role confidence: Very High</strong></p>
+<p>Multiple current 2026 BMW authorised-dealer leadership posts identify Ulrich Schlindwein as <strong>Director — Customer Support, BMW Group India</strong>.</p>
+<h3>Why he matters</h3>
+<p>Our hypothesis includes:</p>
+<ul>
+<li>premium home-Wallbox installation;</li>
+<li>charging-site reliability;</li>
+<li>dealer charging;</li>
+<li>O&M;</li>
+<li>regional support.</li>
+</ul>
+<p>These become customer-support and ownership-experience issues when they fail.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>customer-support strategy;</li>
+<li>service quality;</li>
+<li>dealer service standards;</li>
+<li>technical/service escalation;</li>
+<li>ownership-experience consistency.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Primary customer-support / aftersales executive owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-aftersales-operating-owner">
+        <summary><span class="chev"></span><h2>5. Aftersales Operating Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="vimal-sharma">
+        <summary><span class="chev"></span><h2>Vimal Sharma</h2></summary>
+        <div class="secbody prose"><p><strong>Head Aftersales / Head of Sales — Customer Support &amp; Aftersales, BMW Group India</strong></p>
+<p><strong>Ownership confidence: High for function</strong><br><strong>Current-role confidence: Medium–High</strong></p>
+<p>Current 2026 professional-directory data identifies Vimal Sharma as Head of Sales — Customer Support/Aftersales, while a BMW authorised-dealer post identifies him as <strong>Head Aftersales, BMW Group India</strong>.</p>
+<h3>Why he matters</h3>
+<p>He appears closer to operating execution than a director-level sponsor.</p>
+<p>Potential relevance:</p>
+<ul>
+<li>dealer aftersales;</li>
+<li>charger-related service processes;</li>
+<li>home-Wallbox support;</li>
+<li>regional field execution;</li>
+<li>maintenance;</li>
+<li>service-partner standards.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Operational aftersales owner / possible practical pilot contact.</strong></p>
+<h3>Caveat</h3>
+<p>Reconfirm the exact formal 2026 title before final submission.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-dealer-retail-next-charging-ownership">
+        <summary><span class="chev"></span><h2>6. Dealer / Retail.NEXT Charging Ownership</h2></summary>
+        <div class="secbody prose"><p>BMW describes Retail.NEXT as a premium integrated sales/service environment, and current dealership announcements state that BEV customers can charge at those facilities.</p>
+<p>That means dealer charging likely spans:</p>
+<h3>Sales &amp; Network Development</h3>
+<p><strong>David Kim</strong></p>
+<ul>
+<li>dealer site;</li>
+<li>new-market rollout;</li>
+<li>Retail.NEXT infrastructure.</li>
+</ul>
+<h3>Customer Support</h3>
+<p><strong>Ulrich Schlindwein</strong></p>
+<ul>
+<li>premium ownership/service quality.</li>
+</ul>
+<h3>Aftersales</h3>
+<p><strong>Vimal Sharma</strong></p>
+<ul>
+<li>operating service layer;</li>
+<li>field support;</li>
+<li>maintenance.</li>
+</ul>
+<p>These three roles are therefore more directly relevant to a Retail.NEXT charging pilot than a generic corporate EV executive.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-home-wallbox-ownership">
+        <summary><span class="chev"></span><h2>7. Home Wallbox Ownership</h2></summary>
+        <div class="secbody prose"><p>BMW publicly states that all-electric BMW customers receive a Wallbox with complimentary home installation.</p>
+<p>The opportunity is therefore not the existence of home charging. It is <strong>execution quality</strong>:</p>
+<ul>
+<li>RWA approvals;</li>
+<li>electrical upgrades;</li>
+<li>cable routing;</li>
+<li>scheduling;</li>
+<li>installation aesthetics;</li>
+<li>support;</li>
+<li>regional consistency.</li>
+</ul>
+<h3>Likely ownership</h3>
+<p><strong>Ulrich Schlindwein / Customer Support</strong><br>Closest to: “Does the customer get the premium experience BMW promises?”</p>
+<p><strong>Vimal Sharma / Aftersales</strong><br>Closest to: “How is installation/service executed operationally?”</p>
+<p><strong>Sales &amp; Network Development</strong><br>Potentially involved through dealer/customer handoff.</p>
+<h3>Working conclusion</h3>
+<p>For a home-installation partnership, the best doorway is likely <strong>Customer Support / Aftersales</strong>, not Sales alone.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-destination-charging-ownership">
+        <summary><span class="chev"></span><h2>8. Destination-Charging Ownership</h2></summary>
+        <div class="secbody prose"><p>BMW already has 6,000+ partner charging points, close to 300 destination chargers and a high-power corridor.</p>
+<p>The destination question is therefore:</p>
+<blockquote>
+<p><strong>What specific premium location does Massive add that BMW does not already have?</strong></p>
+</blockquote>
+<p>A dedicated current India charging/eMobility programme owner was not cleanly surfaced in public research.</p>
+<p>The decision likely crosses:</p>
+<ul>
+<li>Sales &amp; Network Development;</li>
+<li>Customer Support;</li>
+<li>charging/eMobility programme;</li>
+<li>senior leadership.</li>
+</ul>
+<h3>Task 10 requirement</h3>
+<p>Find a current person responsible for:</p>
+<ul>
+<li>eMobility;</li>
+<li>charging partnerships;</li>
+<li>charging infrastructure;</li>
+<li>customer charging ecosystem;</li>
+<li>EV network integration.</li>
+</ul>
+<p>This remains the biggest ownership gap.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-president-ceo-senior-sponsor">
+        <summary><span class="chev"></span><h2>9. President &amp; CEO — Senior Sponsor</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="hardeep-singh-brar">
+        <summary><span class="chev"></span><h2>Hardeep Singh Brar</h2></summary>
+        <div class="secbody prose"><p><strong>President &amp; CEO — BMW Group India</strong></p>
+<p><strong>Ownership confidence: Very High</strong></p>
+<p>BMW officially appointed Hardeep Singh Brar President and CEO effective 1 September 2025. Current 2026 releases identify him as the senior executive owner of BMW Group India’s growth, EV leadership, retail expansion and customer experience.</p>
+<h3>Why he matters</h3>
+<p>Our proposition touches:</p>
+<ul>
+<li>EV growth;</li>
+<li>premium customer experience;</li>
+<li>network expansion;</li>
+<li>non-metro markets.</li>
+</ul>
+<h3>Should he be the first contact?</h3>
+<p><strong>No, not by default.</strong></p>
+<p>BMW already has closer functional owners:</p>
+<ul>
+<li>David Kim;</li>
+<li>Ulrich Schlindwein;</li>
+<li>Vimal Sharma.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Senior strategic sponsor / escalation.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-technical-charging-integration-owner">
+        <summary><span class="chev"></span><h2>10. Technical / Charging-Integration Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>eMobility / Charging / Connected Services</strong></h3>
+<p>This function would need to validate:</p>
+<ul>
+<li>Type 2 / CCS2 compliance;</li>
+<li>backend integration;</li>
+<li>station visibility;</li>
+<li>My BMW / Charging Concierge integration;</li>
+<li>payment / authentication;</li>
+<li>charger-data standards;</li>
+<li>technical approval.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet confidently identified.</strong></p>
+<h3>Task 10 priority</h3>
+<p><strong>High.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-procurement-vendor-qualification">
+        <summary><span class="chev"></span><h2>11. Procurement / Vendor Qualification</h2></summary>
+        <div class="secbody prose"><p>A formal BMW vendor relationship may require:</p>
+<ul>
+<li>supplier qualification;</li>
+<li>product certification;</li>
+<li>cybersecurity;</li>
+<li>quality audits;</li>
+<li>warranty/liability;</li>
+<li>service capacity;</li>
+<li>commercial terms.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet identified for this use case.</strong></p>
+<h3>Correct sequence</h3>
+<p><strong>Network / Customer Support</strong> → validate use case<br><strong>Technical</strong> → validate compatibility<br><strong>Procurement</strong> → validate vendor</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-ownership-map">
+        <summary><span class="chev"></span><h2>12. Ownership Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Probable Owner</th>
+<th>Why It Matters</th>
+<th>Ownership of Our Problem</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Sales &amp; Network Development</strong></td>
+<td><strong>David Kim</strong></td>
+<td>Retail.NEXT, dealer expansion, physical network</td>
+<td><strong>Primary rollout owner</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Customer Support</strong></td>
+<td><strong>Ulrich Schlindwein</strong></td>
+<td>Premium ownership, service quality, home charging</td>
+<td><strong>Primary customer-experience owner</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Aftersales</strong></td>
+<td><strong>Vimal Sharma</strong></td>
+<td>Dealer service, O&amp;M, field execution</td>
+<td><strong>Operational owner</strong></td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>eMobility / Charging Programme</strong></td>
+<td><strong>TBD</strong></td>
+<td>Destination/network integration, charging ecosystem</td>
+<td>Charging technical/business owner</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>Future Retail / Channel Development</strong></td>
+<td><strong>TBD</strong></td>
+<td>Retail.NEXT formats / expansion</td>
+<td>Strategic rollout stakeholder</td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>Procurement / Purchasing</strong></td>
+<td><strong>TBD</strong></td>
+<td>Vendor approval/contracts</td>
+<td>Later-stage gatekeeper</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>President &amp; CEO</strong></td>
+<td><strong>Hardeep Singh Brar</strong></td>
+<td>EV growth, strategy, executive sponsorship</td>
+<td>Senior sponsor</td>
+<td><strong>Very High</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-decision-chain-for-a-massive-pilot">
+        <summary><span class="chev"></span><h2>13. Decision Chain for a Massive Pilot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="step-1-site-network-relevance">
+        <summary><span class="chev"></span><h2>Step 1 — Site / network relevance</h2></summary>
+        <div class="secbody prose"><h3>David Kim / Sales &amp; Network Development</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does the proposed site or dealer-market infrastructure add net-new customer value?</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="step-2-customer-service-value">
+        <summary><span class="chev"></span><h2>Step 2 — Customer / service value</h2></summary>
+        <div class="secbody prose"><h3>Ulrich Schlindwein / Customer Support</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does Massive meet BMW’s premium customer-experience and service standard?</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="step-3-operating-execution">
+        <summary><span class="chev"></span><h2>Step 3 — Operating execution</h2></summary>
+        <div class="secbody prose"><h3>Vimal Sharma / Aftersales</h3>
+<p>Questions:</p>
+<ul>
+<li>Can Massive meet response SLAs?</li>
+<li>How will faults be handled?</li>
+<li>How does dealer/service integration work?</li>
+<li>Can regional field support meet BMW standards?</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="step-4-technical-charging-integration">
+        <summary><span class="chev"></span><h2>Step 4 — Technical charging integration</h2></summary>
+        <div class="secbody prose"><h3>eMobility / charging team</h3>
+<p>Questions:</p>
+<ul>
+<li>charger compliance;</li>
+<li>backend;</li>
+<li>BMW digital visibility;</li>
+<li>network integration;</li>
+<li>security.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="step-5-strategic-sponsorship">
+        <summary><span class="chev"></span><h2>Step 5 — Strategic sponsorship</h2></summary>
+        <div class="secbody prose"><h3>Hardeep Singh Brar</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does this differentiated regional model justify scaling across selected markets?</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="step-6-procurement">
+        <summary><span class="chev"></span><h2>Step 6 — Procurement</h2></summary>
+        <div class="secbody prose"><p>Questions:</p>
+<ul>
+<li>supplier qualification;</li>
+<li>audits;</li>
+<li>commercial terms;</li>
+<li>liability;</li>
+<li>warranty.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-who-owns-each-massive-use-case">
+        <summary><span class="chev"></span><h2>14. Who Owns Each Massive Use Case?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="premium-destination-charging">
+        <summary><span class="chev"></span><h2>Premium destination charging</h2></summary>
+        <div class="secbody prose"><p><strong>Primary:</strong> David Kim — Sales &amp; Network Development<br><strong>Supporting:</strong> charging/eMobility owner (TBD), Ulrich Schlindwein.</p>
+</div>
+      </details>
+      <details class="sec" id="home-wallbox-installation">
+        <summary><span class="chev"></span><h2>Home Wallbox installation</h2></summary>
+        <div class="secbody prose"><p><strong>Primary:</strong> Ulrich Schlindwein — Customer Support<br><strong>Operational:</strong> Vimal Sharma — Aftersales.</p>
+</div>
+      </details>
+      <details class="sec" id="retail-next-dealer-charging">
+        <summary><span class="chev"></span><h2>Retail.NEXT / dealer charging</h2></summary>
+        <div class="secbody prose"><p><strong>Primary:</strong> David Kim<br><strong>Co-owner:</strong> Ulrich Schlindwein<br><strong>Operational:</strong> Vimal Sharma.</p>
+</div>
+      </details>
+      <details class="sec" id="o-m-uptime">
+        <summary><span class="chev"></span><h2>O&amp;M / uptime</h2></summary>
+        <div class="secbody prose"><p><strong>Primary function:</strong> Customer Support / Aftersales<br><strong>Working names:</strong> Ulrich Schlindwein, Vimal Sharma.</p>
+</div>
+      </details>
+      <details class="sec" id="strategic-regional-partnership">
+        <summary><span class="chev"></span><h2>Strategic regional partnership</h2></summary>
+        <div class="secbody prose"><p><strong>Sponsor:</strong> Hardeep Singh Brar.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-most-important-ownership-insight">
+        <summary><span class="chev"></span><h2>15. Most Important Ownership Insight</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>The correct BMW doorway is the intersection of Sales &amp; Network Development and Customer Support, not “EV leadership” in the abstract.</strong></p>
+</blockquote>
+<p>That mirrors our diagnosed gap.</p>
+<p>Massive’s likely value is:</p>
+<ul>
+<li>better premium locations;</li>
+<li>premium home installation;</li>
+<li>new-outlet execution;</li>
+<li>O&amp;M.</li>
+</ul>
+<p>Those are fundamentally <strong>network + customer experience + aftersales</strong> problems.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-working-contact-priority-by-function">
+        <summary><span class="chev"></span><h2>16. Working Contact Priority by Function</h2></summary>
+        <div class="secbody prose"><p>This is not Task 10’s final ranking.</p>
+</div>
+      </details>
+      <details class="sec" id="tier-1-must-reach">
+        <summary><span class="chev"></span><h2>Tier 1 — Must reach</h2></summary>
+        <div class="secbody prose"><ol>
+<li>Sales &amp; Network Development.</li>
+<li>Customer Support.</li>
+<li>Aftersales.</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-2-must-identify">
+        <summary><span class="chev"></span><h2>Tier 2 — Must identify</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li>eMobility / Charging Programme.</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-3-strategic">
+        <summary><span class="chev"></span><h2>Tier 3 — Strategic</h2></summary>
+        <div class="secbody prose"><ol start="5">
+<li>President &amp; CEO / Strategy.</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-4-later-stage">
+        <summary><span class="chev"></span><h2>Tier 4 — Later-stage</h2></summary>
+        <div class="secbody prose"><ol start="6">
+<li>Procurement / Purchasing.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-what-task-10-must-find">
+        <summary><span class="chev"></span><h2>17. What Task 10 Must Find</h2></summary>
+        <div class="secbody prose"><p>Strong candidates already surfaced:</p>
+<ol>
+<li><strong>David Kim — Director, Sales &amp; Network Development</strong></li>
+<li><strong>Ulrich Schlindwein — Director, Customer Support</strong></li>
+<li><strong>Vimal Sharma — Head Aftersales</strong> — exact title to revalidate</li>
+<li><strong>Hardeep Singh Brar — President &amp; CEO</strong></li>
+</ol>
+<p>Task 10 should specifically identify:</p>
+<ol start="5">
+<li>a current <strong>BMW India charging/eMobility programme owner</strong>;</li>
+<li>if useful, a <strong>Future Retail / Sales Channel Development</strong> owner;</li>
+<li>optionally, a <strong>procurement/purchasing owner</strong> for EV-infrastructure vendors.</li>
+</ol>
+<p>The goal is a 4–6 person longlist covering:</p>
+<blockquote>
+<p><strong>network → customer support → aftersales → charging technical → strategic</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-confidence-classification">
+        <summary><span class="chev"></span><h2>18. Confidence Classification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="very-high-current">
+        <summary><span class="chev"></span><h2>Very High / Current</h2></summary>
+        <div class="secbody prose"><h3>Hardeep Singh Brar</h3>
+<p>Official BMW current appointment and current 2026 press releases.</p>
+<h3>David Kim</h3>
+<p>BMW PressClub confirms him as Director Sales; current 2026 authorised-dealer leadership posts identify his broader role as Director — Sales &amp; Network Development.</p>
+<h3>Ulrich Schlindwein</h3>
+<p>Multiple current 2026 BMW authorised-dealer leadership posts identify him as Director — Customer Support.</p>
+</div>
+      </details>
+      <details class="sec" id="medium-high">
+        <summary><span class="chev"></span><h2>Medium–High</h2></summary>
+        <div class="secbody prose"><h3>Vimal Sharma</h3>
+<p>Current 2026 professional data and BMW dealer posts identify him as Head Aftersales / Head Sales — Customer Support/Aftersales. Exact title should be revalidated before final submission.</p>
+</div>
+      </details>
+      <details class="sec" id="unknown-must-find">
+        <summary><span class="chev"></span><h2>Unknown / Must Find</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Charging / eMobility programme owner.</li>
+<li>Procurement owner for charging vendors.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-final-bmw-ownership-diagnosis">
+        <summary><span class="chev"></span><h2>19. Final BMW Ownership Diagnosis</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-network-rollout-owner">
+        <summary><span class="chev"></span><h2>Primary network / rollout owner</h2></summary>
+        <div class="secbody prose"><h3><strong>David Kim</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>Retail.NEXT charging;</li>
+<li>new dealer sites;</li>
+<li>destination/site strategy;</li>
+<li>market expansion.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="primary-customer-support-owner">
+        <summary><span class="chev"></span><h2>Primary customer-support owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Ulrich Schlindwein</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>premium home-installation quality;</li>
+<li>ownership experience;</li>
+<li>service standards;</li>
+<li>O&amp;M governance.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="operational-aftersales-owner">
+        <summary><span class="chev"></span><h2>Operational aftersales owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Vimal Sharma</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>field execution;</li>
+<li>dealer service;</li>
+<li>maintenance;</li>
+<li>operating SLA.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="charging-emobility-owner">
+        <summary><span class="chev"></span><h2>Charging/eMobility owner</h2></summary>
+        <div class="secbody prose"><h3><strong>TBD</strong></h3>
+<p>Still required for:</p>
+<ul>
+<li>network integration;</li>
+<li>technical approval;</li>
+<li>BMW digital charging ecosystem.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="senior-sponsor">
+        <summary><span class="chev"></span><h2>Senior sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Hardeep Singh Brar</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>strategic scaling;</li>
+<li>executive sponsorship;</li>
+<li>multi-city expansion.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-task-9-conclusion">
+        <summary><span class="chev"></span><h2>20. Task 9 Conclusion</h2></summary>
+        <div class="secbody prose"><p><strong>BMW problem ownership identified: YES</strong></p>
+<h3>Highest-confidence organisational conclusion</h3>
+<blockquote>
+<p><strong>For BMW, the correct doorway is Sales &amp; Network Development plus Customer Support, not a generic EV executive.</strong></p>
+</blockquote>
+<p>That aligns directly with the partnership hypothesis:</p>
+<ul>
+<li><strong>destination/new outlet</strong> → David Kim;</li>
+<li><strong>home installation/O&amp;M</strong> → Ulrich Schlindwein / Vimal Sharma;</li>
+<li><strong>strategic scaling</strong> → Hardeep Brar.</li>
+</ul>
+<h3>Main unresolved question for Task 10</h3>
+<blockquote>
+<p><strong>Who specifically owns BMW India’s charging/eMobility programme and partner integration beneath this leadership layer?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-source-register">
+        <summary><span class="chev"></span><h2>21. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-official-bmw-sources">
+        <summary><span class="chev"></span><h2>Primary / Official BMW Sources</h2></summary>
+        <div class="secbody prose"><ol>
+<li><p><strong>BMW Group India H1 2026 results</strong><br><a href="https://www.press.bmwgroup.com/india/article/detail/T0459176EN/unprecedented-performance%3A-bmw-group-india-clocks-highest-ever-h1-sales-with-17-growth">https://www.press.bmwgroup.com/india/article/detail/T0459176EN/unprecedented-performance%3A-bmw-group-india-clocks-highest-ever-h1-sales-with-17-growth</a></p>
+</li>
+<li><p><strong>BMW Group India Q1 2026 / Retail.NEXT</strong><br><a href="https://www.press.bmwgroup.com/india/article/detail/T0456969EN/unstoppable-momentum-powers-bmw-group-india%E2%80%99s-best-ever-q1">https://www.press.bmwgroup.com/india/article/detail/T0456969EN/unstoppable-momentum-powers-bmw-group-india%E2%80%99s-best-ever-q1</a></p>
+</li>
+<li><p><strong>BMW PressClub — David Kim at Retail.NEXT launch</strong><br><a href="https://www.press.bmwgroup.com/india/photo/detail/P90614694/Mr-David-Kim-Director-Sales-BMW-India-at-the-launch-of-OSL-Prestige-Retail-NEXT-showroom-in-Kolkata">https://www.press.bmwgroup.com/india/photo/detail/P90614694/Mr-David-Kim-Director-Sales-BMW-India-at-the-launch-of-OSL-Prestige-Retail-NEXT-showroom-in-Kolkata</a></p>
+</li>
+<li><p><strong>BMW BEV FAQs — Wallbox / home installation</strong><br><a href="https://www.bmw.in/en/topics/owners/bev-faqs.html">https://www.bmw.in/en/topics/owners/bev-faqs.html</a></p>
+</li>
+<li><p><strong>BMW high-power corridor / destination charging</strong><br><a href="https://www.press.bmwgroup.com/india/article/detail/T0452033EN/leading-the-charge%3A-bmw-group-india-races-past-5-000-electric-deliveries">https://www.press.bmwgroup.com/india/article/detail/T0452033EN/leading-the-charge%3A-bmw-group-india-races-past-5-000-electric-deliveries</a></p>
+</li>
+<li><p><strong>BMW Monsoon Service Campaign 2026</strong><br><a href="https://www.press.bmwgroup.com/india/article/attachment/T0458953EN/651510">https://www.press.bmwgroup.com/india/article/attachment/T0458953EN/651510</a></p>
+</li>
+<li><p><strong>BMW appointment — Hardeep Singh Brar</strong><br><a href="https://www.press.bmwgroup.com/india/article/detail/T0451239EN/mr-hardeep-singh-brar-appointed-as-president-and-chief-executive-officer-of-bmw-group-india">https://www.press.bmwgroup.com/india/article/detail/T0451239EN/mr-hardeep-singh-brar-appointed-as-president-and-chief-executive-officer-of-bmw-group-india</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="strong-current-bmw-dealer-professional-evidence">
+        <summary><span class="chev"></span><h2>Strong Current BMW Dealer / Professional Evidence</h2></summary>
+        <div class="secbody prose"><ol start="8">
+<li><p><strong>BMW Bird Automotive leadership visit — 2026</strong><br>Identifies David Kim as Director — Sales &amp; Network Development and Ulrich Schlindwein as Director — Customer Support.<br><a href="https://www.linkedin.com/posts/bmwbirdautomotive_bmwbirdautomotive-bmwindia-leadershipconnect-activity-7450207398826246144-sbIm">https://www.linkedin.com/posts/bmwbirdautomotive_bmwbirdautomotive-bmwindia-leadershipconnect-activity-7450207398826246144-sbIm</a></p>
+</li>
+<li><p><strong>BMW Deutsche Motoren leadership visit — 2026</strong><br><a href="https://www.linkedin.com/posts/deutsche-motoren-pvt-ltd_bmwdeutschemotoren-bmwindia-leadershipvisit-activity-7450523629408133121-b2AS">https://www.linkedin.com/posts/deutsche-motoren-pvt-ltd_bmwdeutschemotoren-bmwindia-leadershipvisit-activity-7450523629408133121-b2AS</a></p>
+</li>
+<li><p><strong>BMW Eminent Cars service leadership post</strong><br>Identifies Ulrich Schlindwein and Vimal Sharma.<br><a href="https://www.linkedin.com/posts/bmw-eminent-cars-surat_a-proud-milestone-for-bmw-eminent-cars-activity-7400426138428280832-gnOK">https://www.linkedin.com/posts/bmw-eminent-cars-surat_a-proud-milestone-for-bmw-eminent-cars-activity-7400426138428280832-gnOK</a></p>
+</li>
+<li><p><strong>Vimal Sharma — current professional-directory data</strong><br><a href="https://www.signalhire.com/profiles/vimal-sharma%27s-email/142143215">https://www.signalhire.com/profiles/vimal-sharma%27s-email/142143215</a></p>
+</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

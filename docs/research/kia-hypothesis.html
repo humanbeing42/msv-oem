@@ -1,0 +1,1499 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kia India — Partnership Hypothesis</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 8 — Kia India × Massive Charging Partnership Hypothesis</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html" class="on">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Kia India · Research appendix</p>
+        <h1>Task 8 — Kia India × Massive Charging Partnership Hypothesis</h1>
+        <p class="src">Kia_India_Massive_Partnership_Hypothesis.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">79 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Task:</strong> Convert Kia India’s identified charging/infrastructure gap into a concrete, testable Massive partnership hypothesis.<br><strong>Basis:</strong> Built directly from the Kia deep-dive research and Task 7 Charging Gap Diagnosis.<br><strong>Status:</strong> Working partnership hypothesis — to be validated before final recommendation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-partnership-hypothesis-one-line-version">
+        <summary><span class="chev"></span><h2>1. Partnership Hypothesis — One-Line Version</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Massive should approach Kia India as a physical EV-infrastructure fulfilment partner — beginning with home-charger installation and dealer fast-charger O&amp;M/rollout in a defined region — while using K-Charge as Kia’s existing customer-facing layer rather than trying to replace it.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-the-problem-we-are-solving">
+        <summary><span class="chev"></span><h2>2. The Problem We Are Solving</h2></summary>
+        <div class="secbody prose"><p>Kia does <strong>not</strong> have a charging-discovery problem.</p>
+<p>It already has a mature ecosystem through:</p>
+<ul>
+<li>K-Charge;</li>
+<li>23 CPO partners;</li>
+<li>20,000+ charging points;</li>
+<li>11,000+ AC points;</li>
+<li>9,000+ DC fast-charging points;</li>
+<li>MyKia;</li>
+<li>route planning;</li>
+<li>charging initiation;</li>
+<li>payment;</li>
+<li>charging history;</li>
+<li>QR charging;</li>
+<li>dealer Auto Charge.</li>
+</ul>
+<p>Kia also already has:</p>
+<ul>
+<li>7.4 kW home charging;</li>
+<li>11 kW home charging;</li>
+<li>100+ dealer DC fast-charging locations;</li>
+<li>267+ EV-ready workshops.</li>
+</ul>
+<p>Therefore Massive should <strong>not</strong> pitch:</p>
+<blockquote>
+<p>“Kia needs more chargers.”</p>
+</blockquote>
+<p>The sharper problem is:</p>
+<blockquote>
+<p><strong>As Kia scales locally relevant EVs such as the Carens Clavis EV and Syros EV, and expands into hundreds of cities, can its physical charging layer — home installation, dealer charging, O&amp;M and regional execution — scale with the same quality as its digital ecosystem?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-the-most-important-discovery-behind-the-pitch">
+        <summary><span class="chev"></span><h2>3. The Most Important Discovery Behind the Pitch</h2></summary>
+        <div class="secbody prose"><p>Kia’s model is deliberately partner-led.</p>
+<p>Its public charging architecture states that:</p>
+<ul>
+<li>K-Charge orchestrates the customer experience;</li>
+<li>actual charging is delivered by third-party CPOs.</li>
+</ul>
+<p>Kia’s home-charging model similarly states that:</p>
+<ul>
+<li>Kia does not manufacture the charger;</li>
+<li>an authorised manufacturer / designated partner supplies, surveys, installs and services the charger.</li>
+</ul>
+<p>Therefore the supplier roles Massive wants already exist.</p>
+<p>The partnership hypothesis is not:</p>
+<blockquote>
+<p>“Kia should create a new model.”</p>
+</blockquote>
+<p>It is:</p>
+<blockquote>
+<p><strong>“Massive should compete for one of the physical execution slots within Kia’s existing model.”</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-proposed-partnership-model">
+        <summary><span class="chev"></span><h2>4. Proposed Partnership Model</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="working-name">
+        <summary><span class="chev"></span><h2>Working Name</h2></summary>
+        <div class="secbody prose"><h3><strong>Kia EV Infrastructure Fulfilment Programme</strong></h3>
+<p>The programme would support Kia’s EV growth through three primary physical layers:</p>
+<ol>
+<li>home charging fulfilment;</li>
+<li>dealer fast-charging deployment and O&M;</li>
+<li>selective CPO integration where Massive adds genuine network value.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-layer-1-home-charger-fulfilment">
+        <summary><span class="chev"></span><h2>5. Layer 1 — Home Charger Fulfilment</h2></summary>
+        <div class="secbody prose"><p>This should be the primary entry wedge.</p>
+<p>Kia already offers:</p>
+<ul>
+<li>7.4 kW single-phase smart home charging;</li>
+<li>11 kW three-phase smart home charging.</li>
+</ul>
+<p>The actual customer journey may still require:</p>
+<ul>
+<li>site survey;</li>
+<li>sanctioned-load check;</li>
+<li>phase/load assessment;</li>
+<li>cable routing;</li>
+<li>DB work;</li>
+<li>earthing;</li>
+<li>protection devices;</li>
+<li>RWA/society permission;</li>
+<li>parking access;</li>
+<li>installation;</li>
+<li>commissioning;</li>
+<li>service support.</li>
+</ul>
+<h3>Massive service concept</h3>
+</div>
+      </details>
+      <details class="sec" id="kia-home-charging-fulfilment-partner">
+        <summary><span class="chev"></span><h2>Kia Home Charging Fulfilment Partner</h2></summary>
+        <div class="secbody prose"><p>Massive could provide:</p>
+<ol>
+<li>pre-installation survey;</li>
+<li>electrical feasibility;</li>
+<li>charger installation;</li>
+<li>RWA/NOC support;</li>
+<li>load-upgrade coordination;</li>
+<li>testing/commissioning;</li>
+<li>customer handover;</li>
+<li>post-installation support;</li>
+<li>regional O&amp;M.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-why-home-charging-is-the-cleanest-entry">
+        <summary><span class="chev"></span><h2>6. Why Home Charging Is the Cleanest Entry</h2></summary>
+        <div class="secbody prose"><p>Kia’s home-charging model is already outsourced.</p>
+<p>That means Massive does not need to displace:</p>
+<ul>
+<li>K-Charge;</li>
+<li>MyKia;</li>
+<li>a public CPO network;</li>
+<li>Kia’s digital architecture.</li>
+</ul>
+<p>Instead it competes on:</p>
+<ul>
+<li>installation quality;</li>
+<li>turnaround time;</li>
+<li>geographic coverage;</li>
+<li>customer service;</li>
+<li>cost;</li>
+<li>warranty support;</li>
+<li>RWA capability.</li>
+</ul>
+<h3>Why now</h3>
+<p>Kia is moving from:</p>
+<ul>
+<li>premium EV6 / EV9 volumes</li>
+</ul>
+<p>toward:</p>
+<ul>
+<li>higher-volume locally relevant EVs.</li>
+</ul>
+<p>That should increase:</p>
+<ul>
+<li>number of home installations;</li>
+<li>geographic spread;</li>
+<li>installer workload.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-layer-2-dealer-fast-charger-deployment">
+        <summary><span class="chev"></span><h2>7. Layer 2 — Dealer Fast-Charger Deployment</h2></summary>
+        <div class="secbody prose"><p>Kia publicly reported:</p>
+<ul>
+<li>100+ dealerships with DC fast chargers;</li>
+<li>power range from 60 kW to 240 kW.</li>
+</ul>
+<p>This aligns closely with Massive’s public DC range.</p>
+<h3>Massive could support</h3>
+<ul>
+<li>charger hardware;</li>
+<li>site survey;</li>
+<li>electrical infrastructure;</li>
+<li>installation;</li>
+<li>commissioning;</li>
+<li>K-Charge integration;</li>
+<li>monitoring;</li>
+<li>O&M;</li>
+<li>replacement/upgrade.</li>
+</ul>
+<h3>Use cases</h3>
+<ul>
+<li>new EV-ready dealerships;</li>
+<li>new-city rollout;</li>
+<li>charger upgrades;</li>
+<li>charger replacement;</li>
+<li>redundancy;</li>
+<li>workshop charging.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-layer-3-dealer-charger-o-m-uptime">
+        <summary><span class="chev"></span><h2>8. Layer 3 — Dealer Charger O&amp;M / Uptime</h2></summary>
+        <div class="secbody prose"><p>This is strategically important because K-Charge can only be as good as the infrastructure underneath it.</p>
+<p>Potential Massive O&amp;M scope:</p>
+<ul>
+<li>remote monitoring;</li>
+<li>fault alerts;</li>
+<li>field technician response;</li>
+<li>preventive maintenance;</li>
+<li>spare parts;</li>
+<li>charger uptime reports;</li>
+<li>MTTR tracking;</li>
+<li>firmware support.</li>
+</ul>
+<h3>Why this matters</h3>
+<p>Kia may provide:</p>
+<ul>
+<li>routing;</li>
+<li>payment;</li>
+<li>status visibility.</li>
+</ul>
+<p>But if the physical charger is unavailable:</p>
+<blockquote>
+<p>the customer still experiences a Kia problem.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-lucknow-as-a-practical-o-m-test-market">
+        <summary><span class="chev"></span><h2>9. Lucknow as a Practical O&amp;M Test Market</h2></summary>
+        <div class="secbody prose"><p>Our earlier research surfaced public Kia dealer fast chargers in Lucknow.</p>
+<p>Examples include:</p>
+<ul>
+<li>SAS Kia;</li>
+<li>Sky Dac Kia.</li>
+</ul>
+<p>At the time of our public crawl, their connectors showed a faulted status.</p>
+<h3>Important</h3>
+<p>This is <strong>not</strong> evidence of chronic poor performance.</p>
+<p>It is only a point-in-time signal.</p>
+<p>The correct use of this information is:</p>
+<blockquote>
+<p><strong>to justify an uptime audit, not to accuse Kia or its current operator of unreliability.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-layer-4-tier-2-tier-3-tier-4-ev-infrastructure-rollout">
+        <summary><span class="chev"></span><h2>10. Layer 4 — Tier-2 / Tier-3 / Tier-4 EV Infrastructure Rollout</h2></summary>
+        <div class="secbody prose"><p>Kia is expanding deeper into smaller cities.</p>
+<p>This creates a recurring execution challenge.</p>
+<p>A new EV-ready city needs:</p>
+<h3>Dealer</h3>
+<ul>
+<li>charger;</li>
+<li>electrical capacity;</li>
+<li>commissioning;</li>
+<li>O&amp;M.</li>
+</ul>
+<h3>Customer</h3>
+<ul>
+<li>home installation;</li>
+<li>RWA/load support.</li>
+</ul>
+<h3>Public</h3>
+<ul>
+<li>sufficient CPO coverage.</li>
+</ul>
+<h3>Service</h3>
+<ul>
+<li>local field technician;</li>
+<li>spare parts;</li>
+<li>escalation.</li>
+</ul>
+<p>Massive could theoretically package this into:</p>
+</div>
+      </details>
+      <details class="sec" id="kia-ev-ready-city-kit">
+        <summary><span class="chev"></span><h2>Kia EV-Ready City Kit</h2></summary>
+        <div class="secbody prose"><hr>
+</div>
+      </details>
+      <details class="sec" id="11-kia-ev-ready-city-kit">
+        <summary><span class="chev"></span><h2>11. Kia EV-Ready City Kit</h2></summary>
+        <div class="secbody prose"><p>For a new/expanding Kia EV market:</p>
+</div>
+      </details>
+      <details class="sec" id="dealer-layer">
+        <summary><span class="chev"></span><h2>Dealer Layer</h2></summary>
+        <div class="secbody prose"><ul>
+<li>60–240 kW DC charger;</li>
+<li>AC charging where required;</li>
+<li>commissioning;</li>
+<li>backend connection;</li>
+<li>O&amp;M.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="home-layer">
+        <summary><span class="chev"></span><h2>Home Layer</h2></summary>
+        <div class="secbody prose"><ul>
+<li>7.4/11 kW installation;</li>
+<li>survey;</li>
+<li>RWA;</li>
+<li>electrical upgrade support.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="public-layer">
+        <summary><span class="chev"></span><h2>Public Layer</h2></summary>
+        <div class="secbody prose"><ul>
+<li>integrate selected Massive sites if they add geographic value.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="service-layer">
+        <summary><span class="chev"></span><h2>Service Layer</h2></summary>
+        <div class="secbody prose"><ul>
+<li>local field response;</li>
+<li>spares;</li>
+<li>maintenance;</li>
+<li>uptime reporting.</li>
+</ul>
+<h3>Strategic value</h3>
+<p>Kia gets:</p>
+<blockquote>
+<p><strong>one execution partner for multiple physical layers.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-layer-5-selective-k-charge-cpo-integration">
+        <summary><span class="chev"></span><h2>12. Layer 5 — Selective K-Charge CPO Integration</h2></summary>
+        <div class="secbody prose"><p>Kia has repeatedly added CPOs to K-Charge.</p>
+<p>Therefore Massive could potentially become:</p>
+<blockquote>
+<p><strong>another physical CPO feeding into K-Charge</strong></p>
+</blockquote>
+<p>if Massive contributes useful infrastructure.</p>
+<h3>But this should not be the lead pitch.</h3>
+<p>Kia already has:</p>
+<ul>
+<li>23 CPOs;</li>
+<li>20,000+ points.</li>
+</ul>
+<p>Massive must therefore answer:</p>
+<blockquote>
+<p>“What does our network add that Kia does not already have?”</p>
+</blockquote>
+<p>Potential answers:</p>
+<ul>
+<li>strong Lucknow density;</li>
+<li>Tier-2/3 sites;</li>
+<li>premium properties;</li>
+<li>better uptime;</li>
+<li>strategic highway/destination sites;</li>
+<li>existing Massive 4W locations.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-what-massive-should-not-try-to-replace">
+        <summary><span class="chev"></span><h2>13. What Massive Should Not Try to Replace</h2></summary>
+        <div class="secbody prose"><p>Massive should not replace:</p>
+<ul>
+<li>K-Charge;</li>
+<li>MyKia;</li>
+<li>Kia Connect;</li>
+<li>EV Route Planner;</li>
+<li>Kia customer wallet/payment;</li>
+<li>current CPO partners.</li>
+</ul>
+<p>The architecture should be:</p>
+<p><strong>Kia</strong>
+→ customer / vehicle / app / orchestration</p>
+<p><strong>Massive</strong>
+→ charger / site / electrical / O&amp;M / CPO</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-recommended-first-pilot">
+        <summary><span class="chev"></span><h2>14. Recommended First Pilot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kia-home-dealer-infrastructure-pilot-lucknow">
+        <summary><span class="chev"></span><h2>Kia Home + Dealer Infrastructure Pilot — Lucknow</h2></summary>
+        <div class="secbody prose"><p>Why Lucknow:</p>
+<ul>
+<li>Kia already has a real dealer network;</li>
+<li>dealer chargers are publicly visible;</li>
+<li>Massive has known operating depth;</li>
+<li>home-installation demand can be tested;</li>
+<li>uptime can be audited.</li>
+</ul>
+<h3>Pilot scope</h3>
+<ol>
+<li>one dealership charging audit;</li>
+<li>10–25 Kia EV home installations;</li>
+<li>optional O&amp;M of one charger/site;</li>
+<li>map Massive public sites against K-Charge coverage.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-alternative-pilot-gurugram-ncr">
+        <summary><span class="chev"></span><h2>15. Alternative Pilot — Gurugram / NCR</h2></summary>
+        <div class="secbody prose"><p>Operationally, NCR may be easier.</p>
+<h3>Strongest NCR wedge</h3>
+<ul>
+<li>home installation;</li>
+<li>apartment/RWA execution;</li>
+<li>dealer O&amp;M.</li>
+</ul>
+<h3>Weaker wedge</h3>
+<p>Generic public charging.</p>
+<p>NCR already has high CPO density.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-pilot-design">
+        <summary><span class="chev"></span><h2>16. Pilot Design</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="phase-0-current-state-audit">
+        <summary><span class="chev"></span><h2>Phase 0 — Current-State Audit</h2></summary>
+        <div class="secbody prose"><p>For one Kia dealership:</p>
+<ul>
+<li>charger type;</li>
+<li>power;</li>
+<li>uptime;</li>
+<li>current operator;</li>
+<li>service process;</li>
+<li>average failure response;</li>
+<li>existing O&amp;M arrangement.</li>
+</ul>
+<p>For home installs:</p>
+<ul>
+<li>current vendor;</li>
+<li>turnaround;</li>
+<li>customer complaints;</li>
+<li>apartment/RWA complexity;</li>
+<li>installation cost.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-1-home-installation-cohort">
+        <summary><span class="chev"></span><h2>Phase 1 — Home Installation Cohort</h2></summary>
+        <div class="secbody prose"><p>Target:</p>
+<ul>
+<li>10–25 Syros / Clavis EV customers.</li>
+</ul>
+<p>Measure:</p>
+<ul>
+<li>survey-to-install time;</li>
+<li>first-time-right rate;</li>
+<li>RWA delays;</li>
+<li>revisit rate;</li>
+<li>customer satisfaction.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-2-dealer-o-m">
+        <summary><span class="chev"></span><h2>Phase 2 — Dealer O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Massive supports:</p>
+<ul>
+<li>one dealer charger;</li>
+<li>fault monitoring;</li>
+<li>preventive maintenance;</li>
+<li>response SLA.</li>
+</ul>
+<p>Measure:</p>
+<ul>
+<li>uptime;</li>
+<li>MTTR;</li>
+<li>repeat failures.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-3-network-overlay">
+        <summary><span class="chev"></span><h2>Phase 3 — Network Overlay</h2></summary>
+        <div class="secbody prose"><p>Map:</p>
+<ul>
+<li>current K-Charge sites;</li>
+<li>Kia dealer chargers;</li>
+<li>Massive sites.</li>
+</ul>
+<p>Identify:</p>
+<ul>
+<li>only true geographic gaps.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-smallest-credible-pilot">
+        <summary><span class="chev"></span><h2>17. Smallest Credible Pilot</h2></summary>
+        <div class="secbody prose"><p>The smallest credible ask should be:</p>
+<h3>10–25 home installations</h3>
+<ul>
+<li></li>
+</ul>
+<h3>1 dealer charger O&amp;M pilot</h3>
+<p>This is enough to prove:</p>
+<ul>
+<li>installation quality;</li>
+<li>turnaround;</li>
+<li>field response;</li>
+<li>customer experience.</li>
+</ul>
+<p>without asking Kia to:</p>
+<ul>
+<li>add a new national CPO;</li>
+<li>change K-Charge;</li>
+<li>reprocure all chargers.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-success-metrics">
+        <summary><span class="chev"></span><h2>18. Success Metrics</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="home-charging">
+        <summary><span class="chev"></span><h2>Home charging</h2></summary>
+        <div class="secbody prose"><ul>
+<li>survey-to-install turnaround;</li>
+<li>installation success rate;</li>
+<li>revisit rate;</li>
+<li>RWA resolution time;</li>
+<li>cost/install;</li>
+<li>customer satisfaction.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer-charging">
+        <summary><span class="chev"></span><h2>Dealer charging</h2></summary>
+        <div class="secbody prose"><ul>
+<li>charger uptime;</li>
+<li>MTTR;</li>
+<li>fault frequency;</li>
+<li>preventive-maintenance compliance.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="commercial">
+        <summary><span class="chev"></span><h2>Commercial</h2></summary>
+        <div class="secbody prose"><ul>
+<li>revenue/install;</li>
+<li>AMC/O&amp;M revenue;</li>
+<li>service cost;</li>
+<li>margin;</li>
+<li>repeatability.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="expansion">
+        <summary><span class="chev"></span><h2>Expansion</h2></summary>
+        <div class="secbody prose"><ul>
+<li>time required to make a new dealer/city EV-ready.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-commercial-models">
+        <summary><span class="chev"></span><h2>19. Commercial Models</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="model-a-per-home-installation">
+        <summary><span class="chev"></span><h2>Model A — Per-Home Installation</h2></summary>
+        <div class="secbody prose"><p>Customer/dealer pays Massive per completed installation.</p>
+<p>Massive earns:</p>
+<ul>
+<li>survey;</li>
+<li>installation;</li>
+<li>electrical upgrade;</li>
+<li>optional AMC.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-b-kia-bundled-home-installation">
+        <summary><span class="chev"></span><h2>Model B — Kia-Bundled Home Installation</h2></summary>
+        <div class="secbody prose"><p>Kia includes:</p>
+<ul>
+<li>standard installation package.</li>
+</ul>
+<p>Kia/dealer pays Massive per completed job.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-c-dealer-hardware-o-m">
+        <summary><span class="chev"></span><h2>Model C — Dealer Hardware + O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Dealer buys:</p>
+<ul>
+<li>charger;</li>
+<li>installation;</li>
+<li>AMC.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-d-kia-preferred-regional-vendor">
+        <summary><span class="chev"></span><h2>Model D — Kia Preferred Regional Vendor</h2></summary>
+        <div class="secbody prose"><p>Kia approves Massive for:</p>
+<ul>
+<li>home installations;</li>
+<li>dealer rollout;</li>
+<li>O&amp;M</li>
+</ul>
+<p>across a defined region.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-e-cpo-integration">
+        <summary><span class="chev"></span><h2>Model E — CPO Integration</h2></summary>
+        <div class="secbody prose"><p>Massive-owned chargers integrate into K-Charge.</p>
+<p>Revenue:</p>
+<ul>
+<li>charging sessions;</li>
+<li>roaming settlement;</li>
+<li>CPO operations.</li>
+</ul>
+<p>Only pursue where Massive adds:</p>
+<ul>
+<li>differentiated sites.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-who-pays">
+        <summary><span class="chev"></span><h2>20. Who Pays?</h2></summary>
+        <div class="secbody prose"><p>Depends on layer.</p>
+</div>
+      </details>
+      <details class="sec" id="home">
+        <summary><span class="chev"></span><h2>Home</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>customer;</li>
+<li>dealer;</li>
+<li>Kia.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer">
+        <summary><span class="chev"></span><h2>Dealer</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>dealer;</li>
+<li>Kia.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="o-m">
+        <summary><span class="chev"></span><h2>O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>dealer;</li>
+<li>Kia;</li>
+<li>current CPO.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="public-cpo">
+        <summary><span class="chev"></span><h2>Public CPO</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>end customer;</li>
+<li>site host;</li>
+<li>CPO/revenue-share model.</li>
+</ul>
+<h3>Critical question</h3>
+<blockquote>
+<p><strong>Which Kia functions control these vendor contracts, and which costs sit with the dealer?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-why-kia-should-care">
+        <summary><span class="chev"></span><h2>21. Why Kia Should Care</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="1-improve-ev-ownership-experience">
+        <summary><span class="chev"></span><h2>1. Improve EV ownership experience</h2></summary>
+        <div class="secbody prose"><p>Home charging is often the first physical EV touchpoint after delivery.</p>
+</div>
+      </details>
+      <details class="sec" id="2-scale-evs-into-smaller-cities">
+        <summary><span class="chev"></span><h2>2. Scale EVs into smaller cities</h2></summary>
+        <div class="secbody prose"><p>A repeatable execution partner helps make markets EV-ready.</p>
+</div>
+      </details>
+      <details class="sec" id="3-protect-k-charge-credibility">
+        <summary><span class="chev"></span><h2>3. Protect K-Charge credibility</h2></summary>
+        <div class="secbody prose"><p>Better physical uptime improves customer trust in the digital layer.</p>
+</div>
+      </details>
+      <details class="sec" id="4-reduce-dealer-burden">
+        <summary><span class="chev"></span><h2>4. Reduce dealer burden</h2></summary>
+        <div class="secbody prose"><p>Dealers avoid coordinating:</p>
+<ul>
+<li>multiple installers;</li>
+<li>electricians;</li>
+<li>charger vendors;</li>
+<li>O&amp;M providers.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="5-improve-rollout-speed">
+        <summary><span class="chev"></span><h2>5. Improve rollout speed</h2></summary>
+        <div class="secbody prose"><p>Standardised:</p>
+<ul>
+<li>hardware;</li>
+<li>survey;</li>
+<li>installation;</li>
+<li>service.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-why-massive-should-care">
+        <summary><span class="chev"></span><h2>22. Why Massive Should Care</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="higher-ticket-infrastructure">
+        <summary><span class="chev"></span><h2>Higher-ticket infrastructure</h2></summary>
+        <div class="secbody prose"><p>Passenger-car AC/DC installation has larger commercial value than low-power scooter charging.</p>
+</div>
+      </details>
+      <details class="sec" id="recurring-o-m">
+        <summary><span class="chev"></span><h2>Recurring O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Dealer chargers create:</p>
+<ul>
+<li>AMC;</li>
+<li>field service;</li>
+<li>backend/O&amp;M revenue.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="oem-grade-validation">
+        <summary><span class="chev"></span><h2>OEM-grade validation</h2></summary>
+        <div class="secbody prose"><p>Kia is a large global OEM.</p>
+<p>A successful Kia relationship would validate Massive’s:</p>
+<ul>
+<li>hardware;</li>
+<li>installation;</li>
+<li>CPO;</li>
+<li>O&amp;M.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="scalable-geography">
+        <summary><span class="chev"></span><h2>Scalable geography</h2></summary>
+        <div class="secbody prose"><p>Kia’s 400+ city footprint creates potential scale.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-why-now">
+        <summary><span class="chev"></span><h2>23. Why Now?</h2></summary>
+        <div class="secbody prose"><p>The timing is attractive because:</p>
+<ul>
+<li>Syros EV has just broadened Kia’s EV price band;</li>
+<li>Clavis EV is locally relevant;</li>
+<li>Kia is moving beyond premium EVs;</li>
+<li>network stands at 900+ touchpoints;</li>
+<li>Tier-3/4 expansion is explicit;</li>
+<li>2030 strategy targets much larger India scale.</li>
+</ul>
+<p>The physical installation burden should rise as:</p>
+<ul>
+<li>volume rises;</li>
+<li>geography expands.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-why-massive-vs-existing-vendors">
+        <summary><span class="chev"></span><h2>24. Why Massive vs Existing Vendors?</h2></summary>
+        <div class="secbody prose"><p>This is the hardest question.</p>
+<p>Kia already has:</p>
+<ul>
+<li>authorised home-charger partner(s);</li>
+<li>dealer charger vendors;</li>
+<li>23 CPOs.</li>
+</ul>
+<p>Massive therefore needs a concrete differentiator.</p>
+<p>Potential advantages:</p>
+<h3>Integrated execution</h3>
+<ul>
+<li>hardware;</li>
+<li>electrical;</li>
+<li>installation;</li>
+<li>O&M;</li>
+<li>CPO.</li>
+</ul>
+<h3>Regional depth</h3>
+<ul>
+<li>NCR;</li>
+<li>Lucknow.</li>
+</ul>
+<h3>Faster field service</h3>
+<h3>Better uptime</h3>
+<h3>Lower all-in cost</h3>
+<h3>Strong RWA capability</h3>
+<h3>Tier-2/3 execution</h3>
+<p>The pitch must be:</p>
+<blockquote>
+<p><strong>“Here is where we are better or add coverage.”</strong></p>
+</blockquote>
+<p>Not:</p>
+<blockquote>
+<p>“We also make chargers.”</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="25-biggest-risk-incumbent-vendor-lock-in">
+        <summary><span class="chev"></span><h2>25. Biggest Risk — Incumbent Vendor Lock-In</h2></summary>
+        <div class="secbody prose"><p>Kia may already have excellent partners for:</p>
+<ul>
+<li>home charging;</li>
+<li>dealer charging;</li>
+<li>O&M;</li>
+<li>CPO coverage.</li>
+</ul>
+<p>If those vendors perform well:</p>
+<blockquote>
+<p>Massive has little reason to be added.</p>
+</blockquote>
+<p>Therefore Task 8 is a <strong>competitive-entry hypothesis</strong>, not a whitespace-from-zero hypothesis.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="26-second-risk-oem-qualification">
+        <summary><span class="chev"></span><h2>26. Second Risk — OEM Qualification</h2></summary>
+        <div class="secbody prose"><p>Kia may require:</p>
+<ul>
+<li>product certification;</li>
+<li>OCPP/API validation;</li>
+<li>cybersecurity;</li>
+<li>installer training;</li>
+<li>national service;</li>
+<li>liability;</li>
+<li>warranty;</li>
+<li>spare-parts SLA;</li>
+<li>procurement audits.</li>
+</ul>
+<p>Massive must determine whether it is ready.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="27-third-risk-network-value-may-be-low">
+        <summary><span class="chev"></span><h2>27. Third Risk — Network Value May Be Low</h2></summary>
+        <div class="secbody prose"><p>K-Charge already has 20,000+ points.</p>
+<p>If Massive’s locations overlap:</p>
+<ul>
+<li>existing CPO sites;</li>
+<li>existing routes;</li>
+</ul>
+<p>Kia gains little.</p>
+<p>Massive should only pitch network integration where it can show:</p>
+<blockquote>
+<p><strong>incremental coverage or operating quality.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="28-partnership-hypothesis-evidence-vs-assumption">
+        <summary><span class="chev"></span><h2>28. Partnership Hypothesis — Evidence vs Assumption</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="verified">
+        <summary><span class="chev"></span><h2>Verified</h2></summary>
+        <div class="secbody prose"><ul>
+<li>K-Charge has 23 CPOs.</li>
+<li>K-Charge has 20,000+ points.</li>
+<li>Public charging is third-party operated.</li>
+<li>Kia’s home charger is externally manufactured/installed.</li>
+<li>Kia offers 7.4/11 kW home charging.</li>
+<li>Kia has 100+ dealer DC chargers.</li>
+<li>dealer chargers span 60–240 kW.</li>
+<li>Kia has 267+ EV-ready workshops.</li>
+<li>Kia has 900+ touchpoints.</li>
+<li>Kia is expanding into smaller cities.</li>
+<li>Massive has matching AC/DC capability.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="strong-inference">
+        <summary><span class="chev"></span><h2>Strong inference</h2></summary>
+        <div class="secbody prose"><ul>
+<li>home-installation demand will increase;</li>
+<li>regional O&amp;M becomes more important with scale;</li>
+<li>dealer rollout is a repeatable infrastructure need;</li>
+<li>Massive is more relevant as physical executor than digital platform.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="still-assumption">
+        <summary><span class="chev"></span><h2>Still assumption</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Kia needs another vendor;</li>
+<li>Massive can meet qualification;</li>
+<li>Massive can outperform incumbent SLAs;</li>
+<li>Kia sees Lucknow/NCR as suitable pilot markets;</li>
+<li>Massive network adds unique K-Charge value.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="29-partnership-hypothesis-test">
+        <summary><span class="chev"></span><h2>29. Partnership Hypothesis Test</h2></summary>
+        <div class="secbody prose"><p>The hypothesis should be validated only if:</p>
+<ol>
+<li>Kia confirms capacity/quality gaps in home charging or dealer infrastructure.</li>
+<li>Massive can meet Kia technical standards.</li>
+<li>Massive can deliver a better SLA or geographic advantage.</li>
+<li>A paying commercial model exists.</li>
+<li>Pilot economics are positive.</li>
+<li>Vendor onboarding is realistically possible.</li>
+</ol>
+<p>If these fail:</p>
+<ul>
+<li>Kia should be downgraded despite strategic appeal.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="30-exact-discovery-questions-for-kia">
+        <summary><span class="chev"></span><h2>30. Exact Discovery Questions for Kia</h2></summary>
+        <div class="secbody prose"><ol>
+<li>Who is Kia’s current home-charger manufacturer?</li>
+<li>Who performs home installations?</li>
+<li>What is current installation turnaround time?</li>
+<li>Where are the largest installation pain points?</li>
+<li>Who supplies Kia dealer DC chargers?</li>
+<li>Who maintains dealer chargers?</li>
+<li>What are current uptime SLAs?</li>
+<li>Which Tier-2/3/4 cities are priority EV markets?</li>
+<li>Is Kia onboarding new CPOs to K-Charge?</li>
+<li>What are the technical onboarding requirements?</li>
+<li>Is Massive already one of the 23 CPOs?</li>
+<li>Which function owns EV infrastructure vendor relationships?</li>
+<li>Who controls procurement — Kia or dealer?</li>
+<li>How does Auto Charge constrain charger/backend selection?</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="31-who-should-own-the-conversation">
+        <summary><span class="chev"></span><h2>31. Who Should Own the Conversation?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="senior-business-sponsor">
+        <summary><span class="chev"></span><h2>Senior business sponsor</h2></summary>
+        <div class="secbody prose"><h3>Atul Sood</h3>
+<p><strong>Senior Vice President — Sales &amp; Marketing, Kia India</strong></p>
+<p>Relevant to:</p>
+<ul>
+<li>network expansion;</li>
+<li>charging partnerships;</li>
+<li>customer growth;</li>
+<li>EV ecosystem.</li>
+</ul>
+<p>He is a strong senior candidate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="operational-functions-to-identify">
+        <summary><span class="chev"></span><h2>Operational functions to identify</h2></summary>
+        <div class="secbody prose"><h3>EV Ecosystem / K-Charge</h3>
+<ul>
+<li>CPO partnerships;</li>
+<li>platform.</li>
+</ul>
+<h3>Network Development</h3>
+<ul>
+<li>new dealer rollout.</li>
+</ul>
+<h3>Aftersales / Customer Experience</h3>
+<ul>
+<li>workshop readiness;</li>
+<li>charger support;</li>
+<li>home installation.</li>
+</ul>
+<h3>Accessories / Home Charging</h3>
+<ul>
+<li>charger vendor relationship.</li>
+</ul>
+<h3>Procurement</h3>
+<ul>
+<li>vendor approval.</li>
+</ul>
+<p>Exact people come in Tasks 9–12.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="32-suggested-opening-angle">
+        <summary><span class="chev"></span><h2>32. Suggested Opening Angle</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Kia has already solved the digital charging experience exceptionally well through K-Charge, so Massive would not propose another app or generic charging network. The gap we see is underneath that layer: home charger fulfilment, dealer fast-charger uptime and repeatable EV infrastructure as Kia expands Syros/Clavis into more cities. Massive could test that physical execution layer in one region—starting with home installations and dealer O&amp;M—without changing Kia’s existing customer ecosystem.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="33-what-we-should-not-ask-for-initially">
+        <summary><span class="chev"></span><h2>33. What We Should Not Ask for Initially</h2></summary>
+        <div class="secbody prose"><p>Do not ask:</p>
+<blockquote>
+<p>“Can Massive become Kia’s national charging partner?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we replace K-Charge?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we replace Statiq / ChargeZone / BPCL?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we install chargers at all Kia dealers?”</p>
+</blockquote>
+<h3>Better first ask</h3>
+<blockquote>
+<p><strong>Can we pilot home-charging fulfilment and dealer charger O&amp;M in one city/region?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="34-smallest-credible-pilot">
+        <summary><span class="chev"></span><h2>34. Smallest Credible Pilot</h2></summary>
+        <div class="secbody prose"><h3>Geography</h3>
+<p>Lucknow or Gurugram/NCR.</p>
+<h3>Scope</h3>
+<ul>
+<li>10–25 home installs;</li>
+<li>1 dealer charger O&amp;M site.</li>
+</ul>
+<h3>Massive provides</h3>
+<ul>
+<li>site survey;</li>
+<li>installation;</li>
+<li>electrical work;</li>
+<li>RWA;</li>
+<li>commissioning;</li>
+<li>O&M;</li>
+<li>reporting.</li>
+</ul>
+<h3>Kia provides</h3>
+<ul>
+<li>customer referrals;</li>
+<li>charger/technical specs;</li>
+<li>dealer access;</li>
+<li>current standards.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="35-scale-path">
+        <summary><span class="chev"></span><h2>35. Scale Path</h2></summary>
+        <div class="secbody prose"><p>If successful:</p>
+<ol>
+<li>one-city home + dealer pilot;</li>
+<li>regional rollout across NCR/UP;</li>
+<li>additional dealer chargers;</li>
+<li>preferred regional home-installation partner;</li>
+<li>new-city EV-ready execution;</li>
+<li>selective K-Charge CPO integration;</li>
+<li>broader national vendor relationship.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="36-massive-partnership-hypothesis-score">
+        <summary><span class="chev"></span><h2>36. Massive Partnership Hypothesis Score</h2></summary>
+        <div class="secbody prose"><h3>Problem relevance</h3>
+<p><strong>High</strong></p>
+<h3>Timing</h3>
+<p><strong>Very High</strong></p>
+<h3>Massive capability fit</h3>
+<p><strong>Very High</strong></p>
+<h3>Geographic fit</h3>
+<p><strong>High</strong></p>
+<h3>Revenue potential</h3>
+<p><strong>Very High if vendor-qualified</strong></p>
+<h3>Repeatability</h3>
+<p><strong>Very High</strong></p>
+<h3>Decision-maker clarity</h3>
+<p><strong>Medium</strong></p>
+<h3>Technical certainty</h3>
+<p><strong>High for AC/DC classes</strong>
+<strong>Medium for backend integration</strong></p>
+<h3>Procurement certainty</h3>
+<p><strong>Low–Medium</strong></p>
+<h3>Competitive/incumbent risk</h3>
+<p><strong>Very High</strong></p>
+<h3>Overall</h3>
+<p><strong>Strong commercial hypothesis, but difficult entry because Kia’s ecosystem is already mature</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="37-final-partnership-hypothesis">
+        <summary><span class="chev"></span><h2>37. Final Partnership Hypothesis</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Massive should approach Kia India as a physical EV-infrastructure fulfilment partner rather than as another charging-network platform. Kia already owns the customer layer through K-Charge and relies on third-party CPOs, charger manufacturers and installers underneath it. Massive’s strongest entry is therefore to compete for a regional execution role in home charging, dealer fast-charger deployment and O&amp;M, beginning with a small Lucknow or NCR pilot. If Massive can prove faster installation, strong RWA/electrical execution and higher charger uptime at an OEM-grade SLA, the model could scale into Tier-2/3/4 EV-ready city rollouts and, where Massive adds differentiated sites, eventual K-Charge CPO integration.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="38-task-8-status">
+        <summary><span class="chev"></span><h2>38. Task 8 Status</h2></summary>
+        <div class="secbody prose"><p><strong>Kia partnership hypothesis created: YES</strong></p>
+<p>Before finalising it as assignment-ready:</p>
+<ol>
+<li>identify current home-charger vendor;</li>
+<li>identify current dealer charger vendors;</li>
+<li>identify O&amp;M provider;</li>
+<li>determine current installation SLAs;</li>
+<li>confirm K-Charge CPO roster;</li>
+<li>determine whether Massive is already integrated;</li>
+<li>identify Kia EV infrastructure owner;</li>
+<li>assess Massive supplier-qualification readiness.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="39-sequence">
+        <summary><span class="chev"></span><h2>39. Sequence</h2></summary>
+        <div class="secbody prose"><p>Task 8 partnership hypotheses:</p>
+<ol>
+<li>TVS — complete</li>
+<li>River — complete</li>
+<li>VIDA — complete</li>
+<li><strong>Kia — complete</strong></li>
+<li>BMW</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,994 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero VIDA — Base Research File</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Hero VIDA — OEM Research Dossier</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html" class="on">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Hero VIDA · Research appendix</p>
+        <h1>Hero VIDA — OEM Research Dossier</h1>
+        <p class="src">Hero_VIDA_Research_File.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">48 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Perspective:</strong> External candidate using public, verifiable information</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="0-executive-research-snapshot">
+        <summary><span class="chev"></span><h2>0. Executive Research Snapshot</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>EV position:</strong> Hero MotoCorp’s Emerging Mobility brand has moved from a slow start into one of India’s fastest-growing E2W players.</li>
+<li><strong>FY26:</strong> Hero reported <strong>151,748 VIDA retail units</strong>, about 2.9x / +190% YoY; FADA separately recorded 144,330 Hero MotoCorp E2W registrations (+196.13%).</li>
+<li><strong>July 2026:</strong> VIDA crossed <strong>300,000 cumulative retail sales</strong> and had its best-ever month; current market share around 11%.</li>
+<li><strong>Distribution:</strong> 900+ touchpoints across 415 cities and 700+ dealers reported in August 2026; official VIDA site states 700+ service stations.</li>
+<li><strong>Charging:</strong> VIDA site advertises <strong>5,900+ fast-charging points</strong>, plus home and community charging. The ecosystem is strongly connected to Ather Grid / LECCS.</li>
+<li><strong>Strategic constraint for Massive:</strong> Hero is a major strategic investor in Ather, and Ather owns India’s most developed two-wheeler fast-charging network. Massive cannot credibly propose “replace Ather.”</li>
+<li><strong>Best Massive wedge:</strong> Complement the existing ecosystem — dealer/community/fleet charging in coverage gaps, O&amp;M, or incremental LECCS-compatible infrastructure if Massive hardware is fully compatible and commercially superior.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="one-line-working-hypothesis">
+        <summary><span class="chev"></span><h2>One-line working hypothesis</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>VIDA has strong growth and a huge network-expansion need, but charging is strategically intertwined with Ather; Massive’s opportunity is complementary deployment and operations in specific gaps, not a replacement network.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-company-and-ev-business-overview">
+        <summary><span class="chev"></span><h2>1. Company and EV Business Overview</h2></summary>
+        <div class="secbody prose"><p>VIDA is Hero MotoCorp’s electric / Emerging Mobility business.</p>
+<p>Hero’s FY26 results describe VIDA as a landmark growth business:</p>
+<ul>
+<li>highest-ever annual retail</li>
+<li>mass-market expansion through VX2</li>
+<li>BaaS adoption</li>
+<li>new youth mobility products</li>
+<li>future motorcycle concepts</li>
+<li>continued investment in EV capacity</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="leadership">
+        <summary><span class="chev"></span><h2>Leadership</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>Kausalya Nandakumar — Chief Business Officer, Emerging Mobility Business Unit, Hero MotoCorp</strong></li>
+<li><strong>Harshavardhan Chitale — CEO, Hero MotoCorp</strong> (overall corporate leadership)</li>
+<li>Kausalya is especially relevant because Hero’s July 2026 Nepal launch explicitly identifies her as CBO of the business unit responsible for VIDA.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-current-ev-product-portfolio">
+        <summary><span class="chev"></span><h2>2. Current EV Product Portfolio</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="vida-vx2-plus">
+        <summary><span class="chev"></span><h2>VIDA VX2 Plus</h2></summary>
+        <div class="secbody prose"><p>Current variants include:</p>
+<h3>VX2 Plus 4.4 kWh</h3>
+<ul>
+<li>4.4 kWh removable battery</li>
+<li><strong>187 km IDC</strong></li>
+<li>90 km/h</li>
+<li>1,000 W home charger</li>
+<li>fast charging 0–80%: about 65 min</li>
+<li>AC charging 20–80%: about 2 h 28 min</li>
+</ul>
+<h3>VX2 Plus 3.4 kWh</h3>
+<ul>
+<li>3.4 kWh removable battery</li>
+<li><strong>146 km IDC</strong></li>
+<li>80 km/h</li>
+<li>580 W charger</li>
+<li>fast charging 0–80%: about 62 min</li>
+<li>AC 20–80%: about 3 h 33 min</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="vida-vx2-go">
+        <summary><span class="chev"></span><h2>VIDA VX2 Go</h2></summary>
+        <div class="secbody prose"><p>Current portfolio includes multiple configurations.</p>
+<p>VIDA’s current homepage shows:</p>
+<ul>
+<li>VX2 Go 3.1 kWh</li>
+<li>~127 km IDC</li>
+<li>70 km/h</li>
+</ul>
+<h3>VX2 Go FB — fixed-battery variant</h3>
+<p>Launched 31 July 2026:</p>
+<ul>
+<li>3.1 kWh fixed battery</li>
+<li>128 km certified range</li>
+<li>70 km/h</li>
+<li>direct plug charging from standard wall socket</li>
+<li>DC fast-charging support</li>
+<li>0–80% about 65 min</li>
+<li>deliveries scheduled from early August 2026</li>
+</ul>
+<p>This is strategically important because VIDA is no longer exclusively removable-battery.</p>
+</div>
+      </details>
+      <details class="sec" id="vida-v2">
+        <summary><span class="chev"></span><h2>VIDA V2</h2></summary>
+        <div class="secbody prose"><p>Current VIDA site continues to list:</p>
+<ul>
+<li>V2 Pro</li>
+<li>V2 Plus</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dirt-e-k3">
+        <summary><span class="chev"></span><h2>DIRT.E K3</h2></summary>
+        <div class="secbody prose"><p>Electric youth/off-road product positioned as part of VIDA’s broader future-mobility strategy.</p>
+</div>
+      </details>
+      <details class="sec" id="future-concepts">
+        <summary><span class="chev"></span><h2>Future / concepts</h2></summary>
+        <div class="secbody prose"><p>Hero’s FY26 results say VIDA:</p>
+<ul>
+<li>unveiled the <strong>NOVUS</strong> portfolio</li>
+<li>showed <strong>electric motorcycle concepts at EICMA 2025</strong></li>
+<li>continues strategic collaboration/investment in future electric mobility</li>
+</ul>
+<p>Hero also has a strategic relationship with Zero Motorcycles for premium electric motorcycles, while Ather and Euler investments broaden its EV ecosystem exposure.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-ev-sales-growth-and-market-position">
+        <summary><span class="chev"></span><h2>3. EV Sales, Growth and Market Position</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="hero-official-fy26">
+        <summary><span class="chev"></span><h2>Hero official FY26</h2></summary>
+        <div class="secbody prose"><ul>
+<li>VIDA annual retail: <strong>151,748</strong></li>
+<li>Growth: approximately <strong>190%</strong></li>
+<li>2.9x FY25</li>
+<li>Market share rose from <strong>6.1% in March FY25 to 11.2% in March FY26</strong></li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="fada-fy26">
+        <summary><span class="chev"></span><h2>FADA FY26</h2></summary>
+        <div class="secbody prose"><p>FADA retail registration data reported:</p>
+<ul>
+<li>Hero MotoCorp E2W: <strong>144,330</strong></li>
+<li>FY25: 48,738</li>
+<li>Growth: <strong>196.13%</strong></li>
+<li>Implied FY26 share of E2W retail: ~10.3%</li>
+</ul>
+<p>Difference vs Hero’s 151,748 should be treated as dataset/coverage/reporting difference, not reconciled by assumption.</p>
+</div>
+      </details>
+      <details class="sec" id="july-2026">
+        <summary><span class="chev"></span><h2>July 2026</h2></summary>
+        <div class="secbody prose"><p>Autocar Professional reported:</p>
+<ul>
+<li>VIDA crossed <strong>300,000 cumulative retail sales</strong></li>
+<li>July was its best-ever month</li>
+<li>roughly <strong>11%</strong> market share</li>
+<li>VIDA ranked <strong>#4</strong> behind TVS, Bajaj and Ather</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-distribution-and-service-network">
+        <summary><span class="chev"></span><h2>4. Distribution and Service Network</h2></summary>
+        <div class="secbody prose"><p>Current August 2026 reporting:</p>
+<ul>
+<li><strong>900+ touchpoints</strong></li>
+<li><strong>415 cities</strong></li>
+<li><strong>700+ dealers</strong></li>
+</ul>
+<p>VIDA’s own current site states:</p>
+<ul>
+<li><strong>700+ service stations</strong></li>
+<li>24x7 roadside-assistance positioning</li>
+</ul>
+<h3>Manufacturing / capacity</h3>
+<p>Hero has been scaling VIDA manufacturing at Chittoor, Andhra Pradesh:</p>
+<ul>
+<li>capacity reportedly increased from roughly 15,000/month to 25,000/month</li>
+<li>further plan to reach about <strong>50,000/month</strong></li>
+<li>Hero announced over ₹1,500 crore FY27 capex at company level, with EV capacity a key growth area</li>
+</ul>
+<h3>Global expansion</h3>
+<p>VIDA entered <strong>Nepal in July 2026</strong> through CG Motors, marking the brand’s first international market.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-current-charging-strategy">
+        <summary><span class="chev"></span><h2>5. Current Charging Strategy</h2></summary>
+        <div class="secbody prose"><p>VIDA has one of India’s strongest dedicated E2W charging propositions.</p>
+</div>
+      </details>
+      <details class="sec" id="a-fast-charging-network">
+        <summary><span class="chev"></span><h2>A. Fast-charging network</h2></summary>
+        <div class="secbody prose"><p>Current VIDA website:</p>
+<ul>
+<li><strong>5,900+ fast-charging points</strong></li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="b-ather-grid-leccs-interoperability">
+        <summary><span class="chev"></span><h2>B. Ather Grid / LECCS interoperability</h2></summary>
+        <div class="secbody prose"><p>VIDA users have access to charging including Ather Grid infrastructure.</p>
+<p>Ather’s August 2026 public material states:</p>
+<ul>
+<li><strong>6,100+ public fast chargers</strong></li>
+<li>395+ cities</li>
+<li>built around <strong>LECCS — Light Electric Combined Charging System</strong></li>
+</ul>
+<p>LECCS has been adopted beyond Ather and is important as an open/light-EV standard.</p>
+<h3>Strategic ownership context</h3>
+<p>Hero MotoCorp is a major investor in Ather. In July 2026 Hero approved an <strong>additional investment of up to ₹1,000 crore</strong> in Ather Energy. Hero’s stock-exchange filing explicitly describes Ather as operating its own charging infrastructure.</p>
+<p>This means the VIDA–Ather charging relationship is not a casual vendor tie. It is strategically reinforced by ownership/investment.</p>
+</div>
+      </details>
+      <details class="sec" id="c-home-charging">
+        <summary><span class="chev"></span><h2>C. Home charging</h2></summary>
+        <div class="secbody prose"><p>Most VIDA products use removable batteries, allowing charging:</p>
+<ul>
+<li>at home</li>
+<li>office</li>
+<li>other standard-socket locations</li>
+</ul>
+<p>VX2 Go FB adds fixed-battery direct-plug charging.</p>
+</div>
+      </details>
+      <details class="sec" id="d-community-charging">
+        <summary><span class="chev"></span><h2>D. Community charging</h2></summary>
+        <div class="secbody prose"><p>VIDA explicitly markets <strong>community charging</strong> in residential societies/common areas.</p>
+</div>
+      </details>
+      <details class="sec" id="e-dealer-service-support">
+        <summary><span class="chev"></span><h2>E. Dealer/service support</h2></summary>
+        <div class="secbody prose"><p>Charging is integrated with a rapidly expanding dealer/service ecosystem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-digital-charging-experience">
+        <summary><span class="chev"></span><h2>6. Digital Charging Experience</h2></summary>
+        <div class="secbody prose"><p>The <strong>My VIDA app / VIDA Edge</strong> supports connected ownership functions, including:</p>
+<ul>
+<li>vehicle stats</li>
+<li>location</li>
+<li>remote functions</li>
+<li>charging/ownership support</li>
+</ul>
+<p>Ather Grid’s LECCS environment also supports seamless public charging for compatible scooters.</p>
+<h3>Implication for Massive</h3>
+<p>VIDA already has:</p>
+<ul>
+<li>home/removable-battery flexibility</li>
+<li>fast public network</li>
+<li>strong charging-standard alignment</li>
+<li>strategic relationship with Ather</li>
+</ul>
+<p>Therefore Massive’s software/network pitch must <strong>complement</strong> this ecosystem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-charging-strategic-partners">
+        <summary><span class="chev"></span><h2>7. Charging / Strategic Partners</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="ather-energy">
+        <summary><span class="chev"></span><h2>Ather Energy</h2></summary>
+        <div class="secbody prose"><p>This is the most important charging relationship.</p>
+<ul>
+<li>Ather Grid provides a major share of compatible fast-charging access.</li>
+<li>Hero is a significant strategic shareholder in Ather.</li>
+<li>Hero approved another up-to-₹1,000-crore Ather investment in July 2026.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="charger-network-ecosystem">
+        <summary><span class="chev"></span><h2>Charger/network ecosystem</h2></summary>
+        <div class="secbody prose"><p>VIDA’s 5,900+ point claim appears to include Ather Grid and compatible partner infrastructure.</p>
+</div>
+      </details>
+      <details class="sec" id="broader-strategic-investments">
+        <summary><span class="chev"></span><h2>Broader strategic investments</h2></summary>
+        <div class="secbody prose"><p>Hero also invests in / collaborates with:</p>
+<ul>
+<li>Euler Motors — electric commercial mobility</li>
+<li>Zero Motorcycles — premium electric motorcycles</li>
+</ul>
+<p>These signal that Hero’s electrification strategy extends beyond scooters.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-recent-strategic-moves-last-12-18-months">
+        <summary><span class="chev"></span><h2>8. Recent Strategic Moves — Last 12–18 Months</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Development</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2025</td>
+<td>VX2 mass-market push</td>
+<td>Broadens addressable EV market</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>BaaS launched</td>
+<td>Reduces upfront cost</td>
+</tr>
+<tr>
+<td>EICMA 2025</td>
+<td>NOVUS / electric motorcycle concepts</td>
+<td>Expands future portfolio</td>
+</tr>
+<tr>
+<td>FY26</td>
+<td>VIDA retail reaches 151,748</td>
+<td>EV business achieves real scale</td>
+</tr>
+<tr>
+<td>Apr 2026</td>
+<td>“6 for 6” campaign pledges fast chargers</td>
+<td>Continued infrastructure investment</td>
+</tr>
+<tr>
+<td>Jul 2026</td>
+<td>VX2 Plus 4.4 kWh / portfolio expansion</td>
+<td>Higher range and product breadth</td>
+</tr>
+<tr>
+<td>Jul 2026</td>
+<td>Hero approves up to ₹1,000 cr additional Ather investment</td>
+<td>Deepens strategic link to charging-network leader</td>
+</tr>
+<tr>
+<td>26 Jul 2026</td>
+<td>VIDA enters Nepal</td>
+<td>First international expansion</td>
+</tr>
+<tr>
+<td>31 Jul 2026</td>
+<td>VX2 Go fixed-battery variant</td>
+<td>Broadens charging architecture</td>
+</tr>
+<tr>
+<td>Jul/Aug 2026</td>
+<td>VIDA passes 300k cumulative retail</td>
+<td>Scale inflection</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-customer-charging-problem">
+        <summary><span class="chev"></span><h2>9. Customer Charging Problem</h2></summary>
+        <div class="secbody prose"><p>VIDA has reduced several typical scooter EV problems:</p>
+<ul>
+<li>removable batteries</li>
+<li>home charging</li>
+<li>community charging</li>
+<li>5,900+ public fast points</li>
+<li>extensive service network</li>
+</ul>
+<p>The likely remaining problems are more about <strong>density and execution</strong>:</p>
+<ul>
+<li>new cities</li>
+<li>Tier-2/3 locations</li>
+<li>community/society installations</li>
+<li>dealer/service charging</li>
+<li>high-use fleet/delivery customers</li>
+<li>O&amp;M of a growing network</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-charging-infrastructure-gap">
+        <summary><span class="chev"></span><h2>10. Charging Infrastructure Gap</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="existing-strengths">
+        <summary><span class="chev"></span><h2>Existing strengths</h2></summary>
+        <div class="secbody prose"><ul>
+<li>5,900+ fast-charging points</li>
+<li>Ather Grid access</li>
+<li>LECCS ecosystem</li>
+<li>removable battery products</li>
+<li>community charging</li>
+<li>700+ service stations</li>
+<li>900+ touchpoints</li>
+<li>strategic ownership link to Ather</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="potential-gaps">
+        <summary><span class="chev"></span><h2>Potential gaps</h2></summary>
+        <div class="secbody prose"><ul>
+<li>charging density in new cities</li>
+<li>community charging deployment</li>
+<li>fleet/commercial charging</li>
+<li>dealer/site O&amp;M</li>
+<li>supplementary compatible fast chargers</li>
+<li>coverage outside highest-density Ather markets</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="urgency">
+        <summary><span class="chev"></span><h2>Urgency</h2></summary>
+        <div class="secbody prose"><p><strong>Medium–High because VIDA is scaling quickly, but low for a replacement-network proposition.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-massive-charging-fit">
+        <summary><span class="chev"></span><h2>11. Massive Charging Fit</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Massive capability</th>
+<th>Fit</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2W/3W charging hardware</td>
+<td>Potentially High</td>
+<td>Must verify LECCS / VIDA compatibility</td>
+</tr>
+<tr>
+<td>Community charging</td>
+<td>High</td>
+<td>Strong fit with Massive property/RWA capabilities</td>
+</tr>
+<tr>
+<td>Dealer charging</td>
+<td>High potential</td>
+<td>900+ touchpoints expanding</td>
+</tr>
+<tr>
+<td>Public CPO</td>
+<td>Medium</td>
+<td>Must complement Ather, not duplicate</td>
+</tr>
+<tr>
+<td>Fleet charging</td>
+<td>Medium–High</td>
+<td>Relevant if VIDA develops commercial/fleet channels</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Low–Medium</td>
+<td>Existing ecosystem is developed</td>
+</tr>
+<tr>
+<td>O&amp;M</td>
+<td>High potential</td>
+<td>Multi-city infrastructure operations</td>
+</tr>
+<tr>
+<td>Payments/roaming</td>
+<td>Medium</td>
+<td>Existing VIDA/Ather experience already strong</td>
+</tr>
+<tr>
+<td>Site development</td>
+<td>High</td>
+<td>New cities / communities / dealer sites</td>
+</tr>
+</tbody></table></div>
+</div>
+      </details>
+      <details class="sec" id="best-massive-wedge">
+        <summary><span class="chev"></span><h2>Best Massive wedge</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>LECCS-compatible community/dealer/fleet charging deployment and O&amp;M in specific coverage gaps, positioned as additive to VIDA/Ather.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-partnership-hypotheses">
+        <summary><span class="chev"></span><h2>12. Partnership Hypotheses</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="hypothesis-a-community-charging">
+        <summary><span class="chev"></span><h2>Hypothesis A — Community charging</h2></summary>
+        <div class="secbody prose"><ul>
+<li>VIDA already markets community charging.</li>
+<li>Massive has RWA/property deployment capability.</li>
+<li>Massive could install/operate compatible chargers in apartments/societies.</li>
+<li><strong>Strong conceptual fit.</strong></li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="hypothesis-b-dealer-service-charging-scale">
+        <summary><span class="chev"></span><h2>Hypothesis B — Dealer/service charging scale</h2></summary>
+        <div class="secbody prose"><ul>
+<li>900+ touchpoints / 415 cities.</li>
+<li>Massive could standardise selected site deployments and O&amp;M.</li>
+<li>Needs technical compatibility and Hero vendor approval.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="hypothesis-c-fill-ather-vida-network-gaps">
+        <summary><span class="chev"></span><h2>Hypothesis C — Fill Ather/VIDA network gaps</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Add compatible charging sites where Ather Grid density is weak.</li>
+<li>Must demonstrate genuine unique site coverage.</li>
+<li>Pitch explicitly as <strong>complementary</strong>.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="hypothesis-d-fleet-high-utilisation-scooter-charging">
+        <summary><span class="chev"></span><h2>Hypothesis D — Fleet/high-utilisation scooter charging</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Delivery/mobility fleets can create predictable charger utilisation.</li>
+<li>Massive fleet/CPO operations may fit if VIDA is pursuing B2B channels.</li>
+</ul>
+<h3>Preferred working hypothesis</h3>
+<p><strong>Community + dealer/fleet charging in network gaps.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-organisation-contact-map-provisional">
+        <summary><span class="chev"></span><h2>13. Organisation / Contact Map — Provisional</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>Kausalya Nandakumar — Chief Business Officer, Emerging Mobility Business Unit, Hero MotoCorp</strong><br>Very high relevance. Publicly represents VIDA strategy and international expansion.</li>
+<li><strong>Harshavardhan Chitale — CEO, Hero MotoCorp</strong><br>Executive authority, but likely too senior for first operational outreach.</li>
+<li>Need to identify:<ul>
+<li>VIDA charging/ecosystem lead</li>
+<li>retail/network development</li>
+<li>after-sales/service</li>
+<li>strategic partnerships/procurement</li>
+</ul>
+</li>
+</ul>
+<p>Kausalya is currently one of the strongest provisional contact candidates across the five OEMs because her remit is directly tied to the business unit.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-strategic-fit-evidence-bank">
+        <summary><span class="chev"></span><h2>16. Strategic Fit — Evidence Bank</h2></summary>
+        <div class="secbody prose"><ul>
+<li>FY26 VIDA retail: <strong>151,748</strong>, +190%.</li>
+<li>Mar FY26 market share: <strong>11.2%</strong>.</li>
+<li>300k cumulative retail crossed by Aug 2026.</li>
+<li>900+ touchpoints / 415 cities.</li>
+<li>700+ dealers; 700+ service stations.</li>
+<li>5,900+ fast charging points.</li>
+<li>Ather Grid / LECCS is strategically entrenched.</li>
+<li>Hero approved up to ₹1,000 crore additional Ather investment in Jul 2026.</li>
+<li>Capacity planned toward ~50k units/month.</li>
+</ul>
+<h3>Draft strategic-fit direction</h3>
+<p>VIDA is scaling quickly across products, dealers and cities, but its public fast-charging strategy is already deeply linked to Ather Grid and LECCS. Massive should therefore avoid pitching a replacement network. The credible wedge is complementary: LECCS-compatible community, dealer or fleet charging plus site development/O&amp;M in coverage gaps created by VIDA’s rapid expansion.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-preliminary-priority-view">
+        <summary><span class="chev"></span><h2>17. Preliminary Priority View</h2></summary>
+        <div class="secbody prose"><p><strong>Signal:</strong> Strong volume/timing, but partner conflict must be handled intelligently.</p>
+<p>Positive:</p>
+<ul>
+<li>rapid growth</li>
+<li>network expansion</li>
+<li>large service footprint</li>
+<li>infrastructure still scaling</li>
+<li>technical 2W fit with Massive</li>
+</ul>
+<p>Constraint:</p>
+<ul>
+<li>Hero–Ather strategic relationship makes public-network replacement unrealistic.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-risks">
+        <summary><span class="chev"></span><h2>18. Risks</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Ather is both charging partner and strategic investee.</li>
+<li>Massive hardware compatibility with LECCS must be proven.</li>
+<li>Hero has large internal/vendor procurement processes.</li>
+<li>Removable batteries reduce public-charging dependence for many users.</li>
+<li>Generic CMS/roaming adds limited value.</li>
+<li>Hero may prefer Ather or incumbent vendors for new charging infrastructure.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-information-gaps">
+        <summary><span class="chev"></span><h2>19. Information Gaps</h2></summary>
+        <div class="secbody prose"><ol>
+<li>Exact share of 5,900+ points operated by Ather vs other partners.</li>
+<li>VIDA charger procurement model.</li>
+<li>Community-charging deployment partner(s).</li>
+<li>Dealer charger counts/specifications.</li>
+<li>Fleet/B2B strategy.</li>
+<li>LECCS compatibility of Massive hardware.</li>
+<li>Current VIDA charging/ecosystem decision-maker.</li>
+<li>Geographic charging gaps.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-source-register">
+        <summary><span class="chev"></span><h2>20. Source Register</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>VIDA current site</strong><br><a href="https://www.vidaworld.com/">https://www.vidaworld.com/</a></li>
+<li><strong>VIDA VX2 Plus</strong><br><a href="https://www.vidaworld.com/vx2-plus-electric-scooter.html">https://www.vidaworld.com/vx2-plus-electric-scooter.html</a></li>
+<li><strong>Hero MotoCorp FY26 results — official</strong><br><a href="https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/may-pdf%27s/press_release_hero_motocorp_reports_record_high_revenue_and_profit_after_tax_in_its_25th_consecutive_year_of_industry_leadership.pdf">https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/may-pdf%27s/press_release_hero_motocorp_reports_record_high_revenue_and_profit_after_tax_in_its_25th_consecutive_year_of_industry_leadership.pdf</a></li>
+<li><strong>FADA FY26 E2W data — ETAuto</strong><br><a href="https://auto.economictimes.indiatimes.com/news/two-wheelers/tvs-motor-dominates-as-electric-two-wheeler-sales-surge-to-65-market-share-in-fy26/130087804">https://auto.economictimes.indiatimes.com/news/two-wheelers/tvs-motor-dominates-as-electric-two-wheeler-sales-surge-to-65-market-share-in-fy26/130087804</a></li>
+<li><strong>VIDA crosses 300k / distribution / capacity — Autocar Professional</strong><br><a href="https://www.autocarpro.in/analysis-sales/hero-vida-sells-100000-e-scooters-in-5-months-crosses-300000-milestone-133880">https://www.autocarpro.in/analysis-sales/hero-vida-sells-100000-e-scooters-in-5-months-crosses-300000-milestone-133880</a></li>
+<li><strong>VX2 Go FB launch — Autocar Professional</strong><br><a href="https://www.autocarpro.in/news/hero-motocorp-launches-fixed-battery-variant-of-vida-vx2-ev-scooter-133838">https://www.autocarpro.in/news/hero-motocorp-launches-fixed-battery-variant-of-vida-vx2-ev-scooter-133838</a></li>
+<li><strong>Ather Grid current public network — 7 Aug 2026</strong><br><a href="https://www.atherenergy.com/blog/ather-grid-fast-charging-electric-scooters-india">https://www.atherenergy.com/blog/ather-grid-fast-charging-electric-scooters-india</a></li>
+<li><strong>Hero additional Ather investment — stock exchange disclosure, 14 Jul 2026</strong><br><a href="https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/statutory-filings/announcements/outcome-of-board-meetings/2025-2026/StockExchangeDisclosure.pdf">https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/investors/statutory-filings/announcements/outcome-of-board-meetings/2025-2026/StockExchangeDisclosure.pdf</a></li>
+<li><strong>VIDA Nepal / Kausalya Nandakumar role — official, 26 Jul 2026</strong><br><a href="https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/july-pdf%27s/Press_Release_VIDA_Marks_its_Global_Debut_with_Entry_into_Nepal.pdf">https://www.heromotocorp.com/content/dam/hero-aem-website/in/en-in/company-section/press-releases/2026/july-pdf%27s/Press_Release_VIDA_Marks_its_Global_Debut_with_Entry_into_Nepal.pdf</a></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-fact-check-log">
+        <summary><span class="chev"></span><h2>21. Fact-Check Log</h2></summary>
+        <div class="secbody prose"><ul>
+<li><input checked="" disabled="" type="checkbox"> Hero company retail and FADA registration figures kept separate.</li>
+<li><input checked="" disabled="" type="checkbox"> Current 5,900+ VIDA charging figure sourced to VIDA.</li>
+<li><input checked="" disabled="" type="checkbox"> Ather’s later 6,100+ figure not treated as exactly equal to VIDA access.</li>
+<li><input checked="" disabled="" type="checkbox"> Ather investment relationship verified through Hero filing.</li>
+<li><input checked="" disabled="" type="checkbox"> Fixed-battery VX2 Go recognised despite general VIDA site copy saying removable batteries.</li>
+<li><input disabled="" type="checkbox"> Massive LECCS compatibility to verify.</li>
+<li><input disabled="" type="checkbox"> Full current charging partner map to verify.</li>
+<li><input disabled="" type="checkbox"> Contact #2 and reachability to research.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-final-assignment-output">
+        <summary><span class="chev"></span><h2>22. Final Assignment Output</h2></summary>
+        <div class="secbody prose"><p><strong>Not finalised.</strong><br>VIDA remains strategically attractive, but any recommendation must explicitly account for Hero’s deep Ather relationship.</p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

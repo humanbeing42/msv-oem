@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Mobility — Problem Ownership Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 9 — River Mobility Problem-Ownership Map</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html" class="on">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">River Mobility · Research appendix</p>
+        <h1>Task 9 — River Mobility Problem-Ownership Map</h1>
+        <p class="src">River_Mobility_Problem_Ownership_Map.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">61 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Purpose:</strong> Identify the functions and people inside River Mobility most likely to own the charging/electrical rollout problem diagnosed in Tasks 7–8.<br><strong>Lens:</strong> External candidate using public information.<br><strong>Important:</strong> This is an ownership map, not the final contact shortlist. Task 10 will build the 4–6 person longlist; Tasks 11–12 will validate and rank the final primary + alternate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-problem-we-are-mapping-ownership-for">
+        <summary><span class="chev"></span><h2>1. Problem We Are Mapping Ownership For</h2></summary>
+        <div class="secbody prose"><p>Our working River partnership hypothesis is:</p>
+<blockquote>
+<p><strong>Massive should support River as a regional charging-and-electrical execution partner for its rapidly expanding retail/service network, beginning with store/service charging standardisation and optional customer home-charging installation in Delhi-NCR.</strong></p>
+</blockquote>
+<p>The core business question is:</p>
+<blockquote>
+<p><strong>As River expands from 75+ stores toward hundreds of locations, who inside River is accountable for making each dealer/service site operationally ready and ensuring the customer charging experience remains consistent?</strong></p>
+</blockquote>
+<p>Unlike TVS, River&#39;s problem is not centred on fleet charging.</p>
+<p>The ownership chain is more likely to span:</p>
+<ol>
+<li><strong>Dealer Development — new-site rollout</strong></li>
+<li><strong>Customer Experience — ownership journey</strong></li>
+<li><strong>Service — workshop / field execution</strong></li>
+<li><strong>Product / Engineering — charging compatibility</strong></li>
+<li><strong>CEO / Founders — expansion standards and strategic sponsorship</strong></li>
+<li><strong>Purchase / Procurement — vendor qualification</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-executive-summary-ownership-hierarchy">
+        <summary><span class="chev"></span><h2>2. Executive Summary — Ownership Hierarchy</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-organisational-doorway">
+        <summary><span class="chev"></span><h2>Primary organisational doorway</h2></summary>
+        <div class="secbody prose"><h3><strong>Dealer Development</strong></h3>
+<p>This is the function most directly aligned with Massive&#39;s proposed first use case:</p>
+<ul>
+<li>new River stores;</li>
+<li>dealership onboarding;</li>
+<li>physical site standards;</li>
+<li>service-area requirements;</li>
+<li>regional rollout.</li>
+</ul>
+<h3>Strongest publicly identified owner</h3>
+<h3><strong>Rituraj Singh</strong></h3>
+<p><strong>Head of Dealer Development — River Mobility</strong></p>
+<p><strong>Ownership confidence: High</strong><br><strong>Current-role confidence: Medium–High</strong></p>
+<p>Rituraj publicly announced that he joined River as Head of Dealer Development with the mandate to help establish River&#39;s network presence across India.</p>
+<p>That maps directly to the problem Massive wants to solve.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>dealer-network expansion;</li>
+<li>prospective dealer onboarding;</li>
+<li>site readiness;</li>
+<li>dealership operating standards;</li>
+<li>regional expansion;</li>
+<li>dealer partner coordination;</li>
+<li>rollout execution.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High</strong></p>
+<p>If Massive proposes:</p>
+<blockquote>
+<p>&quot;one standard charging/electrical package for every River store/service location&quot;</p>
+</blockquote>
+<p>Dealer Development is likely the first function that must care.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-customer-experience-owner">
+        <summary><span class="chev"></span><h2>3. Customer Experience Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Customer Experience</strong></h3>
+<p>River publicly places unusually high emphasis on customer experience.</p>
+<p>Recent reporting identifies:</p>
+<h3><strong>Roshan Harith</strong></h3>
+<p><strong>Head of Customer Experience — River Mobility</strong></p>
+<p><strong>Ownership confidence: High</strong><br><strong>Current-role confidence: High</strong></p>
+<p>A 2026 ETAuto event report identifies Roshan Harith as Head of Customer Experience at River Mobility.</p>
+<p>Professional-role data also shows that he moved from Ather&#39;s retail experience/network-development functions into River&#39;s Customer Experience leadership.</p>
+<h3>Why relevant</h3>
+<p>Our River hypothesis includes:</p>
+<ul>
+<li>customer home-charging readiness;</li>
+<li>apartment/RWA friction;</li>
+<li>installation quality;</li>
+<li>support;</li>
+<li>consistent ownership experience.</li>
+</ul>
+<p>Those are not merely electrical issues.</p>
+<p>They are customer-experience issues.</p>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>customer journey;</li>
+<li>retail experience;</li>
+<li>customer feedback;</li>
+<li>service experience;</li>
+<li>customer satisfaction;</li>
+<li>issue resolution;</li>
+<li>consistency across stores.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High for home charging and customer installation.</strong></p>
+<h3>Working role</h3>
+<p><strong>Co-primary operational owner</strong>, especially if the partnership includes customer home installation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-service-owner">
+        <summary><span class="chev"></span><h2>4. Service Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>National Service / Aftersales</strong></h3>
+<p>River insists that its retail expansion include meaningful service capability.</p>
+<p>Recent company and media reporting shows:</p>
+<ul>
+<li>every dealership is expected to include service infrastructure;</li>
+<li>River closely monitors service-centre operations;</li>
+<li>service quality is central to its expansion model.</li>
+</ul>
+<p>A publicly cited River executive is:</p>
+<h3><strong>Sachin Patial</strong></h3>
+<p><strong>Service Head — River Mobility</strong></p>
+<p><strong>Ownership confidence: High for function</strong><br><strong>Current-role confidence: Medium</strong></p>
+<p>River warranty announcements in 2025 quoted Sachin Patial as Service Head.</p>
+<h3>Why relevant</h3>
+<p>Massive&#39;s proposed site package could affect:</p>
+<ul>
+<li>service-centre charging;</li>
+<li>workshop electrical infrastructure;</li>
+<li>demo/service vehicle charging;</li>
+<li>emergency vehicle charging;</li>
+<li>charger maintenance;</li>
+<li>field support.</li>
+</ul>
+<h3>What he likely owns / influences</h3>
+<ul>
+<li>service standards;</li>
+<li>workshop capability;</li>
+<li>service network;</li>
+<li>technician operations;</li>
+<li>aftersales readiness;</li>
+<li>service escalation.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Very High for store/service charging infrastructure.</strong></p>
+<h3>Validation needed</h3>
+<p>Confirm that Sachin Patial remains River&#39;s current national Service Head in August 2026.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-technical-product-owner">
+        <summary><span class="chev"></span><h2>5. Technical / Product Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Product / Engineering</strong></h3>
+<p>Massive&#39;s home/store proposition is technically simpler than TVS fleet charging, but technical ownership still matters.</p>
+<p>Questions include:</p>
+<ul>
+<li>approved charger specifications;</li>
+<li>fast-charging compatibility;</li>
+<li>electrical requirements;</li>
+<li>warranty implications;</li>
+<li>future-product charging architecture.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="confirmed-founder">
+        <summary><span class="chev"></span><h2>Confirmed founder</h2></summary>
+        <div class="secbody prose"><h3><strong>Vipin George</strong></h3>
+<p><strong>Co-founder &amp; Chief Product Officer — River Mobility</strong></p>
+<p>River&#39;s current company/funding materials identify Vipin George as co-founder and Chief Product Officer.</p>
+<h3>Why relevant</h3>
+<p>Vipin is the strongest strategic/technical owner for:</p>
+<ul>
+<li>Indie charging architecture;</li>
+<li>future products;</li>
+<li>technical compatibility;</li>
+<li>product standards.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Medium for basic store/home electrical rollout.</strong><br><strong>Very High if the conversation moves into:</strong></p>
+<ul>
+<li>fast charging;</li>
+<li>charger integration;</li>
+<li>future products.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Technical/product gatekeeper.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-ceo-business-sponsor">
+        <summary><span class="chev"></span><h2>6. CEO / Business Sponsor</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="confirmed-person">
+        <summary><span class="chev"></span><h2>Confirmed person</h2></summary>
+        <div class="secbody prose"><h3><strong>Aravind Mani</strong></h3>
+<p><strong>Co-founder &amp; CEO — River Mobility</strong></p>
+<p><strong>Ownership confidence: Very High</strong></p>
+<p>Aravind is more relevant here than a CEO would be at a much larger OEM.</p>
+<p>Why?</p>
+<p>River remains strongly founder-led.</p>
+<p>Recent reporting shows Aravind personally:</p>
+<ul>
+<li>defines national expansion targets;</li>
+<li>discusses dealer economics;</li>
+<li>insists that every dealer include adequate service infrastructure;</li>
+<li>monitors detailed dealer/service data;</li>
+<li>emphasises maintaining service quality as the company scales.</li>
+</ul>
+<h3>What he likely owns</h3>
+<ul>
+<li>expansion strategy;</li>
+<li>capital allocation;</li>
+<li>dealer-network philosophy;</li>
+<li>operating standards;</li>
+<li>customer-experience priorities;</li>
+<li>major strategic partnerships.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>High as senior sponsor.</strong></p>
+<p>Because River is still relatively lean, founder involvement in a regional pilot is plausible.</p>
+<h3>But should he automatically be the first contact?</h3>
+<p>Not necessarily.</p>
+<p>The better operating sequence may be:</p>
+<p><strong>Dealer Development / CX</strong>
+→ validates practical need</p>
+<p><strong>CEO</strong>
+→ sponsors broader rollout</p>
+<p>However, River&#39;s startup structure makes Aravind a much more credible direct contact than the CEO of BMW or TVS.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-purchase-procurement-owner">
+        <summary><span class="chev"></span><h2>7. Purchase / Procurement Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Purchase / Procurement</strong></h3>
+<p>Once River defines a requirement, procurement may own:</p>
+<ul>
+<li>vendor onboarding;</li>
+<li>commercial negotiation;</li>
+<li>electrical contractor qualification;</li>
+<li>charger sourcing;</li>
+<li>contracts;</li>
+<li>service terms.</li>
+</ul>
+<p>A 2025 industry-conference agenda identifies:</p>
+<h3><strong>Sudhir Eswaran</strong></h3>
+<p><strong>Head of Purchase — River Mobility</strong></p>
+<p><strong>Ownership confidence: Medium</strong><br><strong>Current-role confidence: Medium</strong></p>
+<h3>Why relevant</h3>
+<p>If Massive becomes:</p>
+<ul>
+<li>approved electrical vendor;</li>
+<li>charger supplier;</li>
+<li>installation partner;</li>
+</ul>
+<p>Purchase will likely enter the process.</p>
+<h3>Priority</h3>
+<p><strong>Later-stage gatekeeper</strong>, not the first discovery contact.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-dealer-development-is-more-important-than-generic-sales">
+        <summary><span class="chev"></span><h2>8. Dealer Development Is More Important Than Generic Sales</h2></summary>
+        <div class="secbody prose"><p>This is an important distinction.</p>
+<p>Our proposed River partnership is not primarily about:</p>
+<ul>
+<li>selling more scooters through marketing;</li>
+<li>consumer acquisition;</li>
+<li>fleet sales.</li>
+</ul>
+<p>It is about:</p>
+<ul>
+<li>opening locations;</li>
+<li>making sites operational;</li>
+<li>standardising infrastructure;</li>
+<li>maintaining customer experience.</li>
+</ul>
+<p>Therefore:</p>
+<blockquote>
+<p><strong>Dealer Development is more relevant than generic Sales.</strong></p>
+</blockquote>
+<p>Recent River hiring also confirms that Dealer Development is responsible for:</p>
+<ul>
+<li>identifying dealership markets;</li>
+<li>onboarding dealers;</li>
+<li>operational standards;</li>
+<li>service efficiency;</li>
+<li>dealership performance;</li>
+<li>compliance with company standards.</li>
+</ul>
+<p>That strongly validates the function.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-customer-experience-is-more-important-than-a-generic-charg">
+        <summary><span class="chev"></span><h2>9. Customer Experience Is More Important Than a Generic Charging Team</h2></summary>
+        <div class="secbody prose"><p>Our research has not identified a standalone River &quot;Charging Partnerships&quot; organisation.</p>
+<p>That is not surprising.</p>
+<p>River&#39;s current product is:</p>
+<ul>
+<li>home-charge oriented;</li>
+<li>low-power;</li>
+<li>consumer-focused.</li>
+</ul>
+<p>Therefore charging friction likely surfaces internally as:</p>
+<ul>
+<li>customer experience;</li>
+<li>dealer infrastructure;</li>
+<li>service;</li>
+</ul>
+<p>rather than as a large CPO/network function.</p>
+<p>This changes who Massive should call.</p>
+<p>The wrong search would be:</p>
+<blockquote>
+<p>&quot;Head of Charging, River&quot;</p>
+</blockquote>
+<p>The better question is:</p>
+<blockquote>
+<p><strong>Who owns the customer and store infrastructure problem created by charging?</strong></p>
+</blockquote>
+<p>That points to:</p>
+<ul>
+<li>Rituraj Singh;</li>
+<li>Roshan Harith;</li>
+<li>Sachin Patial.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-ownership-map">
+        <summary><span class="chev"></span><h2>10. Ownership Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Probable Owner</th>
+<th>Why It Matters</th>
+<th>Ownership of Our Problem</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Dealer Development</strong></td>
+<td><strong>Rituraj Singh</strong></td>
+<td>New sites, dealer onboarding, physical rollout</td>
+<td><strong>Primary operational owner</strong></td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Customer Experience</strong></td>
+<td><strong>Roshan Harith</strong></td>
+<td>Home charging, customer journey, consistency</td>
+<td><strong>Co-primary owner</strong></td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Service / Aftersales</strong></td>
+<td><strong>Sachin Patial</strong></td>
+<td>Workshop readiness, service infrastructure</td>
+<td><strong>Operational owner</strong></td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>Product / Engineering</strong></td>
+<td><strong>Vipin George</strong></td>
+<td>Charging architecture, technical approval</td>
+<td>Technical gatekeeper</td>
+<td>Very High</td>
+</tr>
+<tr>
+<td><strong>CEO / Business</strong></td>
+<td><strong>Aravind Mani</strong></td>
+<td>Expansion strategy, standards, major partnerships</td>
+<td>Senior business sponsor</td>
+<td>Very High</td>
+</tr>
+<tr>
+<td><strong>Purchase / Procurement</strong></td>
+<td><strong>Sudhir Eswaran</strong></td>
+<td>Vendor onboarding / commercial sourcing</td>
+<td>Later-stage gatekeeper</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Regional Dealer Development</strong></td>
+<td><strong>TBD</strong></td>
+<td>NCR execution</td>
+<td>Local implementation</td>
+<td>Function High / Person TBD</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-decision-chain-for-a-massive-pilot">
+        <summary><span class="chev"></span><h2>11. Decision Chain for a Massive Pilot</h2></summary>
+        <div class="secbody prose"><p>A realistic River pilot could follow this sequence.</p>
+</div>
+      </details>
+      <details class="sec" id="step-1-rollout-need">
+        <summary><span class="chev"></span><h2>Step 1 — Rollout need</h2></summary>
+        <div class="secbody prose"><h3>Dealer Development</h3>
+<p>Question:</p>
+<blockquote>
+<p>Is standardising charging/electrical setup across stores a real expansion pain?</p>
+</blockquote>
+<p>Likely owner:</p>
+<ul>
+<li>Rituraj Singh.</li>
+</ul>
+<p>If <strong>no</strong>:</p>
+<ul>
+<li>store-infrastructure part of the hypothesis weakens.</li>
+</ul>
+<p>If <strong>yes</strong>:</p>
+<ul>
+<li>define standard site package.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-2-customer-need">
+        <summary><span class="chev"></span><h2>Step 2 — Customer need</h2></summary>
+        <div class="secbody prose"><h3>Customer Experience</h3>
+<p>Question:</p>
+<blockquote>
+<p>Are customers actually facing home-charging electrical/RWA friction?</p>
+</blockquote>
+<p>Likely owner:</p>
+<ul>
+<li>Roshan Harith.</li>
+</ul>
+<p>If <strong>no</strong>:</p>
+<ul>
+<li>home-installation opportunity is small.</li>
+</ul>
+<p>If <strong>yes</strong>:</p>
+<ul>
+<li>design customer installation programme.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-3-service-requirements">
+        <summary><span class="chev"></span><h2>Step 3 — Service requirements</h2></summary>
+        <div class="secbody prose"><h3>Service Head</h3>
+<p>Question:</p>
+<blockquote>
+<p>What electrical/charging infrastructure must every service location have?</p>
+</blockquote>
+<p>Likely owner:</p>
+<ul>
+<li>Sachin Patial.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-4-technical-approval">
+        <summary><span class="chev"></span><h2>Step 4 — Technical approval</h2></summary>
+        <div class="secbody prose"><h3>Product / Engineering</h3>
+<p>Question:</p>
+<blockquote>
+<p>What charger/electrical setup is approved for Indie and future River products?</p>
+</blockquote>
+<p>Owner:</p>
+<ul>
+<li>Vipin George / product-engineering team.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-5-business-sponsorship">
+        <summary><span class="chev"></span><h2>Step 5 — Business sponsorship</h2></summary>
+        <div class="secbody prose"><h3>CEO</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does one regional execution partner help River scale faster without losing quality?</p>
+</blockquote>
+<p>Owner:</p>
+<ul>
+<li>Aravind Mani.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="step-6-vendor-onboarding">
+        <summary><span class="chev"></span><h2>Step 6 — Vendor onboarding</h2></summary>
+        <div class="secbody prose"><h3>Purchase</h3>
+<p>Question:</p>
+<ul>
+<li>pricing;</li>
+<li>capability;</li>
+<li>compliance;</li>
+<li>SLA;</li>
+<li>contract.</li>
+</ul>
+<p>Likely owner:</p>
+<ul>
+<li>Purchase / procurement.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-who-is-the-primary-owner">
+        <summary><span class="chev"></span><h2>12. Who Is the Primary Owner?</h2></summary>
+        <div class="secbody prose"><p>For the current Massive hypothesis:</p>
+</div>
+      </details>
+      <details class="sec" id="primary-operational-owner-rituraj-singh-dealer-development">
+        <summary><span class="chev"></span><h2>Primary operational owner: Rituraj Singh / Dealer Development</h2></summary>
+        <div class="secbody prose"><p>Because the first proposed pilot is:</p>
+<blockquote>
+<p>one River store/service location + home-install cohort.</p>
+</blockquote>
+<p>Dealer Development is likely closest to:</p>
+<ul>
+<li>site opening;</li>
+<li>physical readiness;</li>
+<li>dealer standards.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-who-is-the-co-owner">
+        <summary><span class="chev"></span><h2>13. Who Is the Co-Owner?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="roshan-harith-customer-experience">
+        <summary><span class="chev"></span><h2>Roshan Harith / Customer Experience</h2></summary>
+        <div class="secbody prose"><p>If the proposition includes home charging, Roshan becomes equally important.</p>
+<p>He is closest to:</p>
+<blockquote>
+<p>&quot;Does this improve the River ownership experience?&quot;</p>
+</blockquote>
+<p>The partnership could fail even if technically good if:</p>
+<ul>
+<li>installations are slow;</li>
+<li>customers dislike the process;</li>
+<li>RWA issues create complaints.</li>
+</ul>
+<p>That is a CX problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-who-is-the-technical-gatekeeper">
+        <summary><span class="chev"></span><h2>14. Who Is the Technical Gatekeeper?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="vipin-george-product">
+        <summary><span class="chev"></span><h2>Vipin George / Product</h2></summary>
+        <div class="secbody prose"><p>For basic electrical installation, his direct involvement may be limited.</p>
+<p>But he becomes essential for:</p>
+<ul>
+<li>fast charging;</li>
+<li>charger standard;</li>
+<li>future products;</li>
+<li>technical integration.</li>
+</ul>
+<p>Therefore he is more likely to be:</p>
+<p><strong>technical approver / strategic product stakeholder</strong></p>
+<p>than first-call operational owner.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-who-is-the-service-gatekeeper">
+        <summary><span class="chev"></span><h2>15. Who Is the Service Gatekeeper?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="sachin-patial-service">
+        <summary><span class="chev"></span><h2>Sachin Patial / Service</h2></summary>
+        <div class="secbody prose"><p>Likely closest to:</p>
+<ul>
+<li>workshop standards;</li>
+<li>service infrastructure;</li>
+<li>aftersales operation.</li>
+</ul>
+<p>He may be more useful than Roshan for the <strong>store/service charging</strong> half of the proposition.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-who-is-the-senior-sponsor">
+        <summary><span class="chev"></span><h2>16. Who Is the Senior Sponsor?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="aravind-mani">
+        <summary><span class="chev"></span><h2>Aravind Mani</h2></summary>
+        <div class="secbody prose"><p>River is unusual because the CEO is:</p>
+<ul>
+<li>founder;</li>
+<li>public architect of network expansion;</li>
+<li>directly involved in dealer/service quality.</li>
+</ul>
+<p>So Aravind should not be dismissed as &quot;too senior&quot; in the same way as a legacy-OEM CEO.</p>
+<h3>Working conclusion</h3>
+<p>He is a credible:</p>
+<ul>
+<li>alternate contact;</li>
+<li>sponsor;</li>
+<li>escalation point.</li>
+</ul>
+<p>Potentially even a primary outreach candidate if a functional leader cannot be reached.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-who-should-not-be-prioritised">
+        <summary><span class="chev"></span><h2>17. Who Should Not Be Prioritised?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="manufacturing">
+        <summary><span class="chev"></span><h2>Manufacturing</h2></summary>
+        <div class="secbody prose"><p>River&#39;s manufacturing team is important to vehicle production, but our current partnership is not:</p>
+<ul>
+<li>factory charging;</li>
+<li>manufacturing equipment.</li>
+</ul>
+<p>Low priority.</p>
+</div>
+      </details>
+      <details class="sec" id="marketing">
+        <summary><span class="chev"></span><h2>Marketing</h2></summary>
+        <div class="secbody prose"><p>Marketing does not own:</p>
+<ul>
+<li>store electrical readiness;</li>
+<li>home charging;</li>
+<li>service infrastructure.</li>
+</ul>
+<p>Low priority.</p>
+</div>
+      </details>
+      <details class="sec" id="generic-sustainability-esg">
+        <summary><span class="chev"></span><h2>Generic sustainability / ESG</h2></summary>
+        <div class="secbody prose"><p>The partnership has climate benefits but the actual business pain is operational.</p>
+<p>Low priority.</p>
+</div>
+      </details>
+      <details class="sec" id="investors">
+        <summary><span class="chev"></span><h2>Investors</h2></summary>
+        <div class="secbody prose"><p>River has strategic investors, but they do not own infrastructure execution.</p>
+<p>Low priority.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-most-important-ownership-insight">
+        <summary><span class="chev"></span><h2>18. Most Important Ownership Insight</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>River&#39;s charging problem is organisationally a dealer/service/customer-experience problem, not primarily a charging-network problem.</strong></p>
+</blockquote>
+<p>That follows directly from our diagnosis:</p>
+<ul>
+<li>Indie is home-charge oriented;</li>
+<li>public fast charging is not River&#39;s current strategic bottleneck;</li>
+<li>expansion quality is.</li>
+</ul>
+<p>Therefore the contact strategy should mirror the actual problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-working-contact-priority-by-function">
+        <summary><span class="chev"></span><h2>19. Working Contact Priority by Function</h2></summary>
+        <div class="secbody prose"><p>This is not Task 10&#39;s final person ranking.</p>
+</div>
+      </details>
+      <details class="sec" id="tier-1-must-reach">
+        <summary><span class="chev"></span><h2>Tier 1 — Must Reach</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Dealer Development</strong></li>
+<li><strong>Customer Experience</strong></li>
+<li><strong>Service / Aftersales</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-2-technical-strategic">
+        <summary><span class="chev"></span><h2>Tier 2 — Technical / strategic</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li><strong>Product / Engineering</strong></li>
+<li><strong>CEO / Founders</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-3-later-stage-gatekeeper">
+        <summary><span class="chev"></span><h2>Tier 3 — Later-stage gatekeeper</h2></summary>
+        <div class="secbody prose"><ol start="6">
+<li><strong>Purchase / Procurement</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-what-task-10-must-find">
+        <summary><span class="chev"></span><h2>20. What Task 10 Must Find</h2></summary>
+        <div class="secbody prose"><p>Task 10 should now build a 4–6 person River contact longlist.</p>
+<p>Strong current candidates:</p>
+<ol>
+<li><strong>Rituraj Singh — Head of Dealer Development</strong></li>
+<li><strong>Roshan Harith — Head of Customer Experience</strong></li>
+<li><strong>Sachin Patial — Service Head</strong> (current title to revalidate)</li>
+<li><strong>Vipin George — Co-founder &amp; CPO</strong></li>
+<li><strong>Aravind Mani — Co-founder &amp; CEO</strong></li>
+<li><strong>Sudhir Eswaran — Head of Purchase</strong> (if current)</li>
+</ol>
+<p>Task 10 should additionally determine:</p>
+<ul>
+<li>whether a dedicated <strong>National Service Head</strong> now exists under a different person;</li>
+<li>whether River has a <strong>Head of Sales &amp; Dealer Development</strong> above/beside Rituraj;</li>
+<li>who owns <strong>North India / Delhi-NCR dealer development</strong>.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-confidence-classification">
+        <summary><span class="chev"></span><h2>21. Confidence Classification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="high-confidence-current">
+        <summary><span class="chev"></span><h2>High-confidence current</h2></summary>
+        <div class="secbody prose"><h3>Aravind Mani</h3>
+<p>Current River/2026 funding sources confirm Co-founder &amp; CEO.</p>
+<h3>Vipin George</h3>
+<p>Current River/2026 sources confirm Co-founder &amp; Chief Product Officer.</p>
+<h3>Roshan Harith</h3>
+<p>2026 ETAuto identifies him as Head of Customer Experience.</p>
+<h3>Rituraj Singh</h3>
+<p>Public professional post identifies him as Head of Dealer Development; role should be reconfirmed immediately before final submission.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="medium-confidence-current">
+        <summary><span class="chev"></span><h2>Medium-confidence current</h2></summary>
+        <div class="secbody prose"><h3>Sachin Patial</h3>
+<p>Publicly cited as River Service Head in 2025; current 2026 status needs revalidation.</p>
+<h3>Sudhir Eswaran</h3>
+<p>Identified as Head of Purchase in 2025 conference material; current 2026 status needs revalidation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-final-river-ownership-diagnosis">
+        <summary><span class="chev"></span><h2>22. Final River Ownership Diagnosis</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-operational-owner">
+        <summary><span class="chev"></span><h2>Primary operational owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Rituraj Singh — Dealer Development</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>store/site rollout;</li>
+<li>dealership infrastructure;</li>
+<li>regional expansion.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="co-primary-customer-owner">
+        <summary><span class="chev"></span><h2>Co-primary customer owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Roshan Harith — Head of Customer Experience</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>home charging;</li>
+<li>installation journey;</li>
+<li>ownership consistency.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="service-owner">
+        <summary><span class="chev"></span><h2>Service owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Sachin Patial — Service Head</strong></h3>
+<p><strong>Current title to reconfirm</strong></p>
+<p>Best fit for:</p>
+<ul>
+<li>service-site charging;</li>
+<li>workshop infrastructure;</li>
+<li>field support.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="technical-owner">
+        <summary><span class="chev"></span><h2>Technical owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Vipin George — Co-founder &amp; CPO</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>technical architecture;</li>
+<li>future product charging;</li>
+<li>compatibility.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="senior-sponsor">
+        <summary><span class="chev"></span><h2>Senior sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Aravind Mani — Co-founder &amp; CEO</strong></h3>
+<p>Best fit for:</p>
+<ul>
+<li>broader expansion partnership;</li>
+<li>strategic endorsement;</li>
+<li>scaling decision.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="procurement">
+        <summary><span class="chev"></span><h2>Procurement</h2></summary>
+        <div class="secbody prose"><h3><strong>Sudhir Eswaran — Head of Purchase</strong></h3>
+<p><strong>Current role to reconfirm</strong></p>
+<p>Best fit for:</p>
+<ul>
+<li>later vendor qualification.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-task-9-conclusion">
+        <summary><span class="chev"></span><h2>23. Task 9 Conclusion</h2></summary>
+        <div class="secbody prose"><p><strong>River problem ownership identified: YES</strong></p>
+<h3>Highest-confidence organisational conclusion</h3>
+<blockquote>
+<p><strong>The correct doorway is Dealer Development + Customer Experience, with Service as the third core operational function.</strong></p>
+</blockquote>
+<p>That is fundamentally different from TVS:</p>
+<ul>
+<li><strong>TVS:</strong> Commercial Mobility business owner first.</li>
+<li><strong>River:</strong> expansion/customer-experience operators first.</li>
+</ul>
+<h3>Key unresolved question for Task 10</h3>
+<blockquote>
+<p><strong>Which of Rituraj Singh, Roshan Harith and Sachin Patial has the authority to sponsor a physical infrastructure pilot, and who directly owns Delhi-NCR rollout?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-source-register">
+        <summary><span class="chev"></span><h2>24. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-river">
+        <summary><span class="chev"></span><h2>Primary / River</h2></summary>
+        <div class="secbody prose"><ol>
+<li><p><strong>River Series C announcement — August 2026</strong><br>Confirms current expansion priorities and Aravind Mani.<br><a href="https://www.rideriver.com/press/river-mobility-secures-120-million-in-series-c-funding-strengthening-its-next-phase-of-product-and-manufacturing-expansion">https://www.rideriver.com/press/river-mobility-secures-120-million-in-series-c-funding-strengthening-its-next-phase-of-product-and-manufacturing-expansion</a></p>
+</li>
+<li><p><strong>River People</strong><br>Current company/team context.<br><a href="https://www.rideriver.com/people">https://www.rideriver.com/people</a></p>
+</li>
+<li><p><strong>River About</strong><br>Current footprint and founder/company context.<br><a href="https://www.rideriver.com/about">https://www.rideriver.com/about</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="strong-current-industry-sources">
+        <summary><span class="chev"></span><h2>Strong current / industry sources</h2></summary>
+        <div class="secbody prose"><ol start="4">
+<li><p><strong>ETAuto — River nationwide expansion, February 2026</strong><br>Aravind Mani on network expansion and every dealership including service.<br><a href="https://auto.economictimes.indiatimes.com/news/two-wheelers/river-electric-scooters-set-to-expand-nationwide-in-india/127912005">https://auto.economictimes.indiatimes.com/news/two-wheelers/river-electric-scooters-set-to-expand-nationwide-in-india/127912005</a></p>
+</li>
+<li><p><strong>Autocar India — Inside River Mobility, March 2026</strong><br>Details River&#39;s tight control over dealer/service quality and expansion.<br><a href="https://www.autocarindia.com/auto-features/inside-river-mobility-river-runs-deep-440360">https://www.autocarindia.com/auto-features/inside-river-mobility-river-runs-deep-440360</a></p>
+</li>
+<li><p><strong>ETAuto — Customer Experience / Roshan Harith, 2026</strong><br>Identifies Roshan Harith as Head of Customer Experience, River Mobility.<br><a href="https://auto.economictimes.indiatimes.com/amp/news/auto-technology/the-future-of-auto-retail-embracing-ai-driven-learning-for-sales-success/129774447">https://auto.economictimes.indiatimes.com/amp/news/auto-technology/the-future-of-auto-retail-embracing-ai-driven-learning-for-sales-success/129774447</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="professional-secondary-revalidate-before-final-submission">
+        <summary><span class="chev"></span><h2>Professional / secondary — revalidate before final submission</h2></summary>
+        <div class="secbody prose"><ol start="7">
+<li><p><strong>Rituraj Singh — LinkedIn post</strong><br>Identifies role as Head of Dealer Development, River Mobility.<br><a href="https://www.linkedin.com/posts/rituraj-singh-1a726b44_newbeginnings-automotiveindustry-electricvehicles-activity-7327738994320912385-mPvn">https://www.linkedin.com/posts/rituraj-singh-1a726b44_newbeginnings-automotiveindustry-electricvehicles-activity-7327738994320912385-mPvn</a></p>
+</li>
+<li><p><strong>River warranty announcement / Sachin Patial</strong><br>Public citation of Sachin Patial as Service Head.<br><a href="https://www.evfy.in/news/river-indie-electric-scooter-gets-8-year-battery-and-motor-warranty-at-8399">https://www.evfy.in/news/river-indie-electric-scooter-gets-8-year-battery-and-motor-warranty-at-8399</a></p>
+</li>
+<li><p><strong>Tech Vision Summit agenda — Sudhir Eswaran</strong><br>Identifies Head of Purchase, River Mobility in 2025.<br><a href="https://www.techvisionsummit.com/wp-content/uploads/2025/11/Conference-Agenda-2025.pdf">https://www.techvisionsummit.com/wp-content/uploads/2025/11/Conference-Agenda-2025.pdf</a></p>
+</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

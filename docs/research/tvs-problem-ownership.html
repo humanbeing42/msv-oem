@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVS Motor Company — Problem Ownership Map</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 9 — TVS Motor Company Problem-Ownership Map</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html" class="on">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">TVS Motor Company · Research appendix</p>
+        <h1>Task 9 — TVS Motor Company Problem-Ownership Map</h1>
+        <p class="src">TVS_Motor_Company_Problem_Ownership_Map.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">66 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Purpose:</strong> Identify the functions and people inside TVS Motor Company most likely to own the commercial-E3W charging problem diagnosed in Tasks 7–8.<br><strong>Lens:</strong> External candidate using public information.<br><strong>Important:</strong> This is an ownership map, not yet the final contact shortlist. Task 10 will build the 4–6 person longlist; Tasks 11–12 will validate and rank the final primary + alternate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-problem-we-are-mapping-ownership-for">
+        <summary><span class="chev"></span><h2>1. Problem We Are Mapping Ownership For</h2></summary>
+        <div class="secbody prose"><p>Our working TVS partnership hypothesis is:</p>
+<blockquote>
+<p><strong>Massive should support TVS Commercial Mobility and its fleet/distributor partners with repeatable E3W charging infrastructure, charger monitoring and O&amp;M, beginning with a small NCR or UP pilot.</strong></p>
+</blockquote>
+<p>The underlying question is:</p>
+<blockquote>
+<p><strong>As King EV MAX and King Kargo HD EV deployments scale, who inside TVS is accountable for ensuring charging infrastructure does not become a constraint on utilisation, rollout speed or customer economics?</strong></p>
+</blockquote>
+<p>The ownership chain likely spans:</p>
+<ol>
+<li><strong>Commercial Mobility — business outcome</strong></li>
+<li><strong>Vehicle Engineering / Product — technical compatibility</strong></li>
+<li><strong>Service &amp; Customer Care — operational support</strong></li>
+<li><strong>Dealer / Network — local deployment</strong></li>
+<li><strong>Strategy / Partnerships — strategic platform relationships</strong></li>
+<li><strong>Procurement — vendor qualification / contracting</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-executive-summary-ownership-hierarchy">
+        <summary><span class="chev"></span><h2>2. Executive Summary — Ownership Hierarchy</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-business-owner">
+        <summary><span class="chev"></span><h2>Primary business owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Rajat Gupta</strong></h3>
+<p><strong>Business Head, Commercial Mobility — TVS Motor Company</strong></p>
+<p><strong>Ownership confidence: Very High</strong></p>
+<p>Why:</p>
+<ul>
+<li>TVS itself identifies him as Business Head, Commercial Mobility.</li>
+<li>He represented TVS in the July 2026 IndianOil partnership covering King Kargo HD deployment through 13,000+ LPG distributors.</li>
+<li>He is directly associated with TVS’s commercial-mobility strategy and King EV/Kargo expansion.</li>
+</ul>
+<h3>What he likely owns</h3>
+<ul>
+<li>Commercial Mobility business outcomes.</li>
+<li>King passenger and cargo strategy.</li>
+<li>Fleet/distributor partnerships.</li>
+<li>Market rollout.</li>
+<li>Customer/operator economics.</li>
+<li>Whether charging is becoming a commercial bottleneck.</li>
+<li>Whether a charging partner is worth testing.</li>
+</ul>
+<h3>Relevance to Massive</h3>
+<p><strong>Highest.</strong></p>
+<h3>Working role in outreach</h3>
+<p><strong>Primary business decision-maker / probable first-call function.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-technical-owner-commercial-mobility-vehicle-engineering">
+        <summary><span class="chev"></span><h2>3. Technical Owner — Commercial Mobility Vehicle Engineering</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Vehicle Engineering</strong></h3>
+<p>This function should own questions such as:</p>
+<ul>
+<li>Can King EV MAX charge from third-party infrastructure?</li>
+<li>Can King Kargo HD EV charge from Massive hardware?</li>
+<li>What connector is used?</li>
+<li>What voltage/current limits apply?</li>
+<li>What protocol is used?</li>
+<li>What charging equipment is approved?</li>
+<li>What affects vehicle warranty?</li>
+<li>What validation/certification is required?</li>
+</ul>
+<p>A commercial partnership cannot move forward without this function.</p>
+</div>
+      </details>
+      <details class="sec" id="publicly-surfaced-person">
+        <summary><span class="chev"></span><h2>Publicly surfaced person</h2></summary>
+        <div class="secbody prose"><h3><strong>Chaitanya Krishna Balla</strong></h3>
+<p><strong>General Manager — Vehicle Engineering, Commercial Mobility, TVS Motor Company</strong></p>
+<p><strong>Ownership confidence: Medium–High</strong><br><strong>Title-validation confidence: Medium</strong></p>
+<p>Public professional sources currently describe him as General Manager of Vehicle Engineering for TVS’s Commercial Mobility business, and his public activity is directly associated with the TVS King EV MAX.</p>
+<h3>Why relevant</h3>
+<p>He appears much closer than a generic corporate EV leader to the exact product set we care about:</p>
+<ul>
+<li>Commercial Mobility.</li>
+<li>Vehicle engineering.</li>
+<li>King EV platform.</li>
+<li>Product integration.</li>
+</ul>
+<h3>What he likely owns/influences</h3>
+<ul>
+<li>Technical vehicle architecture.</li>
+<li>Charging interface requirements.</li>
+<li>Engineering validation.</li>
+<li>Integration constraints.</li>
+<li>Product suitability for third-party charging.</li>
+</ul>
+<h3>Working role</h3>
+<p><strong>Technical gatekeeper</strong>, not necessarily commercial buyer.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-service-customer-care-owner">
+        <summary><span class="chev"></span><h2>4. Service / Customer-Care Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>EV Service &amp; Customer Care</strong></h3>
+<p>If charging infrastructure fails in operation, the consequence can become:</p>
+<ul>
+<li>vehicle unavailable;</li>
+<li>customer/operator complaint;</li>
+<li>dealer escalation;</li>
+<li>roadside/service issue;</li>
+<li>warranty/support question.</li>
+</ul>
+<p>TVS’s FY26 reporting shows a large aftersales organisation, including:</p>
+<ul>
+<li>4,500 authorised service centres;</li>
+<li>3,800+ cities;</li>
+<li>10,000+ certified technicians.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="publicly-surfaced-person-x">
+        <summary><span class="chev"></span><h2>Publicly surfaced person</h2></summary>
+        <div class="secbody prose"><h3><strong>Ashish Thakur</strong></h3>
+<p><strong>Associate Vice President — Service &amp; Customer Care, EV Business, TVS Motor Company</strong></p>
+<p><strong>Ownership confidence: Medium</strong><br><strong>Current-role confidence: Medium–High</strong><br><strong>Commercial-Mobility scope confidence: Low–Medium</strong></p>
+<p>Public sources report that Ashish Thakur joined TVS to lead Service &amp; Customer Care for its EV Business after previously serving as Global Service Head at Ola Electric.</p>
+<h3>Why relevant</h3>
+<p>Potentially relevant to:</p>
+<ul>
+<li>EV service architecture;</li>
+<li>field support;</li>
+<li>charger-related customer escalation;</li>
+<li>technical support;</li>
+<li>uptime/service experience.</li>
+</ul>
+<h3>Important caveat</h3>
+<p>We do <strong>not yet know</strong> whether his remit covers commercial three-wheelers or is mainly focused on electric two-wheelers.</p>
+<p>Therefore:</p>
+<blockquote>
+<p><strong>Do not yet treat Ashish Thakur as the confirmed Commercial Mobility service owner.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-ev-business-product-management-owner">
+        <summary><span class="chev"></span><h2>5. EV Business / Product-Management Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Electric Mobility / EV Business &amp; Product Management</strong></h3>
+<p>This function can influence:</p>
+<ul>
+<li>EV ecosystem strategy;</li>
+<li>charging architecture;</li>
+<li>product management;</li>
+<li>charger ecosystem;</li>
+<li>cross-platform EV decisions.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="publicly-surfaced-person-x-x">
+        <summary><span class="chev"></span><h2>Publicly surfaced person</h2></summary>
+        <div class="secbody prose"><h3><strong>Madhu Singh</strong></h3>
+<p><strong>Vice President — Electric Mobility / EV Business &amp; Product Management, TVS Motor Company</strong></p>
+<p><strong>Ownership confidence: Medium</strong><br><strong>Current-role confidence: Medium</strong></p>
+<p>Recent professional-directory and LinkedIn evidence places Madhu Singh in TVS’s electric-mobility leadership.</p>
+<h3>Why relevant</h3>
+<p>Potentially relevant to:</p>
+<ul>
+<li>charging ecosystem;</li>
+<li>EV product management;</li>
+<li>business-model decisions;</li>
+<li>broader electric-mobility partnerships.</li>
+</ul>
+<h3>Important limitation</h3>
+<p>Our partnership thesis is specifically <strong>Commercial Mobility E3W</strong>, not TVS EV generally.</p>
+<h3>Working role</h3>
+<p><strong>Cross-EV stakeholder / possible influencer.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-strategic-owner">
+        <summary><span class="chev"></span><h2>6. Strategic Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Group Strategy</strong></h3>
+<p>The Group Strategy function becomes relevant when the partnership touches:</p>
+<ul>
+<li>future E3W platforms;</li>
+<li>ecosystem design;</li>
+<li>Hyundai collaboration;</li>
+<li>strategic technology partnerships;</li>
+<li>long-term commercial mobility architecture.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="confirmed-person">
+        <summary><span class="chev"></span><h2>Confirmed person</h2></summary>
+        <div class="secbody prose"><h3><strong>Sharad Mishra</strong></h3>
+<p><strong>President, Group Strategy — TVS Motor Company</strong></p>
+<p><strong>Ownership confidence: High</strong></p>
+<p>TVS’s April 2026 Hyundai E3W announcement quotes Sharad Mishra in this role.</p>
+<h3>Relevance to Massive</h3>
+<p><strong>Medium for the first pilot.</strong><br><strong>Very High for long-term strategic expansion.</strong></p>
+<h3>Working role</h3>
+<p><strong>Senior strategic sponsor / future-platform owner.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-dealer-network-owner">
+        <summary><span class="chev"></span><h2>7. Dealer / Network Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Sales &amp; Dealer Network</strong></h3>
+<p>This function likely controls or influences:</p>
+<ul>
+<li>dealer rollout;</li>
+<li>dealer infrastructure standards;</li>
+<li>dealer charging;</li>
+<li>local-market support;</li>
+<li>dealer investment requirements;</li>
+<li>regional implementation.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet confidently identified from strong public sources.</strong></p>
+<h3>Why this matters</h3>
+<p>If the pilot uses a TVS commercial dealer or regional dealer facility, the network team becomes operationally important.</p>
+<h3>Task 10 implication</h3>
+<p>Search specifically for:</p>
+<ul>
+<li>Head / VP Sales — Commercial Mobility;</li>
+<li>Dealer Development — Commercial Mobility;</li>
+<li>Network Development — 3W;</li>
+<li>Regional Business Head — NCR/UP.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-procurement-vendor-qualification-owner">
+        <summary><span class="chev"></span><h2>8. Procurement / Vendor-Qualification Owner</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="function-x-x-x-x-x">
+        <summary><span class="chev"></span><h2>Function</h2></summary>
+        <div class="secbody prose"><h3><strong>Procurement / Strategic Sourcing</strong></h3>
+<p>Procurement may own:</p>
+<ul>
+<li>vendor onboarding;</li>
+<li>commercial bids;</li>
+<li>hardware qualification;</li>
+<li>contracts;</li>
+<li>warranty/commercial terms;</li>
+<li>supply capacity;</li>
+<li>compliance;</li>
+<li>cost negotiation.</li>
+</ul>
+<h3>Current named owner</h3>
+<p><strong>Not yet identified for Commercial Mobility charging from public evidence.</strong></p>
+<h3>Correct sequence</h3>
+<p><strong>Business owner</strong>
+→ validates need</p>
+<p><strong>Technical owner</strong>
+→ validates solution</p>
+<p><strong>Procurement</strong>
+→ validates supplier / price / contract</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-senior-corporate-sponsor">
+        <summary><span class="chev"></span><h2>9. Senior Corporate Sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>K. N. Radhakrishnan</strong></h3>
+<p><strong>Director &amp; CEO — TVS Motor Company</strong></p>
+<p>TVS’s official board page confirms his current role.</p>
+<h3>Working role</h3>
+<p><strong>Executive escalation / top-level sponsor, not primary outreach target.</strong></p>
+<p>For this specific hypothesis, Rajat Gupta is closer to the actual operating problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-ownership-map">
+        <summary><span class="chev"></span><h2>10. Ownership Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Probable Owner</th>
+<th>Why It Matters</th>
+<th>Ownership of Our Problem</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Commercial Mobility Business</strong></td>
+<td><strong>Rajat Gupta</strong></td>
+<td>Fleet, King EV/Kargo, business economics, deployments</td>
+<td><strong>Primary</strong></td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Commercial Mobility Vehicle Engineering</strong></td>
+<td><strong>Chaitanya Krishna Balla</strong></td>
+<td>Charging interface, compatibility, validation</td>
+<td><strong>Technical gatekeeper</strong></td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>EV Service &amp; Customer Care</strong></td>
+<td><strong>Ashish Thakur</strong></td>
+<td>Service, uptime consequences, field support</td>
+<td>Operational stakeholder</td>
+<td>Medium; CMB scope unverified</td>
+</tr>
+<tr>
+<td><strong>Electric Mobility / Product Management</strong></td>
+<td><strong>Madhu Singh</strong></td>
+<td>EV ecosystem/product strategy</td>
+<td>Cross-EV influencer</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Group Strategy</strong></td>
+<td><strong>Sharad Mishra</strong></td>
+<td>Hyundai E3W, strategic partnerships</td>
+<td>Strategic sponsor</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Commercial Mobility Dealer / Network</strong></td>
+<td><strong>TBD</strong></td>
+<td>Dealer infrastructure, regional rollout</td>
+<td>Operational deployment owner</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>Procurement / Sourcing</strong></td>
+<td><strong>TBD</strong></td>
+<td>Vendor approval/contracts</td>
+<td>Commercial gatekeeper later</td>
+<td>Function High / Person Unknown</td>
+</tr>
+<tr>
+<td><strong>Corporate leadership</strong></td>
+<td><strong>K. N. Radhakrishnan</strong></td>
+<td>Company-level sponsorship</td>
+<td>Executive sponsor</td>
+<td>Very High</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-decision-chain-for-a-massive-pilot">
+        <summary><span class="chev"></span><h2>11. Decision Chain for a Massive Pilot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="step-1-business-need">
+        <summary><span class="chev"></span><h2>Step 1 — Business need</h2></summary>
+        <div class="secbody prose"><h3>Rajat Gupta / Commercial Mobility</h3>
+<p>Question:</p>
+<blockquote>
+<p>Does fleet/depot charging create enough pain to warrant a partner/pilot?</p>
+</blockquote>
+<p>If <strong>no</strong>, the partnership likely dies.</p>
+<p>If <strong>yes</strong>, move to technical validation.</p>
+</div>
+      </details>
+      <details class="sec" id="step-2-technical-feasibility">
+        <summary><span class="chev"></span><h2>Step 2 — Technical feasibility</h2></summary>
+        <div class="secbody prose"><h3>Commercial Mobility Vehicle Engineering</h3>
+<p>Question:</p>
+<blockquote>
+<p>Can Massive hardware safely and correctly charge King EV MAX / King Kargo?</p>
+</blockquote>
+<p>Potential owner:</p>
+<ul>
+<li>Chaitanya Krishna Balla / engineering team.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="step-3-operating-model">
+        <summary><span class="chev"></span><h2>Step 3 — Operating model</h2></summary>
+        <div class="secbody prose"><h3>Service / Network / Fleet team</h3>
+<p>Questions:</p>
+<ul>
+<li>Who installs?</li>
+<li>Who maintains?</li>
+<li>Who responds to faults?</li>
+<li>What SLA is required?</li>
+<li>Is it dealer, fleet or TVS operated?</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="step-4-commercial-buyer">
+        <summary><span class="chev"></span><h2>Step 4 — Commercial buyer</h2></summary>
+        <div class="secbody prose"><p>Could be:</p>
+<ul>
+<li>TVS;</li>
+<li>ALT Mobility;</li>
+<li>IndianOil distributor;</li>
+<li>dealer;</li>
+<li>fleet operator.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="step-5-vendor-approval">
+        <summary><span class="chev"></span><h2>Step 5 — Vendor approval</h2></summary>
+        <div class="secbody prose"><h3>Procurement / Sourcing</h3>
+<p>Questions:</p>
+<ul>
+<li>price;</li>
+<li>certification;</li>
+<li>capacity;</li>
+<li>warranty;</li>
+<li>service;</li>
+<li>contract.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-primary-owner-vs-influencer-vs-gatekeeper">
+        <summary><span class="chev"></span><h2>12. Primary Owner vs Influencer vs Gatekeeper</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="owner">
+        <summary><span class="chev"></span><h2>Owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Rajat Gupta</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>“Do we have a business problem worth solving?”</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="technical-gatekeeper">
+        <summary><span class="chev"></span><h2>Technical Gatekeeper</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Vehicle Engineering</strong></h3>
+<p>Working person:</p>
+<ul>
+<li>Chaitanya Krishna Balla.</li>
+</ul>
+<p>Closest to:</p>
+<blockquote>
+<p>“Will this actually work with our vehicles?”</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="operational-gatekeeper">
+        <summary><span class="chev"></span><h2>Operational Gatekeeper</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Network / Service</strong></h3>
+<p>Named owner:</p>
+<ul>
+<li>still to identify.</li>
+</ul>
+<p>Closest to:</p>
+<blockquote>
+<p>“Can this be deployed and maintained operationally?”</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="cross-ev-influencer">
+        <summary><span class="chev"></span><h2>Cross-EV Influencer</h2></summary>
+        <div class="secbody prose"><h3><strong>Madhu Singh / Electric Mobility</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>“How does this fit TVS’s broader EV ecosystem?”</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="strategic-sponsor">
+        <summary><span class="chev"></span><h2>Strategic Sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Sharad Mishra</strong></h3>
+<p>Closest to:</p>
+<blockquote>
+<p>“Could this matter strategically across future E3W programmes?”</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="executive-sponsor">
+        <summary><span class="chev"></span><h2>Executive Sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>K. N. Radhakrishnan</strong></h3>
+<p>Company-level endorsement, not initial pilot design.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-who-is-most-likely-to-feel-the-pain">
+        <summary><span class="chev"></span><h2>13. Who Is Most Likely to Feel the Pain?</h2></summary>
+        <div class="secbody prose"><p>The direct external pain is felt by:</p>
+<ul>
+<li>fleet operator;</li>
+<li>driver;</li>
+<li>distributor;</li>
+<li>depot manager.</li>
+</ul>
+<p>Inside TVS, the pain converts into:</p>
+</div>
+      </details>
+      <details class="sec" id="rajat-gupta-commercial-mobility">
+        <summary><span class="chev"></span><h2>Rajat Gupta / Commercial Mobility</h2></summary>
+        <div class="secbody prose"><p>Because charging problems can affect:</p>
+<ul>
+<li>deployment success;</li>
+<li>customer economics;</li>
+<li>vehicle utilisation;</li>
+<li>repeat orders.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="service-network">
+        <summary><span class="chev"></span><h2>Service / Network</h2></summary>
+        <div class="secbody prose"><p>Because operational failures become:</p>
+<ul>
+<li>escalations;</li>
+<li>dealer issues;</li>
+<li>customer complaints.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="engineering">
+        <summary><span class="chev"></span><h2>Engineering</h2></summary>
+        <div class="secbody prose"><p>Because compatibility and charging behaviour affect:</p>
+<ul>
+<li>product performance;</li>
+<li>reliability;</li>
+<li>warranty.</li>
+</ul>
+<p>This reinforces why Commercial Mobility—not generic “EV leadership”—should sit at the centre of the contact strategy.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-people-we-should-not-prioritise-yet">
+        <summary><span class="chev"></span><h2>14. People We Should Not Prioritise Yet</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="chairman-managing-director-sudarshan-venu">
+        <summary><span class="chev"></span><h2>Chairman &amp; Managing Director — Sudarshan Venu</h2></summary>
+        <div class="secbody prose"><p>Extremely senior and too far above a regional charging pilot.</p>
+</div>
+      </details>
+      <details class="sec" id="ceo-k-n-radhakrishnan">
+        <summary><span class="chev"></span><h2>CEO — K. N. Radhakrishnan</h2></summary>
+        <div class="secbody prose"><p>Relevant strategically but still too senior for first-line problem discovery.</p>
+</div>
+      </details>
+      <details class="sec" id="consumer-ev-marketing">
+        <summary><span class="chev"></span><h2>Consumer EV Marketing</h2></summary>
+        <div class="secbody prose"><p>The partnership is not primarily an iQube marketing proposition.</p>
+</div>
+      </details>
+      <details class="sec" id="generic-sustainability-team">
+        <summary><span class="chev"></span><h2>Generic sustainability team</h2></summary>
+        <div class="secbody prose"><p>Sustainability supports the narrative but does not own King fleet deployment or charging uptime.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-most-important-ownership-insight">
+        <summary><span class="chev"></span><h2>15. Most Important Ownership Insight</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>The correct doorway into TVS is Commercial Mobility, not the generic EV organisation.</strong></p>
+</blockquote>
+<p>Why?</p>
+<p>Because our proposed partnership exists to improve:</p>
+<ul>
+<li>King EV/Kargo deployment;</li>
+<li>fleet uptime;</li>
+<li>distributor rollout;</li>
+<li>commercial economics.</li>
+</ul>
+<p>That is Rajat Gupta’s business problem.</p>
+<p>The broader EV, engineering, service and strategy teams become necessary <strong>after or alongside</strong> Commercial Mobility—not instead of it.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-working-contact-priority-by-function">
+        <summary><span class="chev"></span><h2>16. Working Contact Priority by Function</h2></summary>
+        <div class="secbody prose"><p>This is <strong>not yet Task 10’s final person ranking</strong>.</p>
+</div>
+      </details>
+      <details class="sec" id="tier-1-must-reach">
+        <summary><span class="chev"></span><h2>Tier 1 — Must reach</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Commercial Mobility Business</strong></li>
+<li><strong>Commercial Mobility Vehicle Engineering</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-2-important-execution-stakeholders">
+        <summary><span class="chev"></span><h2>Tier 2 — Important execution stakeholders</h2></summary>
+        <div class="secbody prose"><ol start="3">
+<li><strong>Commercial Mobility Network / Aftersales</strong></li>
+<li><strong>EV Service &amp; Customer Care</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-3-strategic-influence">
+        <summary><span class="chev"></span><h2>Tier 3 — Strategic influence</h2></summary>
+        <div class="secbody prose"><ol start="5">
+<li><strong>Group Strategy</strong></li>
+<li><strong>Electric Mobility / Product Management</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-4-later-stage-gatekeeping">
+        <summary><span class="chev"></span><h2>Tier 4 — Later-stage gatekeeping</h2></summary>
+        <div class="secbody prose"><ol start="7">
+<li><strong>Procurement / Strategic Sourcing</strong></li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="tier-5-escalation">
+        <summary><span class="chev"></span><h2>Tier 5 — Escalation</h2></summary>
+        <div class="secbody prose"><ol start="8">
+<li><strong>CEO / CMD</strong></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-what-task-10-must-now-find">
+        <summary><span class="chev"></span><h2>17. What Task 10 Must Now Find</h2></summary>
+        <div class="secbody prose"><p>Task 10 should build a <strong>4–6 person TVS longlist</strong>.</p>
+<h3>Already strong candidates</h3>
+<ul>
+<li>Rajat Gupta</li>
+<li>Sharad Mishra</li>
+</ul>
+<h3>Technical candidates to validate</h3>
+<ul>
+<li>Chaitanya Krishna Balla</li>
+<li>Madhu Singh</li>
+</ul>
+<h3>Service candidate to validate</h3>
+<ul>
+<li>Ashish Thakur</li>
+</ul>
+<h3>Missing role</h3>
+<p>Find at least one credible person in:</p>
+<ul>
+<li>Commercial Mobility sales/network/aftersales;
+or</li>
+<li>Strategic sourcing/procurement relevant to Commercial Mobility/EV.</li>
+</ul>
+<p>The goal is to cover the decision chain:</p>
+<blockquote>
+<p><strong>business → technical → operational → strategic</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-confidence-classification">
+        <summary><span class="chev"></span><h2>18. Confidence Classification</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="high-confidence-named-owners">
+        <summary><span class="chev"></span><h2>High-confidence named owners</h2></summary>
+        <div class="secbody prose"><h3>Rajat Gupta</h3>
+<p>Official TVS source, current July 2026.</p>
+<h3>Sharad Mishra</h3>
+<p>Official TVS/Hyundai source, current April 2026.</p>
+<h3>K. N. Radhakrishnan</h3>
+<p>Official TVS board source, current.</p>
+</div>
+      </details>
+      <details class="sec" id="medium-confidence-named-stakeholders">
+        <summary><span class="chev"></span><h2>Medium-confidence named stakeholders</h2></summary>
+        <div class="secbody prose"><h3>Chaitanya Krishna Balla</h3>
+<p>Current public professional sources strongly associate him with Commercial Mobility Vehicle Engineering, but a current TVS corporate page has not yet been located.</p>
+<h3>Ashish Thakur</h3>
+<p>Well-documented move into TVS EV Service &amp; Customer Care; exact Commercial Mobility scope unverified.</p>
+<h3>Madhu Singh</h3>
+<p>Current public professional evidence associates him with Electric Mobility leadership; exact title/scope should be primary-source validated before final submission.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-final-tvs-ownership-diagnosis">
+        <summary><span class="chev"></span><h2>19. Final TVS Ownership Diagnosis</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-owner">
+        <summary><span class="chev"></span><h2>Primary owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Rajat Gupta — Business Head, Commercial Mobility</strong></h3>
+<p>He should sit at the centre of the partnership map because our proposition is intended to improve:</p>
+<ul>
+<li>King fleet deployment;</li>
+<li>commercial uptime;</li>
+<li>operator economics;</li>
+<li>distributor rollout.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="technical-owner">
+        <summary><span class="chev"></span><h2>Technical owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Vehicle Engineering</strong></h3>
+<p>Working identified person:</p>
+<ul>
+<li><strong>Chaitanya Krishna Balla</strong></li>
+</ul>
+<p>Must validate:</p>
+<ul>
+<li>connector;</li>
+<li>protocol;</li>
+<li>charger compatibility;</li>
+<li>engineering approval.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="operational-owner">
+        <summary><span class="chev"></span><h2>Operational owner</h2></summary>
+        <div class="secbody prose"><h3><strong>Commercial Mobility Network / Aftersales</strong></h3>
+<p><strong>Person still to identify.</strong></p>
+<p>This is the biggest remaining ownership gap.</p>
+</div>
+      </details>
+      <details class="sec" id="service-ev-stakeholder">
+        <summary><span class="chev"></span><h2>Service / EV stakeholder</h2></summary>
+        <div class="secbody prose"><h3><strong>Ashish Thakur</strong></h3>
+<p>Potentially relevant for:</p>
+<ul>
+<li>service;</li>
+<li>customer care;</li>
+<li>EV field operations.</li>
+</ul>
+<p>Scope across Commercial Mobility needs validation.</p>
+</div>
+      </details>
+      <details class="sec" id="strategic-sponsor-x">
+        <summary><span class="chev"></span><h2>Strategic sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Sharad Mishra — President, Group Strategy</strong></h3>
+<p>Particularly relevant to:</p>
+<ul>
+<li>future Hyundai–TVS E3W;</li>
+<li>long-term ecosystem partnership.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="corporate-sponsor">
+        <summary><span class="chev"></span><h2>Corporate sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>K. N. Radhakrishnan — Director &amp; CEO</strong></h3>
+<p>Useful for escalation or larger strategic sponsorship.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-task-9-conclusion">
+        <summary><span class="chev"></span><h2>20. Task 9 Conclusion</h2></summary>
+        <div class="secbody prose"><p><strong>TVS problem ownership identified: YES</strong></p>
+<h3>Highest-confidence conclusion</h3>
+<blockquote>
+<p><strong>Commercial Mobility is the correct organisational doorway, with Rajat Gupta as the clearest business owner.</strong></p>
+</blockquote>
+<h3>Main unresolved ownership question</h3>
+<blockquote>
+<p><strong>Who specifically owns Commercial Mobility network/aftersales and charging-infrastructure execution below Rajat?</strong></p>
+</blockquote>
+<p>That should be one of the main searches in Task 10.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-source-register">
+        <summary><span class="chev"></span><h2>21. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-official">
+        <summary><span class="chev"></span><h2>Primary / Official</h2></summary>
+        <div class="secbody prose"><ol>
+<li><p><strong>TVS Motor — IndianOil partnership, 8 July 2026</strong><br>Confirms Rajat Gupta as Business Head, Commercial Mobility.<br><a href="https://www.tvsmotor.com/media/press-release/tvs-motor-company-and-indian-oil-corporation-limited-join-hands-to-accelerate-sustainable-last-mile-lpg-distribution-across-india">https://www.tvsmotor.com/media/press-release/tvs-motor-company-and-indian-oil-corporation-limited-join-hands-to-accelerate-sustainable-last-mile-lpg-distribution-across-india</a></p>
+</li>
+<li><p><strong>TVS Motor — Hyundai E3W Joint Development Agreement, 20 April 2026</strong><br>Confirms Sharad Mishra as President, Group Strategy.<br><a href="https://www.tvsmotor.com/media/press-release/hyundai-motor-tvs-motor-partnership-electric-three-wheeler-commercialization-india">https://www.tvsmotor.com/media/press-release/hyundai-motor-tvs-motor-partnership-electric-three-wheeler-commercialization-india</a></p>
+</li>
+<li><p><strong>TVS Motor — K. N. Radhakrishnan Board Profile</strong><br>Confirms Director &amp; CEO.<br><a href="https://www.tvsmotor.com/en/af/about-us/board-of-directors/k-n-radhakrishnan">https://www.tvsmotor.com/en/af/about-us/board-of-directors/k-n-radhakrishnan</a></p>
+</li>
+<li><p><strong>TVS Motor FY25-26 Integrated Annual Report</strong><br>Commercial Mobility growth and aftersales scale.<br><a href="https://www.tvsmotor.com/ar-25-26/tvs.html">https://www.tvsmotor.com/ar-25-26/tvs.html</a></p>
+</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="secondary-professional-sources-require-final-validation">
+        <summary><span class="chev"></span><h2>Secondary / Professional Sources — Require Final Validation</h2></summary>
+        <div class="secbody prose"><ol start="5">
+<li><p><strong>Chaitanya Krishna Balla — LinkedIn / professional org data</strong><br>Current association with Commercial Mobility Vehicle Engineering.<br><a href="https://in.linkedin.com/in/chaitanya-krishna-balla-b78b1628">https://in.linkedin.com/in/chaitanya-krishna-balla-b78b1628</a></p>
+</li>
+<li><p><strong>Ashish Thakur — ETAuto</strong><br>Reported appointment as AVP Service &amp; Customer Care, EV Business.<br><a href="https://auto.economictimes.indiatimes.com/amp/news/two-wheelers/ola-electric-global-service-head-quits-joins-tvs-motor/115842964">https://auto.economictimes.indiatimes.com/amp/news/two-wheelers/ola-electric-global-service-head-quits-joins-tvs-motor/115842964</a></p>
+</li>
+<li><p><strong>Madhu Singh — LinkedIn</strong><br>Current association with TVS Electric Mobility.<br><a href="https://in.linkedin.com/in/madhu-singh-3462bb15">https://in.linkedin.com/in/madhu-singh-3462bb15</a></p>
+</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

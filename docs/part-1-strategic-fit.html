@@ -1,0 +1,1386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 1 — Strategic Fit — Massive — OEM Partnership Assignment</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Part 1 — Strategic Fit</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl"><a href="part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="research/tvs-base-research.html">Base Research File</a></li><li><a href="research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="research/vida-base-research.html">Base Research File</a></li><li><a href="research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="research/vida-contact-validation.html">Contact Validation</a></li><li><a href="research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="research/river-base-research.html">Base Research File</a></li><li><a href="research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="research/river-contact-validation.html">Contact Validation</a></li><li><a href="research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="research/kia-base-research.html">Base Research File</a></li><li><a href="research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="research/kia-contact-validation.html">Contact Validation</a></li><li><a href="research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="research/bmw-base-research.html">Base Research File</a></li><li><a href="research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="research/logbook-logbook.html">Project Logbook</a></li><li><a href="research/logbook-task-list.html">Actionable Task List</a></li><li><a href="research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Part 1</p>
+        <h1>Part 1 — Strategic Fit</h1>
+        <p class="src">5 files · TVS_Motor_Company_Strategic_Fit_Final_Draft.md · Hero_VIDA_Strategic_Fit_Compact_Offer_Table.md · River_Mobility_Strategic_Fit_Compact_Offer_Table.md · Kia_India_Strategic_Fit_Full_Massive_Offer.md · BMW_India_Strategic_Fit_Premium_Charging_Offer.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">5 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="tvs" open>
+        <summary><span class="chev"></span><h2>TVS Motor Company — Strategic Fit</h2></summary>
+        <div class="secbody prose"><h4>Status</h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EV Strategy</strong></td>
+<td>TVS is scaling EVs across both personal two-wheeler mobility and commercial three-wheeler mobility. The iQube crossed one million units in June 2026, while TVS Commercial Mobility is expanding the King passenger and cargo EV portfolio.</td>
+</tr>
+<tr>
+<td><strong>Charging Gaps</strong></td>
+<td>For commercial 3Ws, the important gap is not simply public charging availability. It is reliable fleet/depot charging, high vehicle readiness, charger uptime, load management and repeatable deployment across fleets and distributors. Vehicle–charger compatibility needs to be validated for each King configuration.</td>
+</tr>
+<tr>
+<td><strong>Dealer Network</strong></td>
+<td>TVS says the iQube ecosystem spans 3,300+ sales/service touchpoints across 3,000+ cities, giving it one of the widest EV distribution footprints among the OEMs under consideration.</td>
+</tr>
+<tr>
+<td><strong>Recent Moves</strong></td>
+<td>TVS partnered with IndianOil in July 2026 to enable King Kargo HD adoption across IndianOil&#39;s 13,000+ LPG distributor network, creating a potentially large distributed commercial-EV use case.</td>
+</tr>
+<tr>
+<td><strong>Massive Partnership Opportunity</strong></td>
+<td><strong>3W charging | Fleet operations | City charging | Depot charging | Passenger &amp; cargo 3W | Dealer/service charging | CPO/O&amp;M</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Opportunity</h3>
+<p>TVS is building a significant position in electric commercial mobility through <strong>passenger and cargo three-wheelers</strong>, institutional customers, fleet deployments and an extensive dealer/service network. As these vehicles scale inside cities, charging becomes an <strong>operational infrastructure problem</strong>: vehicles need dependable charging close to where they operate, sufficient capacity during peak periods, and high charger availability so that commercial vehicles spend more time on the road and less time waiting for energy.</p>
+<p>This creates a natural opportunity for Massive around <strong>3W fleet charging, high-density city charging and distributed urban operations</strong>. Instead of approaching TVS only as a charger supplier, Massive can become the operating charging layer supporting TVS commercial vehicles across <strong>fleet depots, high-traffic urban locations, dealer/service points and city charging hubs</strong>. A successful city model can then be replicated through TVS&#39;s wider commercial-mobility and dealer network.</p>
+<hr>
+<h3>Pitch</h3>
+<blockquote>
+<p><strong>At Massive Charging, we have been building charging infrastructure around the way vehicles actually move through a city.</strong> Our experience spans CPO operations, high-density charging locations, 24/7 stations, remote charger operations, fleet management and dedicated digital tools for drivers and operators. We currently report <strong>98% charging-session uptime</strong>, and our operating model is built around the metrics that ultimately matter in commercial mobility — charger uptime, sessions per day, kWh delivered per session, vehicle availability and utilisation.</p>
+<p>For TVS, we see a particularly strong fit around the <strong>King passenger and cargo 3W ecosystem</strong>. Imagine a TVS commercial vehicle moving through a city where charging is available not only at the fleet depot, but at strategically located 24/7 urban charging hubs, high-density traffic centres, dealer/service locations and commercial clusters. Massive already understands this operating environment through locations such as <strong>Noida City Centre — a central, high-density, 24/7 charging hotspot — and our operating presence across Lucknow</strong>. We can bring that city-operations experience together with TVS&#39;s vehicles, fleet relationships and dealer network to build a repeatable charging model for electric three-wheelers.</p>
+<p><strong>TVS brings the vehicles, customers and distribution network; Massive brings the charging network, city operations and digital operating layer.</strong> Together, the opportunity is to build a reliable urban charging ecosystem in which TVS passenger and cargo EVs can remain charged, connected and commercially productive throughout the day.</p>
+</blockquote>
+<hr>
+<h3>Partnership Benefits</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Partnership Area</th>
+<th>Value to TVS</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CPO Operations</strong></td>
+<td>End-to-end operation of charging locations, including uptime, monitoring, tariffs, maintenance and support</td>
+</tr>
+<tr>
+<td><strong>Charging Network</strong></td>
+<td>Fleet depots, city hubs, high-density charging locations and dealer/service-network charging</td>
+</tr>
+<tr>
+<td><strong>3W Infrastructure</strong></td>
+<td>Charging designed around passenger and cargo three-wheeler operating patterns</td>
+</tr>
+<tr>
+<td><strong>24/7 City Operations</strong></td>
+<td>Charging availability in high-traffic commercial locations where vehicles operate throughout the day</td>
+</tr>
+<tr>
+<td><strong>Fleet Management</strong></td>
+<td>Vehicle/charger visibility, fleet charging management and operational analytics</td>
+</tr>
+<tr>
+<td><strong>Remote Operations</strong></td>
+<td>Central charger monitoring, diagnostics, alerts and field-service coordination</td>
+</tr>
+<tr>
+<td><strong>App &amp; Driver Layer</strong></td>
+<td>Charger discovery, session initiation, payments and charging visibility</td>
+</tr>
+<tr>
+<td><strong>API Integration</strong></td>
+<td>Potential integration with TVS fleet, vehicle, customer or enterprise systems</td>
+</tr>
+<tr>
+<td><strong>Dealer Network Integration</strong></td>
+<td>Ability to extend charging into selected TVS dealer and service locations</td>
+</tr>
+<tr>
+<td><strong>Scalable City Model</strong></td>
+<td>Prove the model in NCR/Lucknow and replicate it across additional fleet and dealer markets</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Core Partnership Story</h3>
+<blockquote>
+<p><strong>TVS is building the electric 3W vehicle ecosystem. Massive can build the urban energy infrastructure around it.</strong></p>
+</blockquote>
+<p>The partnership is not simply:</p>
+<blockquote>
+<p><strong>Massive installs chargers for TVS.</strong></p>
+</blockquote>
+<p>The stronger vision is:</p>
+<blockquote>
+<p><strong>A TVS King operating across a city — fleet depot → commercial district → dealer/service point → 24/7 high-density charging hub — with Massive operating the charging layer underneath that journey.</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="vida">
+        <summary><span class="chev"></span><h2>Hero VIDA — Strategic Fit</h2></summary>
+        <div class="secbody prose"><h4>Status</h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EV Strategy</strong></td>
+<td>VIDA is scaling a broad electric-scooter platform around the VX2 family, connected services and an established charging ecosystem. Its expanding product mix includes removable- and fixed-battery configurations, creating different charging behaviours across customers.</td>
+</tr>
+<tr>
+<td><strong>Charging Gaps</strong></td>
+<td>VIDA already has a substantial public fast-charging ecosystem. The opportunity is therefore not simply to add more fast chargers, but to strengthen <strong>home/parking charging, community top-up charging, dealer/service charging, apartment/RWA execution and regional O&amp;M</strong>.</td>
+</tr>
+<tr>
+<td><strong>Dealer Network</strong></td>
+<td>VIDA has a broad and expanding dealer/service presence across hundreds of Indian cities, creating a physical network that can support charging, service and customer onboarding.</td>
+</tr>
+<tr>
+<td><strong>Recent Moves</strong></td>
+<td>VIDA continues to expand the VX2 portfolio while operating within the Ather/LECCS interoperable charging ecosystem. Fixed-battery configurations make charging access at the customer&#39;s parking location increasingly relevant.</td>
+</tr>
+<tr>
+<td><strong>Massive Partnership Opportunity</strong></td>
+<td><strong>Community charging | Home/parking charging | AC/light-EV charging products | Dealer/service charging | CPO operations | CMS | App/API integration | Expanded network access | White label | O&amp;M</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Opportunity</h3>
+<p>VIDA already has a meaningful public fast-charging backbone. Massive therefore does not need to approach VIDA with a proposition to replace or duplicate the existing Ather/LECCS ecosystem.</p>
+<p>The stronger opportunity is to build the <strong>dwell-time charging layer between home charging and fast public charging</strong>.</p>
+<p>Private EVs spend much of their lives standing still — at apartments, offices, malls, cinemas, hotels, commercial parking and community spaces.</p>
+<p>These locations create an opportunity to provide useful top-up charging while the customer is already parked.</p>
+<p>Instead of requiring the driver to make a dedicated charging stop, charging becomes part of the customer&#39;s normal routine.</p>
+<p>For VIDA, this creates a three-layer charging architecture:</p>
+<blockquote>
+<p><strong>Home Charging → Community Charging → Existing Fast-Charging Network</strong></p>
+</blockquote>
+<p>Each layer serves a different purpose:</p>
+<ul>
+<li><strong>Home</strong> handles routine daily charging.</li>
+<li><strong>Community</strong> provides passive top-ups during dwell time.</li>
+<li><strong>Fast Charging</strong> handles urgent or faster replenishment.</li>
+</ul>
+<p>Massive can strengthen the first two layers while allowing VIDA&#39;s existing fast-charging ecosystem to continue doing what it already does well.</p>
+<hr>
+<h3>Primary Partnership Proposition — Community Charging</h3>
+<p>Massive can help VIDA build a <strong>distributed urban community-charging layer</strong> across locations where VIDA customers already spend time.</p>
+<p>Potential sites include:</p>
+<ul>
+<li>apartments and RWAs;</li>
+<li>offices;</li>
+<li>malls;</li>
+<li>multiplexes;</li>
+<li>hotels;</li>
+<li>cafés;</li>
+<li>hospitals;</li>
+<li>mixed-use developments;</li>
+<li>commercial parking;</li>
+<li>VIDA dealer/service locations.</li>
+</ul>
+<p>The underlying idea is simple:</p>
+<blockquote>
+<p><strong>Turn dwell time into charging time.</strong></p>
+</blockquote>
+<p>A customer who spends two or three hours at a mall does not need to make a separate charging journey.</p>
+<p>The vehicle can receive a useful top-up while the customer is already parked.</p>
+<p>For mixed-use sites, Massive can combine appropriate 2W charging infrastructure with <strong>AC destination chargers for four-wheelers</strong>, improving utilisation of the site and creating a broader community EV-charging proposition.</p>
+<hr>
+<h3>Broader Massive Partnership Offer</h3>
+<blockquote>
+<p><strong>Community Charging is the lead proposition. Massive&#39;s hardware, software, network and operating stack make the partnership scalable.</strong></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Offer</th>
+<th>What Massive Can Provide</th>
+<th>Value to VIDA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Charging Products</strong></td>
+<td>Light-EV/2W chargers, multi-socket hubs, AC chargers and 7.4/11 kW-class destination charging at mixed-use sites where appropriate</td>
+<td>Right-sized charging products across home, community and dealer use cases</td>
+</tr>
+<tr>
+<td><strong>2. Home / Parking Charging</strong></td>
+<td>Survey, cabling, dedicated circuit, protection, earthing, installation, commissioning and RWA coordination</td>
+<td>Structured <strong>VIDA Home Ready</strong> execution, especially relevant for fixed-battery vehicles</td>
+</tr>
+<tr>
+<td><strong>3. Dealer &amp; Service Charging</strong></td>
+<td>Hardware, installation, CMS connectivity and O&amp;M at selected VIDA locations</td>
+<td>Extends charging into the physical VIDA customer/service network</td>
+</tr>
+<tr>
+<td><strong>4. Charging Network Expansion</strong></td>
+<td>Massive community sites, Massive-operated locations and potential partner/roaming access alongside VIDA/Ather</td>
+<td>Expands the number of situations in which a VIDA customer can conveniently charge</td>
+</tr>
+<tr>
+<td><strong>5. CPO Operations</strong></td>
+<td>Site-host relationships, tariffs, uptime, customer support, maintenance and revenue operations</td>
+<td>VIDA can offer more charging locations without building another CPO internally</td>
+</tr>
+<tr>
+<td><strong>6. CMS &amp; Remote Operations</strong></td>
+<td>Charger status, diagnostics, sessions, kWh delivered, utilisation, faults and site analytics</td>
+<td>Converts the community layer into a measurable operating network</td>
+</tr>
+<tr>
+<td><strong>7. App &amp; API Integration</strong></td>
+<td>Potential integration between VIDA&#39;s digital ecosystem and Massive backend/network</td>
+<td>Maintains a unified VIDA customer journey</td>
+</tr>
+<tr>
+<td><strong>8. Payments</strong></td>
+<td>Digital session initiation, UPI, transaction records, charging history and billing</td>
+<td>Adds the transaction layer without VIDA building it independently</td>
+</tr>
+<tr>
+<td><strong>9. White Label</strong></td>
+<td>Potential <strong>VIDA Community Charging — Powered by Massive</strong> proposition</td>
+<td>VIDA retains the brand/customer relationship while Massive runs the infrastructure</td>
+</tr>
+<tr>
+<td><strong>10. O&amp;M &amp; Field Support</strong></td>
+<td>Remote monitoring, preventive/corrective maintenance, fault management and regional field service</td>
+<td>Supports reliability, uptime and a consistent customer experience</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Pitch</h3>
+<blockquote>
+<p><strong>VIDA has already built something many EV brands are still trying to create — a meaningful public fast-charging ecosystem. At Massive Charging, we see the next opportunity not as adding another competing fast-charging network, but as extending the charging experience into the places where VIDA customers already spend their time.</strong></p>
+<p>A customer may park for eight hours at home, six hours at an office, two or three hours at a mall or cinema, or several hours inside an apartment complex. That is valuable dwell time. Massive&#39;s <strong>Community Charging model</strong> can convert that idle time into useful range through appropriately sized charging infrastructure at apartments, RWAs, offices, malls, hotels and other high-dwell locations.</p>
+<p>But the partnership can go significantly further. Massive can provide the charging products, home and dealer-site installation, CMS, CPO operations, remote monitoring, payments, field O&amp;M, charging-network access, APIs and white-label infrastructure required to turn those locations into a reliable extension of VIDA&#39;s ownership experience.</p>
+<p>The customer journey becomes simple: <strong>charge at home when convenient, top up while living your normal life, and use VIDA&#39;s existing fast-charging ecosystem when rapid charging is required.</strong></p>
+<p><strong>VIDA brings the vehicles, brand, customers and existing fast-charging ecosystem. Property partners provide the parking and dwell time. Massive provides and operates the additional charging layer between them.</strong></p>
+<p>A pilot in <strong>Lucknow or NCR</strong> could combine home/parking installations, selected dealer/service locations and a small network of community charging sites, then measure utilisation, sessions, energy delivered, uptime and customer experience before scaling.</p>
+</blockquote>
+<hr>
+<h3>Partnership Benefits</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Partnership Area</th>
+<th>Value to VIDA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Community Charging</strong></td>
+<td>Adds top-up charging at apartments, offices, malls, cinemas, hotels and other high-dwell locations</td>
+</tr>
+<tr>
+<td><strong>Charging Products</strong></td>
+<td>Light-EV, multi-socket and AC charging products matched to each site</td>
+</tr>
+<tr>
+<td><strong>Home / Parking Charging</strong></td>
+<td>Survey, circuit, cabling, earthing, protection, installation and RWA coordination</td>
+</tr>
+<tr>
+<td><strong>Fixed-Battery Support</strong></td>
+<td>Brings charging infrastructure to the vehicle&#39;s parking location</td>
+</tr>
+<tr>
+<td><strong>Dealer &amp; Service Charging</strong></td>
+<td>Additional charging infrastructure and O&amp;M across selected VIDA locations</td>
+</tr>
+<tr>
+<td><strong>Charging Network Expansion</strong></td>
+<td>Adds community and Massive-operated charging environments around the existing VIDA/Ather network</td>
+</tr>
+<tr>
+<td><strong>CPO Operations</strong></td>
+<td>Site operations, tariffs, uptime, maintenance, support and site-host management</td>
+</tr>
+<tr>
+<td><strong>CMS &amp; Remote Operations</strong></td>
+<td>Monitoring, diagnostics, utilisation, sessions, energy and site analytics</td>
+</tr>
+<tr>
+<td><strong>App / API Integration</strong></td>
+<td>Potential integration into VIDA&#39;s existing digital customer journey</td>
+</tr>
+<tr>
+<td><strong>Payments</strong></td>
+<td>UPI and digital transaction infrastructure</td>
+</tr>
+<tr>
+<td><strong>White Label</strong></td>
+<td>Potential VIDA-branded charging layer powered by Massive</td>
+</tr>
+<tr>
+<td><strong>O&amp;M</strong></td>
+<td>Preventive/corrective maintenance and regional field support</td>
+</tr>
+<tr>
+<td><strong>Lower-Capex Expansion</strong></td>
+<td>Uses dwell time and right-sized charging instead of relying only on fast charging</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Core Partnership Story</h3>
+<blockquote>
+<p><strong>Community Charging is the entry proposition. Massive&#39;s full charging stack is the partnership.</strong></p>
+</blockquote>
+<p>VIDA already has the fast-charging layer.</p>
+<p>Massive can help build the <strong>home, parking and dwell-time layer around it</strong>.</p>
+<p>The complete journey becomes:</p>
+<blockquote>
+<p><strong>Home → Community → Fast Charging</strong></p>
+</blockquote>
+<p>The stronger vision is:</p>
+<blockquote>
+<p><strong>A VIDA customer charges at home, tops up while parked at an apartment, office or mall, and uses the existing VIDA/Ather fast-charging network when rapid charging is needed — while Massive provides the products, network, software and operations underneath the additional charging experience.</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>Charge where life happens.</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="river">
+        <summary><span class="chev"></span><h2>River Mobility — Strategic Fit</h2></summary>
+        <div class="secbody prose"><h4>Status</h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EV Strategy</strong></td>
+<td>River is scaling the Indie as an urban utility/lifestyle electric scooter while rapidly expanding its retail and service footprint. The company is moving from a relatively concentrated network toward a much broader city presence, making consistency of customer and charging experience increasingly important.</td>
+</tr>
+<tr>
+<td><strong>Charging Gaps</strong></td>
+<td>River does not have a fundamental need for a large proprietary fast-charging network because most routine charging can be handled at home. The more relevant gaps are <strong>home-charging readiness, dealer/store charging, service-centre charging and convenient community top-up charging when customers are away from home</strong>.</td>
+</tr>
+<tr>
+<td><strong>Dealer Network</strong></td>
+<td>River has expanded to 75+ stores and is targeting a significantly larger network over the next two years. As the network scales, each new location needs repeatable electrical and charging readiness.</td>
+</tr>
+<tr>
+<td><strong>Recent Moves</strong></td>
+<td>River raised $120 million in 2026 to support expansion of manufacturing, distribution, service and future products. This creates a natural moment to standardise infrastructure as the company enters new markets.</td>
+</tr>
+<tr>
+<td><strong>Massive Partnership Opportunity</strong></td>
+<td><strong>Community charging | Home charging | Dealer/service charging | AC/light-EV charging products | CPO operations | CMS | App/API integration | Network access | White label | O&amp;M</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Opportunity</h3>
+<p>River&#39;s charging opportunity should not be framed as a shortage of public fast chargers. For most private electric-scooter users, <strong>home charging remains the primary charging behaviour</strong>.</p>
+<p>The more interesting opportunity is to make charging available at the other places where a River customer naturally spends time — <strong>apartments, offices, malls, cinemas, cafés, commercial parking and River&#39;s own dealer/service network</strong>.</p>
+<p>This creates a natural role for Massive around <strong>Community Charging</strong>.</p>
+<p>Instead of asking customers to make a dedicated charging stop, Massive can deploy appropriately sized charging infrastructure at high-dwell locations and use the time the vehicle is already parked to provide a useful top-up charge.</p>
+<p>The model sits alongside River&#39;s home-charging proposition rather than replacing it.</p>
+<p>For River, the charging experience can therefore be built around three layers:</p>
+<blockquote>
+<p><strong>Home Charging → Dealer/Service Charging → Community Charging</strong></p>
+</blockquote>
+<p>The result is a capital-efficient urban charging ecosystem that improves convenience without requiring River to build an expensive nationwide fast-charging network.</p>
+<hr>
+<h3>Primary Partnership Proposition — Community Charging</h3>
+<p>Massive can help River build a <strong>distributed community-charging layer</strong> at high-dwell urban locations.</p>
+<p>Potential locations include:</p>
+<ul>
+<li>apartments and RWAs;</li>
+<li>offices and business parks;</li>
+<li>malls and multiplexes;</li>
+<li>hotels and cafés;</li>
+<li>commercial parking;</li>
+<li>mixed-use developments;</li>
+<li>River dealer and service locations.</li>
+</ul>
+<p>The customer behaviour is simple:</p>
+<blockquote>
+<p><strong>Park → Plug In → Continue With the Day → Return With Additional Range</strong></p>
+</blockquote>
+<p>The vehicle is already stationary. Massive simply converts that <strong>dwell time into charging time</strong>.</p>
+<p>For two-wheelers, the site can use compatible light-EV charging infrastructure. At mixed-use community sites, Massive can also deploy AC charging for four-wheelers, allowing the site to serve a broader EV population.</p>
+<hr>
+<h3>Broader Massive Partnership Offer</h3>
+<blockquote>
+<p><strong>Community Charging is the entry proposition. Massive&#39;s full charging stack is the partnership.</strong></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Offer</th>
+<th>What Massive Can Provide</th>
+<th>Value to River</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Charging Products</strong></td>
+<td>Light-EV/2W chargers, multi-socket hubs, AC chargers and 7.4/11 kW-class destination charging at mixed-use sites where appropriate</td>
+<td>Right-sized hardware for home, dealer and community use cases</td>
+</tr>
+<tr>
+<td><strong>2. Home Charging</strong></td>
+<td>Site survey, dedicated circuit, cabling, earthing, protection, installation, commissioning and RWA support</td>
+<td>A structured <strong>River Home Ready</strong> experience for customers who need electrical assistance</td>
+</tr>
+<tr>
+<td><strong>3. Dealer &amp; Service Charging</strong></td>
+<td>Standard charging/electrical package for stores and service centres</td>
+<td>Repeatable infrastructure as River expands its physical network</td>
+</tr>
+<tr>
+<td><strong>4. Charging Network</strong></td>
+<td>Massive-operated sites, new River-focused community sites and potential partner/roaming access</td>
+<td>Expands the number of charging environments available to River customers</td>
+</tr>
+<tr>
+<td><strong>5. CPO Operations</strong></td>
+<td>Site operations, tariffs, uptime, customer support, maintenance and site-host management</td>
+<td>River can offer charging without building a CPO organisation internally</td>
+</tr>
+<tr>
+<td><strong>6. CMS &amp; Remote Operations</strong></td>
+<td>Charger status, diagnostics, sessions, utilisation, energy data, faults and site analytics</td>
+<td>Central visibility and measurable network performance</td>
+</tr>
+<tr>
+<td><strong>7. App &amp; API Integration</strong></td>
+<td>Massive interface or integration into River&#39;s own digital ecosystem</td>
+<td>River can keep the customer relationship while Massive operates the backend</td>
+</tr>
+<tr>
+<td><strong>8. Payments</strong></td>
+<td>UPI, digital session initiation, charging history and billing</td>
+<td>Removes the need for River to build a separate charging-payment stack</td>
+</tr>
+<tr>
+<td><strong>9. White Label</strong></td>
+<td>Potential <strong>River Charging — Powered by Massive</strong> proposition</td>
+<td>River-branded experience with Massive infrastructure underneath</td>
+</tr>
+<tr>
+<td><strong>10. O&amp;M &amp; Field Support</strong></td>
+<td>Preventive maintenance, corrective maintenance, remote fault diagnosis and field-service coordination</td>
+<td>Higher reliability, faster issue resolution and better customer experience</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Pitch</h3>
+<blockquote>
+<p><strong>At Massive Charging, we believe most private EV charging does not need to be fast — it needs to be available where the customer already spends time.</strong> A River Indie may spend the night at home, several hours at an office, two hours at a cinema or an evening at a mall. That parked time is dwell time, and dwell time can become charging time.</p>
+<p>Massive can help River build a <strong>Community Charging layer</strong> around this behaviour. We can deploy appropriately sized charging infrastructure at apartments, RWAs, offices, malls and other high-dwell locations while also supporting River&#39;s own stores, service centres and home-charging requirements.</p>
+<p>But the partnership can go well beyond the charger itself. Massive can provide the hardware, develop the site, manage the charger through CMS, operate it as a CPO, collect payments, monitor uptime, provide field O&amp;M, expose the infrastructure through our charging network, and integrate the experience into River&#39;s own app or brand through APIs and white-label solutions.</p>
+<p><strong>River owns the vehicle and customer relationship. Property partners provide the parking and dwell time. Massive provides and operates the charging layer between them.</strong></p>
+<p>A first Delhi-NCR pilot could combine <strong>one River store/service location, 10–25 customer home installations and a small set of community charging sites</strong>, then measure utilisation, sessions per day, energy delivered, uptime and customer experience before scaling with River&#39;s network.</p>
+</blockquote>
+<hr>
+<h3>Partnership Benefits</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Partnership Area</th>
+<th>Value to River</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Community Charging</strong></td>
+<td>Top-up charging at high-dwell locations without requiring a large proprietary fast-charging network</td>
+</tr>
+<tr>
+<td><strong>Charging Products</strong></td>
+<td>Light-EV, multi-socket and AC charging products matched to the use case</td>
+</tr>
+<tr>
+<td><strong>Home Charging</strong></td>
+<td>Survey, electrical setup, cabling, protection, earthing, RWA support and commissioning</td>
+</tr>
+<tr>
+<td><strong>Dealer &amp; Service Charging</strong></td>
+<td>Standard charging/electrical infrastructure for River stores and service centres</td>
+</tr>
+<tr>
+<td><strong>Charging Network</strong></td>
+<td>Massive-operated sites, new community sites and potential partner/roaming access</td>
+</tr>
+<tr>
+<td><strong>CPO Operations</strong></td>
+<td>End-to-end site and charger operations</td>
+</tr>
+<tr>
+<td><strong>CMS &amp; Remote Operations</strong></td>
+<td>Monitoring, diagnostics, sessions, utilisation and site analytics</td>
+</tr>
+<tr>
+<td><strong>App / API Integration</strong></td>
+<td>Integration into River&#39;s digital customer experience</td>
+</tr>
+<tr>
+<td><strong>Payments</strong></td>
+<td>UPI and digital charging transactions</td>
+</tr>
+<tr>
+<td><strong>White Label</strong></td>
+<td>Potential River-branded charging experience powered by Massive</td>
+</tr>
+<tr>
+<td><strong>O&amp;M</strong></td>
+<td>Preventive and corrective maintenance, uptime and field service</td>
+</tr>
+<tr>
+<td><strong>Scalable City Model</strong></td>
+<td>Repeatable charging layer that can expand alongside River&#39;s dealer network</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Core Partnership Story</h3>
+<blockquote>
+<p><strong>Community Charging is the entry proposition. Massive&#39;s full charging stack is the partnership.</strong></p>
+</blockquote>
+<p>River can make home charging the default and Community Charging the convenience layer around it.</p>
+<p>The stronger vision is:</p>
+<blockquote>
+<p><strong>A River customer charges overnight at home, tops up while parked at work or a mall, and has charging available at the River store/service network — while Massive provides the products, software, network and operations underneath the experience.</strong></p>
+</blockquote>
+<blockquote>
+<p><strong>Charge where life happens.</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="kia">
+        <summary><span class="chev"></span><h2>Kia India — Strategic Fit</h2></summary>
+        <div class="secbody prose"><h4>Status</h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EV Strategy</strong></td>
+<td>Kia is expanding its EV portfolio from premium imported models into broader, locally relevant electric vehicles while using K-Charge as the customer-facing charging layer.</td>
+</tr>
+<tr>
+<td><strong>Charging Gaps</strong></td>
+<td>Kia has already solved much of charger discovery, route planning and customer access through K-Charge. The larger opportunity is the <strong>physical charging layer underneath it: CPO participation, network expansion, home charging, dealer charging, community/destination charging and regional O&amp;M</strong>.</td>
+</tr>
+<tr>
+<td><strong>Dealer Network</strong></td>
+<td>Kia has a broad national sales and service footprint across hundreds of cities, creating a strong physical base for EV charging, home-installation support and dealer charging expansion.</td>
+</tr>
+<tr>
+<td><strong>Recent Moves</strong></td>
+<td>Kia continues to expand its EV portfolio and publicly positions K-Charge as an aggregated network with access to 20,000+ charging points. Kia also works with authorised external charger manufacturers/installers for home charging.</td>
+</tr>
+<tr>
+<td><strong>Massive Partnership Opportunity</strong></td>
+<td><strong>CPO partnership | K-Charge network expansion | Home AC charging | Dealer DC charging | Community/destination charging | CMS | App/API integration | O&amp;M | White label</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Opportunity</h3>
+<p>Kia already has a strong <strong>digital charging experience</strong> through K-Charge.</p>
+<p>The customer can discover chargers, access charging locations and remain inside the Kia ecosystem. This means Massive does not need to replace Kia&#39;s charging interface.</p>
+<p>The more natural role is to become one of the <strong>physical charging and CPO partners underneath it</strong>.</p>
+<p>Massive can contribute charging sites, operate infrastructure, deploy home chargers, support dealer charging, manage uptime and integrate eligible charging locations into Kia&#39;s existing ecosystem.</p>
+<p>The partnership architecture can therefore be:</p>
+<blockquote>
+<p><strong>Kia Customer → MyKia / K-Charge → Massive API / Charging Network → Massive CPO Operations → Charging Sites</strong></p>
+</blockquote>
+<p>This creates a direct and scalable role for Massive without requiring Kia to rebuild its existing customer-facing charging experience.</p>
+<hr>
+<h3>Primary Partnership Proposition — CPO &amp; Charging Infrastructure Partner</h3>
+<p>Massive can participate in Kia&#39;s charging ecosystem as a <strong>CPO and physical-infrastructure partner</strong>.</p>
+<p>The proposition includes:</p>
+<ul>
+<li>adding eligible Massive-operated charging locations into the Kia/K-Charge ecosystem;</li>
+<li>deploying additional urban charging infrastructure;</li>
+<li>operating sites and chargers;</li>
+<li>managing uptime, tariffs and maintenance;</li>
+<li>supporting home-charging installations;</li>
+<li>supporting dealer/service charging;</li>
+<li>providing CMS and remote operations;</li>
+<li>integrating charging data and access through APIs.</li>
+</ul>
+<p>The goal is simple:</p>
+<blockquote>
+<p><strong>Kia keeps the customer relationship and K-Charge experience. Massive expands and operates the physical charging layer underneath it.</strong></p>
+</blockquote>
+<p>This is more natural than pitching Kia another standalone charging app or network.</p>
+<hr>
+<h3>Secondary Proposition — Premium Community &amp; Destination Charging</h3>
+<p>Massive can also help Kia extend charging into locations where customers naturally spend time.</p>
+<p>Potential locations include:</p>
+<ul>
+<li>premium apartments and RWAs;</li>
+<li>malls;</li>
+<li>multiplexes;</li>
+<li>offices and business parks;</li>
+<li>hotels;</li>
+<li>airports;</li>
+<li>hospitals;</li>
+<li>mixed-use developments;</li>
+<li>commercial parking.</li>
+</ul>
+<p>For four-wheelers, <strong>7.4 kW / 11 kW AC charging</strong> is particularly relevant at these high-dwell locations.</p>
+<p>A Kia customer can park for two or three hours while shopping, working or watching a movie and receive a useful top-up without making a dedicated charging stop.</p>
+<p>The charging journey becomes:</p>
+<blockquote>
+<p><strong>Home Charging → Community / Destination Charging → Public K-Charge Network → Fast / Highway Charging</strong></p>
+</blockquote>
+<p>Community charging is therefore not the primary Kia proposition.</p>
+<p>It is a <strong>premium customer-experience extension</strong> around the larger CPO and network partnership.</p>
+<hr>
+<h3>Broader Massive Partnership Offer</h3>
+<blockquote>
+<p><strong>CPO participation is the entry proposition. Massive&#39;s hardware, software, network and operating stack make the partnership scalable.</strong></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Offer</th>
+<th>What Massive Can Provide</th>
+<th>Value to Kia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. CPO Partnership</strong></td>
+<td>Operated charging sites, tariffs, uptime management, maintenance and customer support</td>
+<td>Adds a new infrastructure/operator partner underneath K-Charge</td>
+</tr>
+<tr>
+<td><strong>2. Charging Network Expansion</strong></td>
+<td>Massive-operated public sites, new city sites and potential partner-network access</td>
+<td>Expands the physical charging footprint available to Kia customers</td>
+</tr>
+<tr>
+<td><strong>3. Home AC Charging</strong></td>
+<td>Home charger supply, survey, cabling, earthing, protection, installation, commissioning and RWA support</td>
+<td>Supports Kia customers in Delhi NCR, Lucknow and other selected markets</td>
+</tr>
+<tr>
+<td><strong>4. Dealer &amp; Service Charging</strong></td>
+<td>AC/DC charging infrastructure, installation, commissioning and O&amp;M at Kia locations</td>
+<td>Strengthens dealer EV readiness and charger uptime</td>
+</tr>
+<tr>
+<td><strong>5. Community / Destination Charging</strong></td>
+<td>7.4/11 kW-class AC charging at apartments, malls, offices, hotels and other high-dwell locations</td>
+<td>Adds convenient top-up charging without requiring dedicated charging trips</td>
+</tr>
+<tr>
+<td><strong>6. CMS &amp; Remote Operations</strong></td>
+<td>Monitoring, diagnostics, sessions, utilisation, kWh delivered, faults and site analytics</td>
+<td>Gives Kia and Massive measurable operational visibility</td>
+</tr>
+<tr>
+<td><strong>7. App &amp; API Integration</strong></td>
+<td>Integration between Massive infrastructure and MyKia / K-Charge</td>
+<td>Keeps the customer inside Kia&#39;s existing digital experience</td>
+</tr>
+<tr>
+<td><strong>8. Payments</strong></td>
+<td>UPI, digital session initiation, transaction records, charging history and billing</td>
+<td>Adds a proven payment layer where required</td>
+</tr>
+<tr>
+<td><strong>9. White Label</strong></td>
+<td>Potential Kia-branded charging experience powered by Massive infrastructure</td>
+<td>Kia retains brand control while Massive operates underneath</td>
+</tr>
+<tr>
+<td><strong>10. O&amp;M &amp; Field Support</strong></td>
+<td>Preventive/corrective maintenance, remote fault diagnosis, field response and uptime management</td>
+<td>Improves charger reliability and customer experience</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Pitch</h3>
+<blockquote>
+<p><strong>Kia has already created a strong digital charging experience through K-Charge. At Massive Charging, we see the opportunity not in replacing that experience, but in expanding the physical infrastructure underneath it.</strong></p>
+<p>Massive can participate as a <strong>CPO and charging-infrastructure partner</strong>, contributing eligible charging locations to the K-Charge ecosystem while deploying and operating additional city, dealer and home-charging infrastructure across markets such as Delhi NCR and Lucknow.</p>
+<p>Our role can extend from charger supply and site execution to CMS, remote operations, uptime management, payments, field O&amp;M and API integration. This allows Kia to expand physical charging availability while keeping K-Charge as the customer-facing layer.</p>
+<p>We also see a premium customer-experience opportunity around <strong>Community and Destination Charging</strong>. Kia customers already spend hours at apartments, offices, malls, cinemas, hotels and business parks. By deploying 7.4 kW / 11 kW-class AC charging at these high-dwell locations, Kia can convert ordinary parking time into useful charging time.</p>
+<p><strong>Kia owns the vehicle, brand and digital customer journey. Massive can expand and operate the physical charging network underneath it.</strong></p>
+<p>A first regional pilot could combine <strong>10–25 home installations, one dealer charging/O&amp;M location and selected community/destination sites in NCR or Lucknow</strong>, then measure charger uptime, utilisation, sessions, energy delivered, installation turnaround and customer experience before scaling.</p>
+</blockquote>
+<hr>
+<h3>Partnership Benefits</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Partnership Area</th>
+<th>Value to Kia</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CPO Partnership</strong></td>
+<td>Adds an operating infrastructure partner to the K-Charge ecosystem</td>
+</tr>
+<tr>
+<td><strong>Charging Network</strong></td>
+<td>Expands the physical charger footprint available to Kia customers</td>
+</tr>
+<tr>
+<td><strong>Home Charging</strong></td>
+<td>AC charger supply, installation, electrical works and RWA support</td>
+</tr>
+<tr>
+<td><strong>Dealer Charging</strong></td>
+<td>AC/DC charging infrastructure and O&amp;M at Kia dealerships/service centres</td>
+</tr>
+<tr>
+<td><strong>Community / Destination Charging</strong></td>
+<td>Premium top-up charging at apartments, malls, offices, hotels and other high-dwell sites</td>
+</tr>
+<tr>
+<td><strong>CMS &amp; Remote Operations</strong></td>
+<td>Monitoring, diagnostics, sessions, utilisation and site analytics</td>
+</tr>
+<tr>
+<td><strong>App / API Integration</strong></td>
+<td>Potential integration into MyKia / K-Charge</td>
+</tr>
+<tr>
+<td><strong>Payments</strong></td>
+<td>UPI and digital transaction infrastructure</td>
+</tr>
+<tr>
+<td><strong>White Label</strong></td>
+<td>Kia-branded customer experience with Massive infrastructure underneath</td>
+</tr>
+<tr>
+<td><strong>O&amp;M</strong></td>
+<td>Preventive/corrective maintenance and charger uptime</td>
+</tr>
+<tr>
+<td><strong>Regional Execution</strong></td>
+<td>Focused rollout capability across Delhi NCR, Lucknow and selected cities</td>
+</tr>
+<tr>
+<td><strong>Scalable Network Model</strong></td>
+<td>Pilot locally, then expand across Kia&#39;s national footprint</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Core Partnership Story</h3>
+<blockquote>
+<p><strong>Kia already owns the digital charging experience. Massive can expand and operate the physical charging layer beneath it.</strong></p>
+</blockquote>
+<p>The partnership is not:</p>
+<blockquote>
+<p><strong>Massive creates another charging app for Kia.</strong></p>
+</blockquote>
+<p>The stronger vision is:</p>
+<blockquote>
+<p><strong>A Kia customer charges at home, tops up while parked at an apartment, mall or office, and accesses Massive-operated public charging through the existing K-Charge experience — with Massive providing the hardware, network, software and operations underneath.</strong></p>
+</blockquote>
+<p>The charging journey becomes:</p>
+<blockquote>
+<p><strong>Home → Community / Destination → City Network → Fast / Highway Charging</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="bmw">
+        <summary><span class="chev"></span><h2>BMW India — Strategic Fit</h2></summary>
+        <div class="secbody prose"><h4>Status</h4>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>EV Strategy</strong></td>
+<td>BMW is pursuing premium EV leadership in India, with EVs representing a significant and growing share of sales while Retail.NEXT expands the physical customer network.</td>
+</tr>
+<tr>
+<td><strong>Charging Gaps</strong></td>
+<td>BMW already has a mature charging ecosystem across home Wallbox installation, public charging, destination charging and high-power corridors. The opportunity is therefore selective: <strong>premium destination charging, complex home-installation execution, Retail.NEXT/dealer charging and regional O&amp;M</strong>.</td>
+</tr>
+<tr>
+<td><strong>Dealer Network</strong></td>
+<td>BMW operates a premium network across major Indian cities and continues to expand through its Retail.NEXT format, creating new physical sites where charging can be integrated into the customer experience.</td>
+</tr>
+<tr>
+<td><strong>Recent Moves</strong></td>
+<td>BMW has expanded public charging access, destination charging and high-power corridor infrastructure while continuing to grow EV penetration. This makes charging quality and premium execution more relevant than simple charger count.</td>
+</tr>
+<tr>
+<td><strong>Massive Partnership Opportunity</strong></td>
+<td><strong>Premium destination charging | Home/Wallbox execution | Retail.NEXT charging | Regional CPO/O&amp;M | CMS | App/API integration | White-label infrastructure | Premium SLA</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Opportunity</h3>
+<p>BMW is different from the other OEMs because it already has a strong and mature charging ecosystem.</p>
+<p>It has home charging, public charging partnerships, destination charging and high-power corridor infrastructure.</p>
+<p>Therefore Massive should not approach BMW with a generic proposition to:</p>
+<blockquote>
+<p><strong>&quot;increase the number of chargers.&quot;</strong></p>
+</blockquote>
+<p>The more credible opportunity is to improve <strong>the quality, density and execution of selected premium charging experiences</strong>.</p>
+<p>Massive can support BMW at the edges of its existing ecosystem:</p>
+<ul>
+<li>premium destination locations;</li>
+<li>luxury residential developments;</li>
+<li>selected new Retail.NEXT sites;</li>
+<li>difficult or high-touch home installations;</li>
+<li>dealer/service charging;</li>
+<li>regional O&M;</li>
+<li>sites where BMW wants stronger uptime or service response.</li>
+</ul>
+<p>The value proposition is therefore not network quantity.</p>
+<p>It is:</p>
+<blockquote>
+<p><strong>Premium location + premium execution + premium operations.</strong></p>
+</blockquote>
+<hr>
+<h3>Primary Partnership Proposition — Premium Destination &amp; Charging Experience</h3>
+<p>Massive can support BMW as a <strong>premium charging-experience and destination-infrastructure partner</strong> in selected markets.</p>
+<p>The target is not a mass public network.</p>
+<p>The target is high-quality locations where BMW customers already spend meaningful time:</p>
+<ul>
+<li>five-star hotels and resorts;</li>
+<li>premium malls;</li>
+<li>luxury residential developments;</li>
+<li>golf clubs;</li>
+<li>premium office campuses;</li>
+<li>airport parking;</li>
+<li>private clubs;</li>
+<li>high-end hospitality;</li>
+<li>business districts;</li>
+<li>BMW Retail.NEXT locations.</li>
+</ul>
+<p>The same dwell-time concept behind community charging applies, but the BMW proposition should be positioned differently.</p>
+<p>For BMW, it becomes:</p>
+<blockquote>
+<p><strong>Destination &amp; Lifestyle Charging</strong></p>
+</blockquote>
+<p>The customer does not visit a charging station.</p>
+<p>Charging simply becomes part of the premium destination experience.</p>
+<hr>
+<h3>Secondary Proposition — Premium Home-Charging Execution</h3>
+<p>BMW already provides a Wallbox and home-installation support.</p>
+<p>Massive therefore should not lead with another home-charger product.</p>
+<p>The opportunity is to become an <strong>execution and O&amp;M partner for difficult, high-value or underserved installations</strong>.</p>
+<p>Potential use cases include:</p>
+<ul>
+<li>luxury apartments;</li>
+<li>high-rise residential developments;</li>
+<li>long cable runs;</li>
+<li>RWA coordination;</li>
+<li>complex electrical upgrades;</li>
+<li>dedicated circuits;</li>
+<li>commissioning;</li>
+<li>rapid fault response;</li>
+<li>preventive maintenance;</li>
+<li>SLA-driven support.</li>
+</ul>
+<p>For a premium EV customer, installation quality is part of the brand experience.</p>
+<p>The performance criteria become:</p>
+<blockquote>
+<p><strong>Turnaround Time → First-Time-Right Installation → Workmanship → Responsiveness → Uptime</strong></p>
+</blockquote>
+<p>rather than lowest installation cost.</p>
+<hr>
+<h3>Broader Massive Partnership Offer</h3>
+<blockquote>
+<p><strong>Premium destination and execution quality are the entry proposition. Massive&#39;s infrastructure and operating stack support the experience underneath.</strong></p>
+</blockquote>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Offer</th>
+<th>What Massive Can Provide</th>
+<th>Value to BMW</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1. Premium Destination Charging</strong></td>
+<td>AC/DC charging at luxury hotels, resorts, malls, clubs, office campuses and other premium destinations</td>
+<td>Expands the BMW lifestyle charging experience in selected markets</td>
+</tr>
+<tr>
+<td><strong>2. Home / Wallbox Execution</strong></td>
+<td>Site survey, cabling, electrical upgrades, earthing, RWA coordination, commissioning and service support</td>
+<td>Adds premium execution capacity for complex customer installations</td>
+</tr>
+<tr>
+<td><strong>3. Retail.NEXT / Dealer Charging</strong></td>
+<td>Charger deployment, commissioning, monitoring and O&amp;M at selected BMW retail/service locations</td>
+<td>Supports new-market and dealer-network expansion</td>
+</tr>
+<tr>
+<td><strong>4. Regional CPO Operations</strong></td>
+<td>Site operations, tariffs, uptime, support and maintenance in selected geographies</td>
+<td>Gives BMW an additional execution partner without duplicating its national ecosystem</td>
+</tr>
+<tr>
+<td><strong>5. CMS &amp; Remote Operations</strong></td>
+<td>Charger monitoring, diagnostics, sessions, utilisation, energy data and faults</td>
+<td>Creates measurable operating visibility and faster issue resolution</td>
+</tr>
+<tr>
+<td><strong>6. Premium O&amp;M / SLA</strong></td>
+<td>Preventive/corrective maintenance, remote diagnostics and priority field response</td>
+<td>Protects customer experience and charger reliability</td>
+</tr>
+<tr>
+<td><strong>7. App &amp; API Integration</strong></td>
+<td>Potential backend/API connectivity with BMW&#39;s customer-facing charging ecosystem</td>
+<td>Keeps the customer journey BMW-led while Massive remains infrastructure underneath</td>
+</tr>
+<tr>
+<td><strong>8. Payments &amp; Network Operations</strong></td>
+<td>Digital sessions, transactions, billing and operating support where relevant</td>
+<td>Provides a complete infrastructure operating layer</td>
+</tr>
+<tr>
+<td><strong>9. White-Label Infrastructure</strong></td>
+<td>BMW-branded charging experience with Massive hardware/software/operations underneath</td>
+<td>Preserves premium brand ownership and customer experience</td>
+</tr>
+<tr>
+<td><strong>10. Selective City Expansion</strong></td>
+<td>Focused destination/home/dealer deployment in NCR, Lucknow and other selected markets</td>
+<td>Adds depth where Massive has local execution strength rather than competing nationally</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Pitch</h3>
+<blockquote>
+<p><strong>BMW has already created a mature charging ecosystem in India. At Massive Charging, we do not see the opportunity as building another nationwide charging network around BMW. We see it as making selected parts of the existing ecosystem more local, more premium and operationally stronger.</strong></p>
+<p>Massive can support BMW with <strong>Destination &amp; Lifestyle Charging</strong> across premium hotels, luxury residential developments, clubs, office campuses, malls and selected Retail.NEXT locations. These are places where BMW customers already spend meaningful time, allowing charging to become part of the destination rather than a separate journey.</p>
+<p>We can also support premium home-charging execution for complex installations where the quality of the survey, electrical work, RWA coordination, commissioning and service response directly affects the ownership experience.</p>
+<p>Behind the customer experience, Massive can provide CMS, remote operations, CPO capability, field O&amp;M, uptime management, payments, APIs and white-label infrastructure. BMW can continue to own the customer relationship and brand while Massive operates selected infrastructure underneath it.</p>
+<p><strong>BMW brings the vehicle, brand and premium ownership experience. Massive can provide the local charging execution and operating layer that protects and extends that experience.</strong></p>
+<p>A first pilot should be selective: <strong>a small number of premium destination or Retail.NEXT sites in NCR/Lucknow, with optional high-touch home installations</strong>, measured on uptime, utilisation, installation turnaround, first-time-right quality and response SLA.</p>
+</blockquote>
+<hr>
+<h3>Partnership Benefits</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Partnership Area</th>
+<th>Value to BMW</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Premium Destination Charging</strong></td>
+<td>Extends charging into high-value lifestyle locations</td>
+</tr>
+<tr>
+<td><strong>Home / Wallbox Execution</strong></td>
+<td>Premium electrical installation and support for complex residences</td>
+</tr>
+<tr>
+<td><strong>Retail.NEXT Charging</strong></td>
+<td>Charging deployment and O&amp;M at selected BMW retail locations</td>
+</tr>
+<tr>
+<td><strong>Regional CPO Operations</strong></td>
+<td>Adds local operating depth without duplicating BMW&#39;s national charging strategy</td>
+</tr>
+<tr>
+<td><strong>CMS &amp; Remote Operations</strong></td>
+<td>Monitoring, diagnostics, sessions and site analytics</td>
+</tr>
+<tr>
+<td><strong>Premium SLA</strong></td>
+<td>Faster response, higher reliability and stronger service quality</td>
+</tr>
+<tr>
+<td><strong>App / API Integration</strong></td>
+<td>Potential integration beneath BMW&#39;s existing customer experience</td>
+</tr>
+<tr>
+<td><strong>White Label</strong></td>
+<td>BMW-branded infrastructure with Massive operating underneath</td>
+</tr>
+<tr>
+<td><strong>O&amp;M</strong></td>
+<td>Preventive/corrective maintenance and priority field support</td>
+</tr>
+<tr>
+<td><strong>Selective Network Expansion</strong></td>
+<td>Adds premium sites in markets where Massive has local execution strength</td>
+</tr>
+<tr>
+<td><strong>Customer Experience</strong></td>
+<td>Charging becomes part of the premium ownership and destination experience</td>
+</tr>
+<tr>
+<td><strong>Brand Protection</strong></td>
+<td>Infrastructure quality is aligned with BMW-level service expectations</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3>Core Partnership Story</h3>
+<blockquote>
+<p><strong>BMW already has the charging ecosystem. Massive can help make selected parts of it denser, more local, more premium and operationally stronger.</strong></p>
+</blockquote>
+<p>The partnership is not:</p>
+<blockquote>
+<p><strong>Massive builds another nationwide charging network for BMW.</strong></p>
+</blockquote>
+<p>The stronger vision is:</p>
+<blockquote>
+<p><strong>A BMW customer charges at home through a professionally executed installation, receives a top-up at a premium hotel, club or mall, and accesses BMW&#39;s broader charging ecosystem when travelling — while Massive provides selected local infrastructure, operations and service underneath the premium experience.</strong></p>
+</blockquote>
+<p>For BMW, the core idea is:</p>
+<blockquote>
+<p><strong>Premium Charging, Delivered Invisibly.</strong></p>
+</blockquote>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

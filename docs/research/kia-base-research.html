@@ -1,0 +1,980 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kia India — Base Research File</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Kia India — OEM Research Dossier</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html" class="on">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Kia India · Research appendix</p>
+        <h1>Kia India — OEM Research Dossier</h1>
+        <p class="src">Kia_India_Research_File.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">45 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Perspective:</strong> External candidate using public, verifiable information</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="0-executive-research-snapshot">
+        <summary><span class="chev"></span><h2>0. Executive Research Snapshot</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>EV position:</strong> Rapidly moving from imported premium EVs to locally relevant mass-market electric products.</li>
+<li><strong>Current EV portfolio:</strong> Carens Clavis EV, Syros EV, EV6 and EV9.</li>
+<li><strong>FY26 EV retail:</strong> 3,738 units, +794.26% YoY from a low base on FADA data.</li>
+<li><strong>Charging ecosystem:</strong> One of the most developed in the group — K-Charge now advertises <strong>20,000+ charging points</strong> integrated from <strong>23 leading CPOs</strong>.</li>
+<li><strong>Dealer/service EV readiness:</strong> 100+ dealerships with DC fast chargers and 267+ EV-ready workshops were reported by Kia in 2026.</li>
+<li><strong>Distribution:</strong> 905 customer touchpoints across 412 cities by July 2026.</li>
+<li><strong>2030 direction:</strong> Kia’s global 2026 investor-day plan targets 410,000 annual India sales, 7.6% share, a 10-model lineup and eight electrified vehicles.</li>
+<li><strong>Best Massive wedge:</strong> Not generic roaming/network access. More plausible: dealer/home charging deployment and O&amp;M during Tier 2/3/4 expansion, additional CPO/geographic coverage, or OEM/ODM hardware where Massive has a cost/execution advantage.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="one-line-working-hypothesis">
+        <summary><span class="chev"></span><h2>One-line working hypothesis</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>Kia already solves charging discovery, roaming, payment and dealer fast charging at significant scale; Massive must win on execution, hardware economics or coverage gaps created by Kia’s rapid India EV and network expansion.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-company-and-ev-business-overview">
+        <summary><span class="chev"></span><h2>1. Company and EV Business Overview</h2></summary>
+        <div class="secbody prose"><p>Kia India is a mass-premium passenger-vehicle OEM with manufacturing in Anantapur, Andhra Pradesh. It entered India in 2019 and is now expanding both ICE and electrified products.</p>
+</div>
+      </details>
+      <details class="sec" id="current-strategic-direction">
+        <summary><span class="chev"></span><h2>Current strategic direction</h2></summary>
+        <div class="secbody prose"><p>At Kia’s 2026 CEO Investor Day, the company set India targets for 2030:</p>
+<ul>
+<li><strong>410,000 annual sales</strong></li>
+<li><strong>7.6% market share</strong></li>
+<li><strong>10-model lineup</strong></li>
+<li><strong>8 electrified xEV models</strong>, including Syros EV, Sorento HEV and Carnival HEV</li>
+<li>expansion of the dealer network as part of the growth plan</li>
+</ul>
+<p>By August 2026, Indian press reported Kia evaluating further Anantapur capacity expansion as sales grow.</p>
+</div>
+      </details>
+      <details class="sec" id="current-leadership-relevant-names">
+        <summary><span class="chev"></span><h2>Current leadership / relevant names</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>Gwanggu (Gwang Gu) Lee — Managing Director, Kia India</strong></li>
+<li><strong>Atul Sood — Senior Vice President, Sales &amp; Marketing, Kia India</strong></li>
+<li>Detailed EV ecosystem / network / after-sales owners must still be mapped before contact selection.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-current-ev-product-portfolio">
+        <summary><span class="chev"></span><h2>2. Current EV Product Portfolio</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kia-carens-clavis-ev">
+        <summary><span class="chev"></span><h2>Kia Carens Clavis EV</h2></summary>
+        <div class="secbody prose"><p>Kia’s first Made-in-India EV and a family-focused electric MPV/crossover.</p>
+<p>Current MY26:</p>
+<ul>
+<li>42 kWh battery — <strong>404 km</strong> ARAI MIDC Full</li>
+<li>51.4 kWh battery — <strong>490 km</strong> ARAI MIDC Full</li>
+<li>11 kW AC charging supported</li>
+<li>Kia quotes 42 kWh full AC charge around 4 h; 51.4 kWh around 4 h 45 min under stated conditions</li>
+<li>V2L on higher variants</li>
+<li>K-Charge integrated into MyKia</li>
+<li>20,000+ charging points / 23 CPOs on the current product page</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="kia-syros-ev">
+        <summary><span class="chev"></span><h2>Kia Syros EV</h2></summary>
+        <div class="secbody prose"><p>Launched in 2026 as a more affordable compact electric SUV.</p>
+<p>Current key public figures:</p>
+<ul>
+<li>42 kWh and 51.4 kWh battery options</li>
+<li>Extended-range version: <strong>526 km ARAI MIDC Full</strong></li>
+<li>Up to <strong>171 PS</strong></li>
+<li>10–80% DC charging in about <strong>39 min using 100 kW DC</strong></li>
+<li>11 kW AC charging support</li>
+<li>V2L on higher variants</li>
+<li>Kia Connect 2.0 / Digital Key / OTA</li>
+<li>K-Charge: 20,000+ points</li>
+<li>Launch pricing started around ₹13.49 lakh on current page</li>
+</ul>
+<p>Kia also introduced:</p>
+<ul>
+<li>Battery-as-a-Service financing</li>
+<li>lifetime high-voltage-battery warranty positioning on Syros EV (subject to T&amp;Cs)</li>
+<li>assured buy-back proposition</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="kia-ev6">
+        <summary><span class="chev"></span><h2>Kia EV6</h2></summary>
+        <div class="secbody prose"><p>Premium electric crossover, imported / high-end offering.</p>
+<ul>
+<li>800V-class E-GMP architecture</li>
+<li>ultra-fast DC capability</li>
+<li>Kia has historically quoted 10–80% charging in about 18 minutes with a 350 kW charger on relevant versions.</li>
+<li>Continues to be shown in Kia India’s current EV lineup.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="kia-ev9">
+        <summary><span class="chev"></span><h2>Kia EV9</h2></summary>
+        <div class="secbody prose"><p>Premium three-row electric SUV.</p>
+<ul>
+<li>High-end E-GMP EV</li>
+<li>800V-class fast-charging architecture</li>
+<li>Current Kia India site continues to market/register interest in EV9.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="upcoming-electrified-portfolio">
+        <summary><span class="chev"></span><h2>Upcoming electrified portfolio</h2></summary>
+        <div class="secbody prose"><p>Kia’s 2030 India plan calls for <strong>eight electrified vehicles</strong> within a ten-model lineup. Not all eight are BEVs; the plan explicitly includes hybrids. Therefore future “EV” opportunity should not be inflated by treating all eight as battery EVs.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-ev-sales-growth-and-market-position">
+        <summary><span class="chev"></span><h2>3. EV Sales, Growth and Market Position</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="fy25-26-fada-electric-passenger-vehicle-retail">
+        <summary><span class="chev"></span><h2>FY25-26 FADA electric passenger-vehicle retail</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Kia India: <strong>3,738 EVs</strong></li>
+<li>FY25: ~418</li>
+<li>Growth: <strong>794.26%</strong></li>
+<li>Total India electric passenger-vehicle retail: <strong>199,923</strong></li>
+<li>Implied Kia EV share: <strong>~1.9%</strong></li>
+</ul>
+<p>The percentage growth is extremely high because the base was small and Carens Clavis EV materially expanded Kia’s local EV relevance.</p>
+</div>
+      </details>
+      <details class="sec" id="latest-overall-kia-momentum">
+        <summary><span class="chev"></span><h2>Latest overall Kia momentum</h2></summary>
+        <div class="secbody prose"><p>July 2026:</p>
+<ul>
+<li>28,200 total Kia wholesales</li>
+<li>+27.4% YoY</li>
+<li>Jan–Jul 2026 total: 191,949</li>
+<li>+16.8% YoY</li>
+</ul>
+<p>Kia said Carens Clavis EV and the new Syros EV were contributing to portfolio momentum.</p>
+<h3>Interpretation</h3>
+<p>Kia’s EV business is still much smaller than the largest Indian mass-market EV brands, but it is moving rapidly from premium/imported EVs toward locally built products in mainstream price bands.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-distribution-and-service-network">
+        <summary><span class="chev"></span><h2>4. Distribution and Service Network</h2></summary>
+        <div class="secbody prose"><p>By July/August 2026 Kia reported:</p>
+<ul>
+<li><strong>905 customer touchpoints</strong></li>
+<li><strong>412 cities</strong></li>
+<li><strong>135 certified pre-owned outlets</strong></li>
+</ul>
+<p>EV-specific support publicly reported in 2026:</p>
+<ul>
+<li><strong>100+ dealerships equipped with DC fast chargers</strong></li>
+<li><strong>267+ EV-ready workshops</strong></li>
+</ul>
+<h3>Strategic interpretation</h3>
+<p>Kia already treats EV charging and after-sales readiness as part of the ownership product, not as an external afterthought.</p>
+<p>As Kia pushes deeper into non-metro India, however, deployment consistency and O&amp;M across a larger dealer footprint will become more operationally demanding.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-current-charging-strategy">
+        <summary><span class="chev"></span><h2>5. Current Charging Strategy</h2></summary>
+        <div class="secbody prose"><p>Kia has one of the most complete OEM charging strategies in India.</p>
+</div>
+      </details>
+      <details class="sec" id="a-k-charge-public-charging">
+        <summary><span class="chev"></span><h2>A. K-Charge public charging</h2></summary>
+        <div class="secbody prose"><p>Current Kia pages state:</p>
+<ul>
+<li><strong>20,000+ charging points</strong></li>
+<li><strong>23 leading CPOs integrated</strong></li>
+<li>Charging discovery through MyKia</li>
+<li>route planning</li>
+<li>live charger availability</li>
+<li>integrated payments</li>
+</ul>
+<p>This is an <strong>aggregation/roaming strategy</strong> rather than Kia attempting to own every public charger.</p>
+</div>
+      </details>
+      <details class="sec" id="b-dealer-charging">
+        <summary><span class="chev"></span><h2>B. Dealer charging</h2></summary>
+        <div class="secbody prose"><p>Kia has publicly said:</p>
+<ul>
+<li>100+ dealerships have DC fast chargers.</li>
+<li>Earlier ecosystem material referenced chargers from roughly 60 kW to 240 kW at dealer sites.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="c-home-charging">
+        <summary><span class="chev"></span><h2>C. Home charging</h2></summary>
+        <div class="secbody prose"><p>Kia offers smart connected home chargers:</p>
+<ul>
+<li><strong>7.4 kW single-phase</strong></li>
+<li><strong>11 kW three-phase</strong></li>
+<li>optional installation/service ecosystem</li>
+<li>24x7 support positioning in current Clavis EV materials</li>
+</ul>
+<p>Kia explicitly notes it is <strong>not itself the manufacturer</strong> of the home chargers, indicating third-party supply/installation relationships.</p>
+</div>
+      </details>
+      <details class="sec" id="d-portable-charging">
+        <summary><span class="chev"></span><h2>D. Portable charging</h2></summary>
+        <div class="secbody prose"><p>Portable charging options are also marketed on Kia’s EV Edge.</p>
+</div>
+      </details>
+      <details class="sec" id="e-public-fast-charging-partners">
+        <summary><span class="chev"></span><h2>E. Public fast charging / partners</h2></summary>
+        <div class="secbody prose"><p>Kia has progressively integrated large CPO networks. A 2026 BPCL relationship added access to BPCL’s public charging footprint. The partner roster has continued to expand — current Clavis EV material says <strong>23 CPOs</strong>.</p>
+<h3>Charging standard</h3>
+<p>Kia’s India EVs use mainstream passenger-EV AC/DC charging; current products support 11 kW AC and high-power DC. Exact connector references should be confirmed in model homologation/brochures when needed for a Massive hardware pitch, but CCS2/Type 2 is the relevant Indian passenger-EV ecosystem context.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-digital-charging-experience">
+        <summary><span class="chev"></span><h2>6. Digital Charging Experience</h2></summary>
+        <div class="secbody prose"><p>Kia integrates charging into <strong>MyKia / K-Charge</strong>:</p>
+<ul>
+<li>locate chargers</li>
+<li>view live availability</li>
+<li>route planning</li>
+<li>access multiple CPOs</li>
+<li>integrated payment</li>
+<li>linked EV ownership experience</li>
+</ul>
+<p>Syros EV / Clavis EV also include Kia Connect connected-car functions.</p>
+<h3>Implication for Massive</h3>
+<p>Kia already has what many OEMs still need:</p>
+<ul>
+<li>network aggregation</li>
+<li>app integration</li>
+<li>routing</li>
+<li>payment</li>
+<li>multiple CPO partners</li>
+</ul>
+<p>Therefore <strong>Massive should not lead with OCPI/network aggregation alone</strong> unless it adds unique charger inventory, a missing geography, or materially better commercial terms.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-charging-ecosystem-partners">
+        <summary><span class="chev"></span><h2>7. Charging / Ecosystem Partners</h2></summary>
+        <div class="secbody prose"><p>Kia currently states <strong>23 leading CPOs integrated</strong> into K-Charge. Not every partner name was extracted in this pass, but the breadth itself is strategically important.</p>
+<p>Other ecosystem components include:</p>
+<ul>
+<li>public CPO integrations</li>
+<li>BPCL charging-network integration</li>
+<li>home-charger suppliers/installers</li>
+<li>finance partners for BaaS (ICICI Bank, HDFC Bank, Axis Bank, Kotak Mahindra Bank, Bajaj Finserv cited by Kia)</li>
+</ul>
+<h3>What is already solved</h3>
+<ul>
+<li>public charger discovery</li>
+<li>roaming/multi-CPO access</li>
+<li>integrated payments</li>
+<li>route planning</li>
+<li>home charger options</li>
+<li>dealer fast charging</li>
+<li>EV-ready workshops</li>
+</ul>
+<h3>Potential whitespace</h3>
+<ul>
+<li>execution quality / O&amp;M as network expands</li>
+<li>new dealer installations</li>
+<li>Tier-2/3/4 infrastructure density</li>
+<li>charger-hardware sourcing economics</li>
+<li>additional CPO inventory where Massive owns/operates strategically useful sites</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-recent-strategic-moves-last-12-18-months">
+        <summary><span class="chev"></span><h2>8. Recent Strategic Moves — Last 12–18 Months</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Move</th>
+<th>Importance</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Jul 2025</td>
+<td>Carens Clavis EV launch</td>
+<td>First Made-in-India Kia EV; moves EV strategy into local mass market</td>
+</tr>
+<tr>
+<td>2025–26</td>
+<td>K-Charge expands rapidly</td>
+<td>Multi-CPO ecosystem becomes key ownership layer</td>
+</tr>
+<tr>
+<td>Feb 2026</td>
+<td>BPCL charging integration reported</td>
+<td>Expands public charging access</td>
+</tr>
+<tr>
+<td>Mar 2026</td>
+<td>MY26 Clavis EV refresh; 15k+ charging ecosystem at that point</td>
+<td>Product + ecosystem expansion</td>
+</tr>
+<tr>
+<td>Jun 2026</td>
+<td>BaaS programme promoted</td>
+<td>Lowers EV acquisition barrier</td>
+</tr>
+<tr>
+<td>Jul 2026</td>
+<td>Syros EV launch</td>
+<td>Pushes Kia EV into lower price / higher-volume segment</td>
+</tr>
+<tr>
+<td>Jul/Aug 2026</td>
+<td>905 touchpoints / 412 cities</td>
+<td>Distribution expanding quickly</td>
+</tr>
+<tr>
+<td>2026 Investor Day</td>
+<td>10 models / 8 electrified / 410k India sales target by 2030</td>
+<td>Long-term electrification is core strategy</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-customer-charging-problem">
+        <summary><span class="chev"></span><h2>9. Customer Charging Problem</h2></summary>
+        <div class="secbody prose"><p>Kia already reduces the classic EV pain points:</p>
+<ul>
+<li>home charging</li>
+<li>route planning</li>
+<li>public charging access</li>
+<li>payments</li>
+<li>dealer fast charging</li>
+<li>EV workshop support</li>
+</ul>
+<p>The remaining problem is <strong>quality and consistency at scale</strong>, especially as:</p>
+<ul>
+<li>EV volumes increase;</li>
+<li>Kia moves into smaller cities;</li>
+<li>lower-priced EVs broaden the customer base;</li>
+<li>dealer/service footprint expands.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="primary-working-pain-point">
+        <summary><span class="chev"></span><h2>Primary working pain point</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>Maintaining consistent charging installation, uptime and service quality across an expanding physical network, rather than simply finding more CPO logos.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-charging-infrastructure-gap">
+        <summary><span class="chev"></span><h2>10. Charging Infrastructure Gap</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="existing-strengths">
+        <summary><span class="chev"></span><h2>Existing strengths</h2></summary>
+        <div class="secbody prose"><ul>
+<li>20,000+ charging points</li>
+<li>23 CPO integrations</li>
+<li>sophisticated MyKia/K-Charge UX</li>
+<li>100+ dealer DC chargers</li>
+<li>267+ EV-ready workshops</li>
+<li>home charger options</li>
+<li>mass-market EV product expansion</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="potential-gaps">
+        <summary><span class="chev"></span><h2>Potential gaps</h2></summary>
+        <div class="secbody prose"><ul>
+<li>new dealer charging rollout</li>
+<li>home-charger installation/O&amp;M in new geographies</li>
+<li>specific Tier-2/3/4 coverage gaps</li>
+<li>charger uptime/field-service consistency</li>
+<li>additional site inventory</li>
+<li>local hardware/ODM economics</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="urgency">
+        <summary><span class="chev"></span><h2>Urgency</h2></summary>
+        <div class="secbody prose"><p><strong>Medium–High</strong>, because Kia’s EV volume/product/network footprint is expanding, but the ecosystem is already mature.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-massive-charging-fit">
+        <summary><span class="chev"></span><h2>11. Massive Charging Fit</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Massive capability</th>
+<th>Fit</th>
+<th>Comment</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7.4/11/22 kW AC hardware</td>
+<td>High technical relevance</td>
+<td>Home/dealer/destination use</td>
+</tr>
+<tr>
+<td>60–240 kW DC</td>
+<td>High technical relevance</td>
+<td>Dealer/public fast charging</td>
+</tr>
+<tr>
+<td>Home installation</td>
+<td>High potential</td>
+<td>Kia already outsources/manages this ecosystem</td>
+</tr>
+<tr>
+<td>Dealer deployment</td>
+<td>High potential</td>
+<td>905 touchpoints creates rollout need</td>
+</tr>
+<tr>
+<td>CPO operations</td>
+<td>Medium</td>
+<td>Kia already has 23 CPOs</td>
+</tr>
+<tr>
+<td>CMS / app</td>
+<td>Low–Medium</td>
+<td>Kia already has mature MyKia/K-Charge</td>
+</tr>
+<tr>
+<td>OCPI roaming</td>
+<td>Low–Medium</td>
+<td>Existing aggregation is broad</td>
+</tr>
+<tr>
+<td>O&amp;M</td>
+<td>High potential</td>
+<td>Multi-city charger uptime</td>
+</tr>
+<tr>
+<td>Public-network inventory</td>
+<td>Medium</td>
+<td>Only valuable if it fills real gaps</td>
+</tr>
+<tr>
+<td>OEM/ODM hardware</td>
+<td>Potentially High</td>
+<td>If Massive meets Kia specs/certification/commercial requirements</td>
+</tr>
+</tbody></table></div>
+</div>
+      </details>
+      <details class="sec" id="best-massive-wedge">
+        <summary><span class="chev"></span><h2>Best Massive wedge</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>Become an execution/hardware/O&amp;M partner for selected dealer, home and destination charging rollouts — or add differentiated Massive-operated inventory to K-Charge.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-partnership-hypotheses">
+        <summary><span class="chev"></span><h2>12. Partnership Hypotheses</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="hypothesis-a-dealer-network-deployment-o-m">
+        <summary><span class="chev"></span><h2>Hypothesis A — Dealer network deployment + O&amp;M</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Kia has 905 touchpoints and continues expansion.</li>
+<li>Only 100+ are publicly cited as DC-fast-charger equipped.</li>
+<li>Massive could supply/install/manage chargers at selected new EV-ready sites.</li>
+<li><strong>Needs:</strong> national field-service proof, certifications, SLA.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="hypothesis-b-home-charging-fulfilment">
+        <summary><span class="chev"></span><h2>Hypothesis B — Home charging fulfilment</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Kia offers 7.4/11 kW smart home chargers and does not manufacture them itself.</li>
+<li>Massive could potentially supply or install/O&amp;M in selected regions.</li>
+<li><strong>Needs:</strong> OEM certification, customer-service quality and installation scale.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="hypothesis-c-add-massive-network-to-k-charge">
+        <summary><span class="chev"></span><h2>Hypothesis C — Add Massive network to K-Charge</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Kia already integrates 23 CPOs.</li>
+<li>Massive would need unique geography / utilisation / reliable inventory.</li>
+<li><strong>Weak if Massive only adds undifferentiated chargers.</strong></li>
+</ul>
+<h3>Preferred hypothesis</h3>
+<p><strong>Dealer/home charging execution + O&amp;M in expanding markets.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-organisation-contact-map-provisional">
+        <summary><span class="chev"></span><h2>13. Organisation / Contact Map — Provisional</h2></summary>
+        <div class="secbody prose"><ul>
+<li><strong>Gwanggu Lee — Managing Director, Kia India</strong></li>
+<li><strong>Atul Sood — Senior Vice President, Sales &amp; Marketing</strong></li>
+<li>Need to locate the current owners of:<ul>
+<li>EV business / product planning</li>
+<li>network development</li>
+<li>after-sales/customer experience</li>
+<li>EV ecosystem / charging</li>
+<li>strategic procurement</li>
+</ul>
+</li>
+</ul>
+<p>Because Kia is a large organisation, the CEO/MD is unlikely to be the best first operational contact unless used as an executive sponsor.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-strategic-fit-evidence-bank">
+        <summary><span class="chev"></span><h2>16. Strategic Fit — Evidence Bank</h2></summary>
+        <div class="secbody prose"><ul>
+<li>FY26 Kia EV retail: <strong>3,738</strong>, +794%.</li>
+<li>Current EVs: Clavis EV, Syros EV, EV6, EV9.</li>
+<li>K-Charge: <strong>20,000+ points / 23 CPOs</strong>.</li>
+<li>100+ dealer DC fast chargers.</li>
+<li>267+ EV-ready workshops.</li>
+<li>905 touchpoints across 412 cities.</li>
+<li>2030: 10 models / 8 electrified / 410k annual sales target.</li>
+<li>Home charging: 7.4 kW and 11 kW.</li>
+</ul>
+<h3>Draft strategic-fit direction</h3>
+<p>Kia is scaling local EVs rapidly and has already solved much of the digital/public-charging layer through K-Charge’s 20,000+ points and 23 CPOs. Massive’s strongest angle is therefore operational: supplying, installing and maintaining dealer/home/destination charging as Kia expands into more cities, or adding uniquely valuable Massive-operated inventory — not another generic roaming integration.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-preliminary-priority-view">
+        <summary><span class="chev"></span><h2>17. Preliminary Priority View</h2></summary>
+        <div class="secbody prose"><p><strong>Signal:</strong> Large strategic opportunity, but difficult competitive entry.</p>
+<p>Advantages:</p>
+<ul>
+<li>growing local EV portfolio</li>
+<li>large dealer footprint</li>
+<li>repeat hardware/O&amp;M potential</li>
+<li>strong brand</li>
+</ul>
+<p>Constraints:</p>
+<ul>
+<li>existing mature ecosystem</li>
+<li>23 CPO partners</li>
+<li>enterprise procurement requirements</li>
+<li>Massive must prove passenger-EV hardware quality, certifications and national service</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-risks">
+        <summary><span class="chev"></span><h2>18. Risks</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Crowded partner ecosystem.</li>
+<li>Kia may already have preferred charger vendors.</li>
+<li>Network aggregation pitch is redundant.</li>
+<li>OEM-quality and certification hurdle is high.</li>
+<li>National after-sales expectations are demanding.</li>
+<li>Large-OEM sales cycle may be long.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-information-gaps">
+        <summary><span class="chev"></span><h2>19. Information Gaps</h2></summary>
+        <div class="secbody prose"><ol>
+<li>Full current K-Charge CPO roster.</li>
+<li>Current home-charger manufacturer(s) and installation partner(s).</li>
+<li>Number/locations of dealer fast chargers.</li>
+<li>Kia’s expansion plan for EV-ready dealers.</li>
+<li>Charging procurement ownership.</li>
+<li>Vendor qualification requirements.</li>
+<li>Whether K-Charge is open to additional CPO integrations.</li>
+<li>Current DC uptime/service SLAs.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-source-register">
+        <summary><span class="chev"></span><h2>20. Source Register</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Kia Carens Clavis EV current page</strong><br><a href="https://www.kia.com/in/our-vehicles/carens-clavis-ev/showroom.html">https://www.kia.com/in/our-vehicles/carens-clavis-ev/showroom.html</a></li>
+<li><strong>Kia Syros EV current page</strong><br><a href="https://www.kia.com/in/our-vehicles/syros-ev/showroom.html">https://www.kia.com/in/our-vehicles/syros-ev/showroom.html</a></li>
+<li><strong>K-Charge public charging</strong><br><a href="https://www.kia.com/in/kia-ev-edge/public-ev-charging-stations.html">https://www.kia.com/in/kia-ev-edge/public-ev-charging-stations.html</a></li>
+<li><strong>Kia smart home chargers</strong><br><a href="https://www.kia.com/in/kia-ev-edge/ev-charging-infra/ev-home-charger.html">https://www.kia.com/in/kia-ev-edge/ev-charging-infra/ev-home-charger.html</a></li>
+<li><strong>Kia BaaS / EV ecosystem — 8 Jun 2026</strong><br><a href="https://www.kia.com/in/discover-kia/kia-forward-blogs/battery-as-a-service.html">https://www.kia.com/in/discover-kia/kia-forward-blogs/battery-as-a-service.html</a></li>
+<li><strong>MY26 Carens Clavis EV ecosystem — 15 Mar 2026</strong><br><a href="https://www.kia.com/in/discover-kia/kia-forward-blogs/carens-clavis-ev-new-gt-line.html">https://www.kia.com/in/discover-kia/kia-forward-blogs/carens-clavis-ev-new-gt-line.html</a></li>
+<li><strong>Kia 2026 CEO Investor Day</strong><br><a href="https://worldwide.kia.com/en/newsroom/view/?id=161633">https://worldwide.kia.com/en/newsroom/view/?id=161633</a></li>
+<li><strong>July 2026 sales / 905 touchpoints — ETAuto</strong><br><a href="https://auto.economictimes.indiatimes.com/news/passenger-vehicle/kia-india-achieves-record-july-sales-of-28200-units27-yoy-growth/132786182">https://auto.economictimes.indiatimes.com/news/passenger-vehicle/kia-india-achieves-record-july-sales-of-28200-units27-yoy-growth/132786182</a></li>
+<li><strong>FY26 electric passenger vehicle sales via FADA — Rushlane</strong><br><a href="https://www.rushlane.com/electric-car-sales-fy-2026-tata-mg-mahindra-hyundai-byd-kia-bmw-maruti-mercedes-volvo-12543567.html">https://www.rushlane.com/electric-car-sales-fy-2026-tata-mg-mahindra-hyundai-byd-kia-bmw-maruti-mercedes-volvo-12543567.html</a></li>
+<li><strong>Kia current leadership reference</strong><br><a href="https://www.kia.com/in/discover-kia/gptw.html">https://www.kia.com/in/discover-kia/gptw.html</a></li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-fact-check-log">
+        <summary><span class="chev"></span><h2>21. Fact-Check Log</h2></summary>
+        <div class="secbody prose"><ul>
+<li><input checked="" disabled="" type="checkbox"> K-Charge current count taken from current Kia pages.</li>
+<li><input checked="" disabled="" type="checkbox"> Older 15k/11k counts not mixed with current 20k+ figure.</li>
+<li><input checked="" disabled="" type="checkbox"> “8 electrified” not mislabelled as “8 BEVs”.</li>
+<li><input checked="" disabled="" type="checkbox"> EV sales separated from total Kia sales.</li>
+<li><input disabled="" type="checkbox"> Full CPO roster to extract if required.</li>
+<li><input disabled="" type="checkbox"> Charging connector references to validate per model before hardware proposal.</li>
+<li><input disabled="" type="checkbox"> Decision-maker map to complete.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-final-assignment-output">
+        <summary><span class="chev"></span><h2>22. Final Assignment Output</h2></summary>
+        <div class="secbody prose"><p><strong>Not finalised.</strong><br>Kia has a real expansion-driven charging opportunity, but Massive will need a sharply differentiated execution proposition because the OEM already has a sophisticated charging ecosystem.</p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

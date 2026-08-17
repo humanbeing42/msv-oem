@@ -1,0 +1,647 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero VIDA — Final Two Contacts</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 12 — Hero VIDA Final Two Contact Selection</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html" class="on">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Hero VIDA · Research appendix</p>
+        <h1>Task 12 — Hero VIDA Final Two Contact Selection</h1>
+        <p class="src">Hero_VIDA_Final_Two_Contacts_Task12.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">31 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Selection date:</strong> 16 August 2026<br><strong>Purpose:</strong> Select and rank the final two Hero VIDA contacts for the Massive Charging OEM assignment.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-final-selection">
+        <summary><span class="chev"></span><h2>1. Final Selection</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="person-1-primary">
+        <summary><span class="chev"></span><h2>Person 1 — Primary</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-nandakumar">
+        <summary><span class="chev"></span><h2>Kausalya Nandakumar</h2></summary>
+        <div class="secbody prose"><p><strong>Chief Business Officer — Emerging Mobility Business Unit, Hero MotoCorp</strong></p>
+</div>
+      </details>
+      <details class="sec" id="person-2-alternate">
+        <summary><span class="chev"></span><h2>Person 2 — Alternate</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="ashutosh-dugal">
+        <summary><span class="chev"></span><h2>Ashutosh Dugal</h2></summary>
+        <div class="secbody prose"><p><strong>Head — Customer Success, VIDA</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-why-kausalya-nandakumar-is-person-1">
+        <summary><span class="chev"></span><h2>2. Why Kausalya Nandakumar Is Person 1</h2></summary>
+        <div class="secbody prose"><p>The Massive × VIDA proposition is an <strong>ecosystem partnership decision</strong>.</p>
+<p>It asks VIDA to consider whether a new partner should complement its mature Ather/LECCS backbone by adding:</p>
+<ul>
+<li>community charging;</li>
+<li>fixed-battery home/parking execution;</li>
+<li>selected regional O&amp;M.</li>
+</ul>
+<p>Kausalya is the current Chief Business Officer of Hero MotoCorp&#39;s Emerging Mobility Business Unit and therefore the clearest senior owner of:</p>
+<ul>
+<li>VIDA growth;</li>
+<li>charging ecosystem strategy;</li>
+<li>market expansion;</li>
+<li>external partnerships.</li>
+</ul>
+<p>Public May 2026 comments from Kausalya also show that she tracks VIDA&#39;s charging footprint directly, including public fast charging and community charging.</p>
+<h3>Why she comes first</h3>
+<p>The first question is:</p>
+<blockquote>
+<p><strong>Does VIDA want additional third-party physical execution capacity around the existing charging ecosystem?</strong></p>
+</blockquote>
+<p>That is a business/ecosystem decision before it becomes an installation or engineering decision.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-why-ashutosh-dugal-is-person-2">
+        <summary><span class="chev"></span><h2>3. Why Ashutosh Dugal Is Person 2</h2></summary>
+        <div class="secbody prose"><p>Ashutosh joined VIDA in May 2026 to lead Customer Success, bringing an aftersales/customer-support background.</p>
+<p>His relevance became stronger after Hero officially launched the <strong>VX2 Go FB fixed-battery variant on 31 July 2026</strong>.</p>
+<p>The direct-plug fixed-battery architecture can create real customer-side issues:</p>
+<ul>
+<li>parking electricity access;</li>
+<li>dedicated socket/circuit;</li>
+<li>earthing;</li>
+<li>cabling;</li>
+<li>apartment/RWA permissions;</li>
+<li>installation quality;</li>
+<li>post-install support.</li>
+</ul>
+<p>Those are exactly the kinds of problems a Customer Success leader should care about.</p>
+<h3>Why he is the best alternate</h3>
+<p>He can validate:</p>
+<blockquote>
+<p><strong>Is home/parking charging actually creating friction for VIDA customers, and would an approved execution partner improve the ownership experience?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-why-person-1-comes-before-person-2">
+        <summary><span class="chev"></span><h2>4. Why Person 1 Comes Before Person 2</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-first">
+        <summary><span class="chev"></span><h2>Kausalya first</h2></summary>
+        <div class="secbody prose"><p>Because she can determine whether:</p>
+<ul>
+<li>the partnership fits VIDA&#39;s ecosystem strategy;</li>
+<li>Massive complements rather than competes with Ather;</li>
+<li>a city pilot deserves internal sponsorship.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="ashutosh-second">
+        <summary><span class="chev"></span><h2>Ashutosh second</h2></summary>
+        <div class="secbody prose"><p>Because he can determine whether:</p>
+<ul>
+<li>the fixed-battery/home-installation pain is real;</li>
+<li>customer experience justifies a formal programme;</li>
+<li>the installation journey can be improved.</li>
+</ul>
+<p>The sequence is:</p>
+<blockquote>
+<p><strong>validate the ecosystem opportunity → validate the customer pain → execute through the charging team</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-why-we-did-not-choose-ajay-kumar-soni">
+        <summary><span class="chev"></span><h2>5. Why We Did Not Choose Ajay Kumar Soni</h2></summary>
+        <div class="secbody prose"><h3>Ajay Kumar Soni</h3>
+<p><strong>Operation &amp; Maintenance Manager — Charging Infrastructure</strong></p>
+<p>Ajay is directly relevant and should be involved in any real pilot.</p>
+<p>He likely owns:</p>
+<ul>
+<li>charger uptime;</li>
+<li>fault response;</li>
+<li>field maintenance;</li>
+<li>charging infrastructure O&amp;M.</li>
+</ul>
+<p>But the first two assignment contacts should establish:</p>
+<ol>
+<li>whether VIDA wants the partnership;</li>
+<li>whether the customer problem exists.</li>
+</ol>
+<p>Ajay becomes critical after those questions are answered.</p>
+<h3>Decision</h3>
+<p><strong>Implementation / O&amp;M stakeholder, not final alternate.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-why-we-did-not-choose-mayank-sinha">
+        <summary><span class="chev"></span><h2>6. Why We Did Not Choose Mayank Sinha</h2></summary>
+        <div class="secbody prose"><h3>Mayank Sinha</h3>
+<p><strong>Technical Expert — EV Charging Infrastructure</strong></p>
+<p>Excellent technical fit for:</p>
+<ul>
+<li>LECCS;</li>
+<li>Type 7;</li>
+<li>charger approval;</li>
+<li>interoperability.</li>
+</ul>
+<p>But technical compatibility is a second-stage question.</p>
+<h3>Decision</h3>
+<p><strong>Technical gatekeeper after business validation.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-why-we-did-not-choose-suneel-kumar">
+        <summary><span class="chev"></span><h2>7. Why We Did Not Choose Suneel Kumar</h2></summary>
+        <div class="secbody prose"><h3>Suneel Kumar</h3>
+<p><strong>Manager — EV Charging Infrastructure</strong></p>
+<p>Likely highly relevant to deployment, but:</p>
+<ul>
+<li>evidence is professional rather than official;</li>
+<li>authority over new external partnerships is unclear.</li>
+</ul>
+<h3>Decision</h3>
+<p><strong>Deployment stakeholder.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-assignment-ready-person-1">
+        <summary><span class="chev"></span><h2>8. Assignment-Ready Person 1</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-nandakumar-x">
+        <summary><span class="chev"></span><h2>Kausalya Nandakumar</h2></summary>
+        <div class="secbody prose"><p><strong>Chief Business Officer — Emerging Mobility Business Unit, Hero MotoCorp</strong></p>
+<h3>Why her</h3>
+<p>VIDA already has a strong interoperable fast-charging backbone through LECCS and Ather, so the opportunity for Massive is not to build a parallel public network. Kausalya owns the Emerging Mobility business and is the right senior leader to assess whether Massive can add complementary physical execution around community charging, fixed-battery home installation and regional O&amp;M.</p>
+<h3>Opening angle</h3>
+<blockquote>
+<p><strong>VIDA already has a strong public charging backbone through LECCS and Ather. The whitespace we see is closer to the customer: community charging and parking-level execution for the new fixed-battery VX2 Go FB. Massive could test that complementary layer in one city—without duplicating the existing network.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-assignment-ready-person-2">
+        <summary><span class="chev"></span><h2>9. Assignment-Ready Person 2</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="ashutosh-dugal-x">
+        <summary><span class="chev"></span><h2>Ashutosh Dugal</h2></summary>
+        <div class="secbody prose"><p><strong>Head — Customer Success, VIDA</strong></p>
+<h3>Why him</h3>
+<p>The new fixed-battery VX2 Go FB means some VIDA customers now need electricity to reach the scooter where it is parked, rather than simply carrying a removable battery indoors. Ashutosh&#39;s Customer Success remit makes him well positioned to evaluate whether installation, RWA, electrical and support friction is affecting the ownership journey.</p>
+<h3>Opening angle</h3>
+<blockquote>
+<p><strong>With the new direct-plug fixed-battery VX2, the charging problem shifts partly into the customer&#39;s parking space. Massive could pilot a VIDA Home Ready service in Lucknow or NCR—survey, safe circuit/socket, earthing, RWA coordination and support—alongside a small community-charging deployment.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-why-the-pair-works">
+        <summary><span class="chev"></span><h2>10. Why the Pair Works</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-answers">
+        <summary><span class="chev"></span><h2>Kausalya answers:</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Should VIDA pursue this complementary ecosystem partnership?</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="ashutosh-answers">
+        <summary><span class="chev"></span><h2>Ashutosh answers:</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Does it solve a real customer problem?</strong></p>
+</blockquote>
+<p>Then:</p>
+</div>
+      </details>
+      <details class="sec" id="ajay-charging-infrastructure-team-answers">
+        <summary><span class="chev"></span><h2>Ajay / charging infrastructure team answers:</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>How should we deploy and operate it?</strong></p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="mayank-technical-team-answers">
+        <summary><span class="chev"></span><h2>Mayank / technical team answers:</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Is it technically interoperable and compliant?</strong></p>
+</blockquote>
+<p>That is a strong internal decision chain.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-internal-route-after-successful-contact">
+        <summary><span class="chev"></span><h2>11. Internal Route After Successful Contact</h2></summary>
+        <div class="secbody prose"><ol>
+<li><strong>Kausalya / Ashutosh</strong> validate business + customer need.</li>
+<li><strong>Ajay Kumar Soni</strong> defines O&amp;M / charger operating requirements.</li>
+<li><strong>Suneel Kumar</strong> supports charging-infrastructure deployment.</li>
+<li><strong>Mayank Sinha</strong> validates LECCS / technical requirements.</li>
+<li><strong>Sales/network team</strong> embeds customer/dealer rollout.</li>
+<li><strong>Procurement</strong> handles vendor onboarding.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-final-order">
+        <summary><span class="chev"></span><h2>12. Final Order</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="1-kausalya-nandakumar-primary">
+        <summary><span class="chev"></span><h2>1. Kausalya Nandakumar — Primary</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="2-ashutosh-dugal-alternate">
+        <summary><span class="chev"></span><h2>2. Ashutosh Dugal — Alternate</h2></summary>
+        <div class="secbody prose"><h3>Ranking logic</h3>
+<blockquote>
+<p><strong>Business/ecosystem owner first; customer-success owner second; charging operations and engineering follow once the problem is validated.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-confidence">
+        <summary><span class="chev"></span><h2>13. Confidence</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="kausalya-nandakumar-x-x">
+        <summary><span class="chev"></span><h2>Kausalya Nandakumar</h2></summary>
+        <div class="secbody prose"><p><strong>Selection confidence: Very High</strong></p>
+<ul>
+<li>official current Hero source;</li>
+<li>exact business ownership;</li>
+<li>current charging/ecosystem commentary.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="ashutosh-dugal-x-x">
+        <summary><span class="chev"></span><h2>Ashutosh Dugal</h2></summary>
+        <div class="secbody prose"><p><strong>Selection confidence: Very High</strong></p>
+<ul>
+<li>current May 2026 appointment;</li>
+<li>exact customer-success fit;</li>
+<li>strengthened by July 2026 fixed-battery product launch.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-vida-tasks-10-12-status">
+        <summary><span class="chev"></span><h2>14. VIDA Tasks 10–12 Status</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Task 10 — Contact longlist: <strong>COMPLETE</strong></li>
+<li>Task 11 — Contact validation: <strong>COMPLETE</strong></li>
+<li>Task 12 — Final two selection: <strong>COMPLETE</strong></li>
+</ul>
+<p>The VIDA contact section is complete.</p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

@@ -1,0 +1,2176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Mobility — Deep-Dive Research Dossier</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">River Mobility — Deep-Dive EV &amp; Charging Research Dossier</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html" class="on">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">River Mobility · Research appendix</p>
+        <h1>River Mobility — Deep-Dive EV &amp; Charging Research Dossier</h1>
+        <p class="src">River_Mobility_Deep_Dive_Research_Dossier.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">93 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Research mode:</strong> Independent OEM deep dive<br><strong>Purpose:</strong> Understand River deeply enough to identify specific, geographically actionable and commercially credible opportunities for Massive Charging.<br><strong>Evidence discipline:</strong> Official River/Yamaha sources are preferred. Third-party market and interview data is labelled. Inferences are explicitly separated from verified facts.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="0-executive-research-snapshot">
+        <summary><span class="chev"></span><h2>0. Executive Research Snapshot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="current-position">
+        <summary><span class="chev"></span><h2>Current position</h2></summary>
+        <div class="secbody prose"><p>River is no longer an experimental EV startup, but it is still at a very different stage from TVS, VIDA, Kia or BMW.</p>
+<p>As of August 2026:</p>
+<ul>
+<li>River sells one own-brand product: <strong>River Indie</strong>.</li>
+<li>It sells roughly <strong>5,000–6,000 vehicles per month</strong> according to recent company/interview reporting.</li>
+<li>FY26 FADA retail registrations were <strong>22,354</strong>, up <strong>426.35% YoY</strong>.</li>
+<li>June 2026 retail reached <strong>4,436 units</strong>, its best month on the Autocar/Vahan dataset.</li>
+<li>River has <strong>75+ stores</strong> and plans more than <strong>200 by March 2027</strong> and roughly <strong>350–400 by March 2028</strong>.</li>
+<li>Its current factory near Bengaluru is approaching capacity.</li>
+<li>River raised <strong>$120 million Series C in August 2026</strong> to fund manufacturing, R&amp;D, distribution/service expansion and new products.</li>
+<li>A second greenfield plant is planned, with first-phase commissioning targeted around mid-2027.</li>
+<li>Two additional River models are expected from 2027 onward.</li>
+<li>River manufactures Yamaha’s <strong>EC-06</strong> electric scooter, making River both an OEM and an OEM manufacturing/platform partner.</li>
+</ul>
+<p>The most important charging conclusion is:</p>
+<blockquote>
+<p><strong>River does not currently appear to have a mature branded public charging ecosystem, but its own CEO also argues that range anxiety is not the central problem for urban scooters. Therefore Massive should not pitch “build a charging network” generically.</strong></p>
+</blockquote>
+<p>The stronger opportunity is:</p>
+<blockquote>
+<p><strong>help River scale its physical ownership infrastructure while it expands from 75 stores to hundreds — dealer/service charging, electrical/site support, home/community charging execution, O&amp;M and potentially future fast-charging/network integration if River’s product architecture makes that useful.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-why-river-matters-to-massive">
+        <summary><span class="chev"></span><h2>1. Why River Matters to Massive</h2></summary>
+        <div class="secbody prose"><p>River is strategically interesting for a different reason than TVS.</p>
+</div>
+      </details>
+      <details class="sec" id="1-1-river-is-at-an-influenceable-stage">
+        <summary><span class="chev"></span><h2>1.1 River is at an influenceable stage</h2></summary>
+        <div class="secbody prose"><p>Large incumbent OEMs already have:</p>
+<ul>
+<li>national vendor frameworks;</li>
+<li>established charging partners;</li>
+<li>internal software teams;</li>
+<li>mature procurement processes;</li>
+<li>entrenched dealership infrastructure.</li>
+</ul>
+<p>River is still building these systems.</p>
+<p>That creates the possibility that an infrastructure partner can become embedded <strong>before the operating model is locked</strong>.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-2-distribution-is-growing-much-faster-than-the-company-s-s">
+        <summary><span class="chev"></span><h2>1.2 Distribution is growing much faster than the company’s support footprint historically has</h2></summary>
+        <div class="secbody prose"><p>River’s public expansion trajectory:</p>
+<ul>
+<li>34 stores around September/October 2025.</li>
+<li>45 stores around February 2026.</li>
+<li>75+ stores by August 2026.</li>
+<li><blockquote>
+<p>200 stores targeted by March 2027.</p>
+</blockquote>
+</li>
+<li>350–400 stores targeted by March 2028.</li>
+</ul>
+<p>CEO Aravind Mani has repeatedly emphasised that River will not open stores without adequate service support.</p>
+<p>This means River is not merely opening retail points.</p>
+<p>It is building:</p>
+<blockquote>
+<p><strong>retail + service + training + customer support infrastructure city by city.</strong></p>
+</blockquote>
+<p>That is a real operational burden.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-3-river-s-customer-is-unusually-relevant-to-charging-utili">
+        <summary><span class="chev"></span><h2>1.3 River’s customer is unusually relevant to charging utilisation</h2></summary>
+        <div class="secbody prose"><p>CEO Aravind Mani describes the typical River customer as:</p>
+<ul>
+<li>often self-employed;</li>
+<li>typically around age 28–35;</li>
+<li>using the scooter as part of everyday livelihood / work;</li>
+<li>attracted to the vehicle’s utility rather than purely lifestyle features.</li>
+</ul>
+<p>The Indie’s design reinforces this:</p>
+<ul>
+<li>55 L total storage;</li>
+<li>pannier mounting;</li>
+<li>front foot-pegs;</li>
+<li>large wheels;</li>
+<li>high load utility;</li>
+<li>accessory ecosystem.</li>
+</ul>
+<p>This is important.</p>
+<p>A utility scooter used for:</p>
+<ul>
+<li>shop/business trips;</li>
+<li>field sales;</li>
+<li>services;</li>
+<li>small-business activity;</li>
+<li>mixed personal + commercial travel</li>
+</ul>
+<p>may have a different charging pattern from a purely recreational scooter.</p>
+<p>However, River currently says it remains focused on <strong>retail individual users rather than fleet operators</strong>, so Massive should not pretend River already has a fleet-charging problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-company-ownership-and-strategic-backing">
+        <summary><span class="chev"></span><h2>2. Company, Ownership and Strategic Backing</h2></summary>
+        <div class="secbody prose"><p>River was founded in 2021 by:</p>
+<ul>
+<li><strong>Aravind Mani — Co-founder &amp; CEO</strong></li>
+<li><strong>Vipin George — Co-founder &amp; Chief Product Officer</strong></li>
+</ul>
+<p>Both previously worked in EV / automotive product environments.</p>
+</div>
+      </details>
+      <details class="sec" id="strategic-investors">
+        <summary><span class="chev"></span><h2>Strategic investors</h2></summary>
+        <div class="secbody prose"><p>River’s investor base includes:</p>
+<ul>
+<li>Yamaha Motor</li>
+<li>Al-Futtaim Group</li>
+<li>Mitsui &amp; Co.</li>
+<li>Toyota Ventures / related mobility investors</li>
+<li>Marubeni-linked capital</li>
+<li>Lowercarbon Capital</li>
+<li>Indian institutional investors added in Series C</li>
+<li>Elev8 Venture Partners</li>
+<li>Claypond Capital</li>
+<li>Singularity AMC</li>
+<li>Anicut Capital</li>
+<li>360 ONE</li>
+<li>JIF Capital</li>
+<li>HDFC AMC</li>
+<li>venture-debt providers</li>
+</ul>
+<h3>Why this matters</h3>
+<p>River is not capital-starved in the immediate term.</p>
+<p>The August 2026 round is intended specifically for:</p>
+<ul>
+<li>factory expansion;</li>
+<li>second greenfield plant;</li>
+<li>R&D;</li>
+<li>new products;</li>
+<li>retail/service expansion;</li>
+<li>improving gross margins;</li>
+<li>achieving EBITDA profitability.</li>
+</ul>
+<p>Therefore a Massive proposal should help River:</p>
+<blockquote>
+<p><strong>scale faster, reduce capex/operating complexity, or improve customer experience.</strong></p>
+</blockquote>
+<p>A vague strategic partnership has little value.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-manufacturing-and-capacity">
+        <summary><span class="chev"></span><h2>3. Manufacturing and Capacity</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="existing-factory">
+        <summary><span class="chev"></span><h2>Existing factory</h2></summary>
+        <div class="secbody prose"><p>Location:</p>
+<ul>
+<li><strong>Hoskote / Hosakote, Karnataka</strong>, outside Bengaluru.</li>
+</ul>
+<p>Public capacity references vary slightly by source/date because River has upgraded the plant.</p>
+<p>Current late-2026 reporting indicates roughly:</p>
+<ul>
+<li>around <strong>10,000 vehicles/month</strong> after upgrades;</li>
+<li>roughly <strong>100,000–120,000 vehicles/year</strong> stated across different reports;</li>
+<li>current utilisation around <strong>60%</strong> in early August 2026;</li>
+<li>full utilisation expected around early 2027.</li>
+</ul>
+<p>Production has scaled dramatically:</p>
+<ul>
+<li>roughly 20 vehicles/day at an earlier phase;</li>
+<li>now around <strong>300 vehicles/day</strong> according to the August 2026 TechCrunch interview.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="second-factory">
+        <summary><span class="chev"></span><h2>Second factory</h2></summary>
+        <div class="secbody prose"><p>Current plan:</p>
+<ul>
+<li>greenfield facility;</li>
+<li>location being finalised with state governments;</li>
+<li>construction expected to begin shortly after August 2026;</li>
+<li>first phase targeted around <strong>mid-2027</strong>;</li>
+<li>expected eventual annual capacity of roughly <strong>700,000–800,000 vehicles</strong> according to TechCrunch reporting.</li>
+</ul>
+<h3>Massive relevance</h3>
+<p>This expansion means River is transitioning from:</p>
+<p><strong>startup factory</strong>
+→ <strong>national multi-product OEM</strong></p>
+<p>The charging opportunity should be analysed alongside this distribution scale-up.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-current-ev-product-river-indie">
+        <summary><span class="chev"></span><h2>4. Current EV Product — River Indie</h2></summary>
+        <div class="secbody prose"><p>River currently has one own-brand model.</p>
+</div>
+      </details>
+      <details class="sec" id="river-indie">
+        <summary><span class="chev"></span><h2>River Indie</h2></summary>
+        <div class="secbody prose"><h3>Battery and power</h3>
+<ul>
+<li>Battery: <strong>4 kWh</strong></li>
+<li>Motor: mid-drive PMSM</li>
+<li>Continuous power: <strong>4.5 kW</strong></li>
+<li>Peak power: <strong>6.7 kW</strong></li>
+<li>Torque: <strong>26 Nm</strong></li>
+</ul>
+<h3>Range</h3>
+<p>Official:</p>
+<ul>
+<li>IDC: <strong>160 km</strong></li>
+<li>Eco: ~110 km</li>
+<li>Ride: ~90 km</li>
+<li>Rush: ~70 km</li>
+</ul>
+<h3>Performance</h3>
+<ul>
+<li>Rush mode top speed: <strong>90 km/h</strong></li>
+<li>Ride: ~80 km/h</li>
+<li>Eco: ~50 km/h</li>
+</ul>
+<h3>Utility design</h3>
+<ul>
+<li>43 L under-seat storage</li>
+<li>12 L glovebox</li>
+<li>55 L combined storage</li>
+<li>pannier mounts</li>
+<li>front foot-pegs</li>
+<li>14-inch wheels</li>
+<li>accessory ecosystem</li>
+</ul>
+<p>The product is deliberately positioned as:</p>
+<blockquote>
+<p><strong>“SUV of scooters” / utility lifestyle</strong></p>
+</blockquote>
+<p>rather than competing mainly on touchscreen/software gimmicks.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-charging-architecture">
+        <summary><span class="chev"></span><h2>5. Charging Architecture</h2></summary>
+        <div class="secbody prose"><p>This section is critical for Massive.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-1-standard-charger">
+        <summary><span class="chev"></span><h2>5.1 Standard charger</h2></summary>
+        <div class="secbody prose"><p>River’s official current specification page lists:</p>
+<h3>750 W charger</h3>
+<ul>
+<li>approximately <strong>5 hours</strong></li>
+<li>supplied with the scooter in current Delhi pricing</li>
+</ul>
+<h3>480 W charger</h3>
+<ul>
+<li>approximately <strong>8 hours</strong></li>
+<li>lower-cost alternative</li>
+</ul>
+<p>The Delhi price page explicitly says:</p>
+<blockquote>
+<p>the 750 W charger is included in the vehicle price.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-2-home-electrical-setup">
+        <summary><span class="chev"></span><h2>5.2 Home electrical setup</h2></summary>
+        <div class="secbody prose"><p>River’s owner-manual material specifies:</p>
+<ul>
+<li>charging from a residential <strong>16A socket</strong>;</li>
+<li>230V AC setup;</li>
+<li>proper earthing;</li>
+<li>dedicated circuit protection;</li>
+<li>electrician verification recommended;</li>
+<li>PRCD protection integrated into the portable charger.</li>
+</ul>
+<p>This is a very important practical insight.</p>
+<p>River’s routine charging proposition is:</p>
+<blockquote>
+<p><strong>home electrical infrastructure, not public charging infrastructure.</strong></p>
+</blockquote>
+<p>The customer does not normally need a sophisticated charging station.</p>
+<p>They need:</p>
+<ul>
+<li>safe wiring;</li>
+<li>correct earthing;</li>
+<li>reliable socket access;</li>
+<li>protected circuit;</li>
+<li>secure parking;</li>
+<li>charger support.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-3-fast-charging-unresolved-architecture">
+        <summary><span class="chev"></span><h2>5.3 Fast charging — unresolved architecture</h2></summary>
+        <div class="secbody prose"><p>River’s official technical page currently says:</p>
+<blockquote>
+<p><strong>“Fast Charging Supported.”</strong></p>
+</blockquote>
+<p>But the public material reviewed does not clearly expose:</p>
+<ul>
+<li>fast-charge power;</li>
+<li>connector type;</li>
+<li>communication protocol;</li>
+<li>compatible public networks;</li>
+<li>charging time;</li>
+<li>whether support is currently commercially enabled;</li>
+<li>whether all current Gen 3 vehicles support it.</li>
+</ul>
+<p>This is an important diligence gap.</p>
+<h3>Consequence for Massive</h3>
+<p>Do <strong>not</strong> assume that Massive Type 6/7/LECCS products are compatible.</p>
+<p>Before any charging-network proposal:</p>
+<ul>
+<li>connector must be identified;</li>
+<li>vehicle voltage/current limits must be verified;</li>
+<li>communication standard must be confirmed;</li>
+<li>River’s warranty/approval rules must be understood.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-river-s-own-view-on-range-anxiety">
+        <summary><span class="chev"></span><h2>6. River’s Own View on Range Anxiety</h2></summary>
+        <div class="secbody prose"><p>This changes the partnership thesis materially.</p>
+<p>In an April 2026 interview, Aravind Mani said:</p>
+<ul>
+<li>electric scooters are fundamentally city vehicles;</li>
+<li>typical scooter usage is around <strong>20–30 km/day</strong>;</li>
+<li>therefore <strong>range anxiety is not really a major problem</strong> for this category.</li>
+</ul>
+<p>This is commercially important.</p>
+<p>It tells us River itself may not believe a large public charging network is necessary to sell Indie.</p>
+<p>Therefore Massive should avoid a pitch based on:</p>
+<blockquote>
+<p>“Your customers need thousands of public chargers.”</p>
+</blockquote>
+<p>River management may reject the premise.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-what-charging-problem-does-river-actually-have">
+        <summary><span class="chev"></span><h2>7. What Charging Problem Does River Actually Have?</h2></summary>
+        <div class="secbody prose"><p>The strongest charging-related problems are likely different.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-1-home-apartment-electrical-readiness">
+        <summary><span class="chev"></span><h2>7.1 Home / apartment electrical readiness</h2></summary>
+        <div class="secbody prose"><p>Because River uses a 16A residential socket, the customer can face:</p>
+<ul>
+<li>no socket near parking;</li>
+<li>poor earthing;</li>
+<li>unsafe legacy wiring;</li>
+<li>society/RWA permission;</li>
+<li>separate metering/payment issues;</li>
+<li>long cable runs;</li>
+<li>vandalism/security;</li>
+<li>landlord restrictions.</li>
+</ul>
+<h3>Potential Massive role</h3>
+<p>A standardised:</p>
+<p><strong>River Home Charging Readiness Service</strong></p>
+<p>could offer:</p>
+<ul>
+<li>site inspection;</li>
+<li>socket installation;</li>
+<li>earthing;</li>
+<li>protection;</li>
+<li>cabling;</li>
+<li>RWA coordination;</li>
+<li>technician support.</li>
+</ul>
+<p>This would solve a customer-experience problem without requiring River to build public chargers.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-2-dealer-service-infrastructure-rollout">
+        <summary><span class="chev"></span><h2>7.2 Dealer / service infrastructure rollout</h2></summary>
+        <div class="secbody prose"><p>River’s stated philosophy is that stores must be paired with functional service capability.</p>
+<p>Every store/service hub potentially needs:</p>
+<ul>
+<li>safe charging bays;</li>
+<li>workshop charging;</li>
+<li>demo-vehicle charging;</li>
+<li>diagnostic power;</li>
+<li>charger storage;</li>
+<li>electrical upgrades;</li>
+<li>site safety;</li>
+<li>possible customer emergency charging.</li>
+</ul>
+<p>As River scales from 75 to 200+ to 350/400 outlets, this becomes repeatable infrastructure.</p>
+<h3>Potential Massive role</h3>
+<ul>
+<li>standard site design;</li>
+<li>electrical survey;</li>
+<li>charging-bay setup;</li>
+<li>hardware;</li>
+<li>installation;</li>
+<li>remote monitoring where useful;</li>
+<li>preventive maintenance.</li>
+</ul>
+<p>This is a more credible B2B infrastructure proposition than building public chargers.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-3-customer-emergency-dead-battery-support">
+        <summary><span class="chev"></span><h2>7.3 Customer emergency / dead-battery support</h2></summary>
+        <div class="secbody prose"><p>River’s RoadSide Assistance documentation explicitly says:</p>
+<ul>
+<li>battery run-out is not part of the standard package;</li>
+<li>River has nevertheless arranged vendor support for rare cases;</li>
+<li>a discharged vehicle can be <strong>towed to the nearest charging station</strong>;</li>
+<li>RSA is limited by distance from a service location.</li>
+</ul>
+<p>This reveals a real edge case:</p>
+<blockquote>
+<p>River depends on available charging infrastructure when a customer is stranded.</p>
+</blockquote>
+<p>But the public site does not expose a River charging-network map.</p>
+<h3>Massive opportunity</h3>
+<p>A compatible network could potentially become:</p>
+<ul>
+<li>emergency charging destinations;</li>
+<li>support points;</li>
+<li>dealer-adjacent charging.</li>
+</ul>
+<p>However technical compatibility remains unresolved.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-public-charging-strategy">
+        <summary><span class="chev"></span><h2>8. Public Charging Strategy</h2></summary>
+        <div class="secbody prose"><p>Unlike VIDA/Ather or Kia/BMW, River does not publicly foreground a large public charging ecosystem.</p>
+<p>What the public record currently shows:</p>
+<ul>
+<li>Indie supports home portable charging.</li>
+<li>Official specs say fast charging is supported.</li>
+<li>River App focuses on vehicle health, battery, range, service and settings.</li>
+<li>No large River-branded fast-charge network surfaced in this research.</li>
+<li>No large CPO roaming arrangement comparable to VIDA/Ather Grid, K-Charge or BMW’s partner ecosystem surfaced.</li>
+</ul>
+<h3>Important research wording</h3>
+<p>This should be described as:</p>
+<blockquote>
+<p><strong>“No large River public charging-network proposition was identified in the public sources reviewed.”</strong></p>
+</blockquote>
+<p>Not:</p>
+<blockquote>
+<p>“River has no charging partners.”</p>
+</blockquote>
+<p>The latter is not proven.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-river-app-and-digital-architecture">
+        <summary><span class="chev"></span><h2>9. River App and Digital Architecture</h2></summary>
+        <div class="secbody prose"><p>Current Google Play description states the River App provides:</p>
+<ul>
+<li>real-time vehicle health;</li>
+<li>battery status;</li>
+<li>estimated range;</li>
+<li>Bluetooth vehicle connection;</li>
+<li>range / odometer;</li>
+<li>service booking;</li>
+<li>customer support;</li>
+<li>Hill Hold settings;</li>
+<li>display/settings controls.</li>
+</ul>
+<h3>What is notably absent from the current public app description</h3>
+<p>It does not prominently advertise:</p>
+<ul>
+<li>public charger discovery;</li>
+<li>charging-network roaming;</li>
+<li>charger booking;</li>
+<li>charging payments;</li>
+<li>charging-session history across public networks.</li>
+</ul>
+<p>This contrasts with:</p>
+<ul>
+<li>TVS Connect;</li>
+<li>VIDA/Ather;</li>
+<li>Kia K-Charge;</li>
+<li>BMW Charging Concierge.</li>
+</ul>
+<h3>Massive opportunity</h3>
+<p>If River later wants public-network integration, Massive could potentially provide:</p>
+<ul>
+<li>charger map;</li>
+<li>live status;</li>
+<li>initiation;</li>
+<li>payment;</li>
+<li>OCPI aggregation.</li>
+</ul>
+<p>But the opportunity should be validated with River rather than assumed.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-yamaha-relationship-more-strategic-than-a-normal-partners">
+        <summary><span class="chev"></span><h2>10. Yamaha Relationship — More Strategic Than a Normal Partnership</h2></summary>
+        <div class="secbody prose"><p>River is not merely receiving investment from Yamaha.</p>
+<p>It is now part of Yamaha’s EV product strategy.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-1-yamaha-investment">
+        <summary><span class="chev"></span><h2>10.1 Yamaha investment</h2></summary>
+        <div class="secbody prose"><p>Yamaha invested in River in 2024 specifically while exploring EV business collaboration in India.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-2-yamaha-ec-06">
+        <summary><span class="chev"></span><h2>10.2 Yamaha EC-06</h2></summary>
+        <div class="secbody prose"><p>Yamaha publicly states:</p>
+<ul>
+<li>EC-06 was created in collaboration with River.</li>
+<li>It is based on a River production model/platform.</li>
+<li><strong>River manufactures the EC-06.</strong></li>
+<li>It is the first product to emerge from the Yamaha–River partnership.</li>
+</ul>
+<p>Current Yamaha specifications:</p>
+<ul>
+<li>4 kWh fixed battery</li>
+<li>169 km IDC</li>
+<li>79 km/h</li>
+<li>6.7 kW peak</li>
+<li>home plug-in charging</li>
+<li>0–80% ~8 hours</li>
+<li>0–100% ~10 hours</li>
+<li>Y-Connect R app</li>
+</ul>
+<h3>Strategic implication</h3>
+<p>River has proven:</p>
+<ul>
+<li>platform competence;</li>
+<li>manufacturing credibility;</li>
+<li>battery integration;</li>
+<li>ability to meet a global OEM’s requirements.</li>
+</ul>
+<h3>Massive implication</h3>
+<p>There is potentially a second-order opportunity:</p>
+<blockquote>
+<p>River may eventually become an EV platform/manufacturing partner for other OEMs, not just a scooter brand.</p>
+</blockquote>
+<p>A charging partner embedded early in River’s ecosystem could therefore gain indirect relevance beyond River-branded vehicles.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-sales-performance">
+        <summary><span class="chev"></span><h2>11. Sales Performance</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="fy25-26-fada-retail">
+        <summary><span class="chev"></span><h2>FY25-26 FADA retail</h2></summary>
+        <div class="secbody prose"><p>FADA-derived reporting:</p>
+<ul>
+<li>River FY26: <strong>22,354</strong></li>
+<li>River FY25: <strong>4,247</strong></li>
+<li>Growth: <strong>426.35%</strong></li>
+</ul>
+<p>Total India E2W FY26:</p>
+<ul>
+<li>1,401,818</li>
+</ul>
+<p>Implied River share:</p>
+<ul>
+<li>approximately <strong>1.6%</strong></li>
+</ul>
+<p>River is therefore still small nationally but growing extremely quickly.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="cy2026-momentum">
+        <summary><span class="chev"></span><h2>CY2026 momentum</h2></summary>
+        <div class="secbody prose"><p>Autocar/Vahan reporting:</p>
+<h3>Q1 2026</h3>
+<ul>
+<li><strong>9,607 units</strong></li>
+</ul>
+<h3>Q2 2026</h3>
+<ul>
+<li><strong>11,776 units</strong></li>
+</ul>
+<h3>H1 2026</h3>
+<ul>
+<li><strong>23,722 units</strong></li>
+</ul>
+<h3>June 2026</h3>
+<ul>
+<li><strong>4,436 units</strong></li>
+<li>then best monthly retail performance</li>
+</ul>
+<h3>cumulative through June 2026</h3>
+<ul>
+<li><strong>43,805 Indie deliveries</strong> since launch</li>
+</ul>
+<p>August funding interviews say River is now around:</p>
+<ul>
+<li><strong>5,000–6,000 units/month</strong></li>
+</ul>
+<p>Numbers vary between company statements and registration datasets, so they should not be merged carelessly.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-revenue-and-profitability">
+        <summary><span class="chev"></span><h2>12. Revenue and Profitability</h2></summary>
+        <div class="secbody prose"><p>CEO reporting indicates:</p>
+<ul>
+<li>FY25 revenue around <strong>₹100–101 crore</strong></li>
+<li>FY26 revenue around <strong>₹400–430+ crore</strong></li>
+<li>approximately 4x / &gt;300% growth</li>
+<li>monthly revenue around ₹1 billion cited in the August 2026 TechCrunch interview</li>
+<li>gross margins approaching double digits</li>
+<li>operational profitability expected once monthly vehicle volume reaches roughly <strong>20,000–25,000</strong></li>
+</ul>
+<h3>Why this matters for Massive</h3>
+<p>River is under pressure to scale without letting service/distribution costs destroy margins.</p>
+<p>A strong Massive proposition should ideally:</p>
+<ul>
+<li>avoid heavy River capex;</li>
+<li>standardise rollouts;</li>
+<li>reduce field-service burden;</li>
+<li>convert charging infrastructure into variable/managed cost;</li>
+<li>improve customer support.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-retail-service-model">
+        <summary><span class="chev"></span><h2>13. Retail &amp; Service Model</h2></summary>
+        <div class="secbody prose"><p>River’s model is unusually important.</p>
+<p>CEO Aravind Mani has said:</p>
+<blockquote>
+<p>River does not want to open an outlet unless it has a fully functioning service centre.</p>
+</blockquote>
+<p>This is a major operating principle.</p>
+<h3>February 2026</h3>
+<ul>
+<li>~45 stores</li>
+<li>~33 cities</li>
+<li>11 states</li>
+</ul>
+<h3>August 2026</h3>
+<ul>
+<li>75+ stores</li>
+</ul>
+<h3>Targets</h3>
+<ul>
+<li><blockquote>
+<p>200 by March 2027</p>
+</blockquote>
+</li>
+<li>350–400 by March 2028</li>
+<li>all Indian states intended eventually</li>
+</ul>
+<p>This is one of River’s largest execution challenges.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-geographic-expansion">
+        <summary><span class="chev"></span><h2>14. Geographic Expansion</h2></summary>
+        <div class="secbody prose"><p>River deliberately started in South India because:</p>
+<ul>
+<li>scooter/EV demand is stronger there;</li>
+<li>locations were close to HQ/factory;</li>
+<li>service quality could be controlled.</li>
+</ul>
+<p>Now the emphasis is expanding:</p>
+<ul>
+<li>west;</li>
+<li>north;</li>
+<li>northwest;</li>
+<li>east/northeast.</li>
+</ul>
+<p>A zonal office was established in Delhi to drive northern expansion.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-current-state-footprint">
+        <summary><span class="chev"></span><h2>15. Current State Footprint</h2></summary>
+        <div class="secbody prose"><p>River’s official current store directory lists stores under:</p>
+<ul>
+<li>Andhra Pradesh</li>
+<li>Bihar</li>
+<li>Chhattisgarh</li>
+<li>Delhi</li>
+<li>Gujarat</li>
+<li>Karnataka</li>
+<li>Kerala</li>
+<li>Madhya Pradesh</li>
+<li>Maharashtra</li>
+<li>Odisha</li>
+<li>Puducherry</li>
+<li>Rajasthan</li>
+<li>Tamil Nadu</li>
+<li>Telangana</li>
+<li>Uttar Pradesh</li>
+</ul>
+<p>The company homepage still says “Eleven States and Growing,” suggesting the marketing headline may lag the actual dynamic store directory.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-delhi-north-india-critical-massive-overlap">
+        <summary><span class="chev"></span><h2>16. Delhi / North India — Critical Massive Overlap</h2></summary>
+        <div class="secbody prose"><p>River opened its first North India flagship in <strong>Rajouri Garden, Delhi</strong> in September 2025.</p>
+<p>The store was specifically described as:</p>
+<ul>
+<li>a northern operating hub;</li>
+<li>company-owned;</li>
+<li>~6,300 sq ft;</li>
+<li>retail + service;</li>
+<li>training/support base for expansion.</li>
+</ul>
+<p>River now has at least two current Delhi store pages:</p>
+<ul>
+<li><strong>Rajouri Garden</strong></li>
+<li><strong>Dwarka</strong></li>
+</ul>
+<p>Third-party dealer indexes also list two Delhi stores.</p>
+<p>River’s service directory includes a Delhi service site in:</p>
+<ul>
+<li><strong>Nangloi, New Delhi</strong></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-delhi-ncr-expansion-is-still-active">
+        <summary><span class="chev"></span><h2>17. Delhi-NCR Expansion Is Still Active</h2></summary>
+        <div class="secbody prose"><p>River’s current dealership-enquiry portal states it is accepting applications in:</p>
+<ul>
+<li>Bengaluru</li>
+<li>Chennai</li>
+<li>Kochi</li>
+<li>Hyderabad</li>
+<li>Pune</li>
+<li>Mumbai</li>
+<li>Ahmedabad</li>
+<li>Surat</li>
+<li><strong>Delhi (NCR)</strong></li>
+<li>Kolkata</li>
+</ul>
+<h3>Why this matters</h3>
+<p>Delhi-NCR is not “finished.”</p>
+<p>River is still building its footprint.</p>
+<p>Public search did <strong>not</strong> surface a clearly active River retail store in:</p>
+<ul>
+<li>Noida</li>
+<li>Gurugram</li>
+<li>Ghaziabad</li>
+</ul>
+<p>during this research pass.</p>
+<p>This creates a possible window for Massive.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-uttar-pradesh">
+        <summary><span class="chev"></span><h2>18. Uttar Pradesh</h2></summary>
+        <div class="secbody prose"><p>River’s current store directory includes <strong>Uttar Pradesh</strong>.</p>
+<p>A current official page exists for:</p>
+<ul>
+<li><strong>New Agra</strong></li>
+</ul>
+<p>Other “opening soon” pages surfaced with ambiguous location names, but their exact cities were not sufficiently visible in indexed text to use confidently.</p>
+<h3>Lucknow</h3>
+<p>A current official River store/service page in Lucknow did <strong>not</strong> surface in the research completed for this dossier.</p>
+<p>Third-party pricing pages allow selection of Lucknow, but that does not establish an authorised local showroom.</p>
+<h3>Massive significance</h3>
+<p>If Massive has real operational depth in Lucknow, this could become useful <strong>when River decides to enter/scale Lucknow</strong>, but it would be premature to pitch a “River Lucknow charging network” as though River already has a mature sales base there.</p>
+<p>The better framing is:</p>
+<blockquote>
+<p><strong>market-entry infrastructure support.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-south-india-river-s-strongest-existing-base">
+        <summary><span class="chev"></span><h2>19. South India — River’s Strongest Existing Base</h2></summary>
+        <div class="secbody prose"><p>River is much stronger in:</p>
+<ul>
+<li>Bengaluru</li>
+<li>Hyderabad</li>
+<li>Chennai</li>
+<li>Kerala</li>
+<li>Karnataka secondary cities</li>
+<li>parts of Tamil Nadu</li>
+<li>Andhra Pradesh</li>
+</ul>
+<p>Examples from current service/store directories include:</p>
+<ul>
+<li>multiple Bengaluru sites;</li>
+<li>multiple Hyderabad sites;</li>
+<li>several Chennai sites;</li>
+<li>Coimbatore;</li>
+<li>Mysuru;</li>
+<li>Belagavi;</li>
+<li>Hubballi;</li>
+<li>Kochi;</li>
+<li>Kollam;</li>
+<li>Kottayam;</li>
+<li>Palakkad;</li>
+<li>Tirupati;</li>
+<li>Vijayawada;</li>
+<li>Visakhapatnam;</li>
+<li>Guntur;</li>
+<li>Kakinada;</li>
+<li>Nellore.</li>
+</ul>
+<h3>Massive implication</h3>
+<p>Massive’s publicly visible strength is currently more northern.</p>
+<p>Competing for River’s mature southern base is less compelling than helping solve the <strong>north-expansion problem</strong>.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-practical-geographic-opportunity-map">
+        <summary><span class="chev"></span><h2>20. Practical Geographic Opportunity Map</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Geography</th>
+<th>River position</th>
+<th>Infrastructure implication</th>
+<th>Massive leverage</th>
+<th>Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Delhi</strong></td>
+<td>Northern hub; Rajouri + Dwarka; service footprint</td>
+<td>Expansion, store/service electrical infra, possible public support</td>
+<td>Massive NCR presence</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Noida</strong></td>
+<td>NCR expansion interest; no clearly surfaced current store</td>
+<td>Future store/service rollout opportunity</td>
+<td>Massive local presence</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Gurugram</strong></td>
+<td>NCR expansion interest; no clearly surfaced current store</td>
+<td>Future site rollout / service support</td>
+<td>Massive HQ and operations</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Ghaziabad/Faridabad</strong></td>
+<td>Part of broader NCR opportunity</td>
+<td>Future dealer/service/customer charging</td>
+<td>NCR adjacency</td>
+<td>High</td>
+</tr>
+<tr>
+<td><strong>Lucknow</strong></td>
+<td>UP is in River footprint; no clear current store surfaced</td>
+<td>Potential future market entry</td>
+<td>Massive operational charging presence</td>
+<td><strong>High future option</strong></td>
+</tr>
+<tr>
+<td><strong>Agra</strong></td>
+<td>Current official River store</td>
+<td>Early UP operating market</td>
+<td>Possible regional service/charging support</td>
+<td>Medium–High</td>
+</tr>
+<tr>
+<td><strong>Jaipur</strong></td>
+<td>Current River store</td>
+<td>North/west expansion</td>
+<td>Massive capability needs proof</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Bengaluru</strong></td>
+<td>Mature River core market</td>
+<td>Existing support infrastructure likely strong</td>
+<td>Weak Massive geographic differentiation</td>
+<td>Low–Medium</td>
+</tr>
+<tr>
+<td><strong>Hyderabad/Chennai/Kerala</strong></td>
+<td>Stronger established footprint</td>
+<td>River already has density/service network</td>
+<td>Less immediate Massive advantage</td>
+<td>Low–Medium</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-the-dealer-service-charging-opportunity">
+        <summary><span class="chev"></span><h2>21. The Dealer / Service Charging Opportunity</h2></summary>
+        <div class="secbody prose"><p>Every River location needs to support:</p>
+<ul>
+<li>customer delivery;</li>
+<li>test vehicles;</li>
+<li>service vehicles;</li>
+<li>diagnosis;</li>
+<li>emergency charging;</li>
+<li>charger testing.</li>
+</ul>
+<p>Because Indie uses 480/750 W portable chargers, this does not require expensive DC infrastructure.</p>
+<h3>This changes what Massive should sell</h3>
+<p>Do not sell:</p>
+<blockquote>
+<p>60 kW public fast chargers to every River store.</p>
+</blockquote>
+<p>Instead consider a standardised low-cost package:</p>
+<h3>River Store Electrical &amp; Charging Kit</h3>
+<ul>
+<li>dedicated 16A points;</li>
+<li>protected charging bays;</li>
+<li>metering;</li>
+<li>earthing;</li>
+<li>distribution board upgrade;</li>
+<li>multiple secure charging points;</li>
+<li>optional smart AC / light-EV charger;</li>
+<li>energy monitoring;</li>
+<li>maintenance.</li>
+</ul>
+<p>This is operationally boring — and commercially credible.</p>
+<p>At 200–400 stores, boring infrastructure can become meaningful revenue.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-home-charging-opportunity">
+        <summary><span class="chev"></span><h2>22. Home Charging Opportunity</h2></summary>
+        <div class="secbody prose"><p>Indie customers receive a charger.</p>
+<p>The remaining pain is <strong>installation readiness</strong>.</p>
+<h3>Possible service</h3>
+<p><strong>River Home Ready</strong></p>
+<p>Massive could provide:</p>
+<ol>
+<li>customer site survey;</li>
+<li>16A socket installation;</li>
+<li>MCB / circuit protection;</li>
+<li>earthing validation;</li>
+<li>cable routing;</li>
+<li>society/RWA coordination;</li>
+<li>installation completion certificate;</li>
+<li>support / maintenance.</li>
+</ol>
+<h3>Why this could matter</h3>
+<p>River’s own manual advises customers to use an electrician and verify the electrical setup.</p>
+<p>An OEM can improve customer experience by replacing:</p>
+<blockquote>
+<p>“find an electrician”</p>
+</blockquote>
+<p>with:</p>
+<blockquote>
+<p>“book a standard installation.”</p>
+</blockquote>
+<h3>Commercial model</h3>
+<p>Could be:</p>
+<ul>
+<li>paid by customer;</li>
+<li>bundled into premium delivery;</li>
+<li>add-on at point of sale;</li>
+<li>subsidised for apartment customers.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-community-charging">
+        <summary><span class="chev"></span><h2>23. Community Charging</h2></summary>
+        <div class="secbody prose"><p>The Indie’s use case suggests community charging could sometimes be useful:</p>
+<ul>
+<li>apartments;</li>
+<li>hostels;</li>
+<li>rented accommodation;</li>
+<li>small-business clusters;</li>
+<li>markets;</li>
+<li>workplaces.</li>
+</ul>
+<p>A low-power community installation might support:</p>
+<ul>
+<li>16A protected outlets;</li>
+<li>managed sockets;</li>
+<li>metering;</li>
+<li>digital payment;</li>
+<li>multiple two-wheelers.</li>
+</ul>
+<h3>Why Massive could fit</h3>
+<p>Massive already operates in:</p>
+<ul>
+<li>residential societies;</li>
+<li>commercial properties;</li>
+<li>charging station operations;</li>
+<li>payments.</li>
+</ul>
+<h3>Why this is not automatically a River priority</h3>
+<p>CEO commentary suggests typical users have enough range for everyday use.</p>
+<p>Community charging is therefore most useful where:</p>
+<blockquote>
+<p><strong>home charging access is physically unavailable</strong>, not as a generic network product.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-public-fast-charging-future-option-not-main-pitch">
+        <summary><span class="chev"></span><h2>24. Public Fast Charging — Future Option, Not Main Pitch</h2></summary>
+        <div class="secbody prose"><p>River says Indie supports fast charging, but the public architecture is unclear.</p>
+<p>If River’s future products:</p>
+<ul>
+<li>use larger batteries;</li>
+<li>target longer daily distances;</li>
+<li>support a standard such as LECCS;</li>
+<li>become more commercial/work oriented;</li>
+</ul>
+<p>then public fast charging could become more strategically important.</p>
+<h3>Massive’s opportunity</h3>
+<p>Potentially:</p>
+<ul>
+<li>provide compatible light-EV fast chargers;</li>
+<li>expose them through River app;</li>
+<li>operate chargers through Massive CMS;</li>
+<li>provide roaming/payment.</li>
+</ul>
+<h3>But today:</h3>
+<p>This proposition contains too many technical unknowns to be the opening pitch.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="25-river-app-integration-potential">
+        <summary><span class="chev"></span><h2>25. River App — Integration Potential</h2></summary>
+        <div class="secbody prose"><p>Current River App already handles the <strong>vehicle layer</strong>.</p>
+<p>River controls:</p>
+<ul>
+<li>SoC;</li>
+<li>range;</li>
+<li>scooter health;</li>
+<li>Bluetooth connection;</li>
+<li>support;</li>
+<li>service;</li>
+<li>vehicle settings.</li>
+</ul>
+<p>Massive should not replace that.</p>
+<p>Possible future architecture:</p>
+<p><strong>River App</strong>
+→ customer/vehicle experience</p>
+<p><strong>Massive</strong>
+→ charging infrastructure / charger availability / session / payment</p>
+<p><strong>API</strong>
+→ integration</p>
+<p>This mirrors the strongest integration logic identified in the TVS analysis.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="26-service-operations-and-o-m">
+        <summary><span class="chev"></span><h2>26. Service Operations and O&amp;M</h2></summary>
+        <div class="secbody prose"><p>River’s service-quality philosophy is explicit.</p>
+<p>CEO comments indicate River intentionally expanded slowly at first to maintain service quality.</p>
+<p>RSA publicly promises target response ranges:</p>
+<ul>
+<li>Tier 1 on-site support: roughly 30–45 min</li>
+<li>Tier 2: 45–60 min</li>
+<li>Tier 3: 60–90 min</li>
+<li>towing windows longer</li>
+<li>free coverage generally within 50 km of nearest service location</li>
+</ul>
+<h3>Strategic insight</h3>
+<p>As River goes from 75 stores to 400:</p>
+<blockquote>
+<p><strong>service quality is a scaling risk the CEO is already thinking about.</strong></p>
+</blockquote>
+<p>Massive should frame O&amp;M capabilities around:</p>
+<ul>
+<li>infrastructure uptime;</li>
+<li>charger/site maintenance;</li>
+<li>local technician coverage;</li>
+</ul>
+<p>not around vehicle maintenance.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="27-the-yamaha-ec-06-creates-a-hidden-opportunity">
+        <summary><span class="chev"></span><h2>27. The Yamaha EC-06 Creates a Hidden Opportunity</h2></summary>
+        <div class="secbody prose"><p>River’s factory now supports:</p>
+<ol>
+<li>River-branded products</li>
+<li>Yamaha-branded EV production</li>
+</ol>
+<p>This means infrastructure built around River may potentially support:</p>
+<ul>
+<li>River stores / customers;</li>
+<li>Yamaha EV operations;</li>
+<li>future platform partners.</li>
+</ul>
+<p>However:</p>
+<ul>
+<li>Yamaha controls its own retail/customer experience.</li>
+<li>River manufacturing does not mean River controls Yamaha charging strategy.</li>
+</ul>
+<p>Any cross-OEM opportunity must be treated separately.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="28-future-product-timing">
+        <summary><span class="chev"></span><h2>28. Future Product Timing</h2></summary>
+        <div class="secbody prose"><p>This is one of River’s most important strategic openings.</p>
+<p>Current reporting indicates:</p>
+<ul>
+<li>River will expand beyond one product.</li>
+<li>Two new models are expected beginning in 2027.</li>
+<li>CEO says new products will remain within the “utility lifestyle” positioning.</li>
+<li>Current plant capacity is one constraint.</li>
+<li>New factory expansion unlocks the next product cycle.</li>
+</ul>
+<h3>Why Massive should care</h3>
+<p>Charging architecture may still be influenceable before launch.</p>
+<p>Questions Massive should investigate:</p>
+<ul>
+<li>larger battery?</li>
+<li>different charging power?</li>
+<li>LECCS?</li>
+<li>public DC?</li>
+<li>removable/fixed battery?</li>
+<li>fleet/commercial use?</li>
+<li>motorcycle?</li>
+<li>lower-price scooter?</li>
+</ul>
+<p>If Massive waits until products launch, the charging vendor architecture may already be locked.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="29-what-river-appears-to-care-about-most">
+        <summary><span class="chev"></span><h2>29. What River Appears to Care About Most</h2></summary>
+        <div class="secbody prose"><p>From management interviews, River’s immediate priorities are:</p>
+<ol>
+<li><strong>distribution</strong></li>
+<li><strong>service quality</strong></li>
+<li><strong>manufacturing capacity</strong></li>
+<li><strong>new products</strong></li>
+<li><strong>gross margins</strong></li>
+<li><strong>profitability</strong></li>
+<li>national presence</li>
+</ol>
+<p>Charging infrastructure is not being presented publicly as one of River’s top strategic anxieties.</p>
+<p>This is important.</p>
+<h3>Massive must connect its offer to these priorities.</h3>
+<p>Examples:</p>
+<p>Not:</p>
+<blockquote>
+<p>“We can build chargers.”</p>
+</blockquote>
+<p>Better:</p>
+<blockquote>
+<p>“We can reduce the physical infrastructure burden of opening and supporting 200–400 stores.”</p>
+</blockquote>
+<p>Not:</p>
+<blockquote>
+<p>“We have public charging.”</p>
+</blockquote>
+<p>Better:</p>
+<blockquote>
+<p>“We can standardise home/community charging fulfilment so River does not need to build a field-installation network city by city.”</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="30-strong-partnership-wedges">
+        <summary><span class="chev"></span><h2>30. Strong Partnership Wedges</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="wedge-1-north-india-store-service-infrastructure">
+        <summary><span class="chev"></span><h2>Wedge 1 — North India Store / Service Infrastructure</h2></summary>
+        <div class="secbody prose"><h3>River problem</h3>
+<p>Scale from a Delhi hub into NCR and North India without weakening service quality.</p>
+<h3>Massive offer</h3>
+<p>Turnkey charging/electrical package for each new River outlet:</p>
+<ul>
+<li>site survey;</li>
+<li>electrical planning;</li>
+<li>charging bays;</li>
+<li>installation;</li>
+<li>monitoring;</li>
+<li>O&amp;M.</li>
+</ul>
+<h3>Why now</h3>
+<p>River is actively accepting dealership enquiries in Delhi-NCR and plans 200+ stores by March 2027.</p>
+<h3>Strength</h3>
+<p><strong>High</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-2-home-charging-readiness-programme">
+        <summary><span class="chev"></span><h2>Wedge 2 — Home Charging Readiness Programme</h2></summary>
+        <div class="secbody prose"><h3>River problem</h3>
+<p>Charger is included, but customer still needs safe electrical installation.</p>
+<h3>Massive offer</h3>
+<p>White-labelled installation fulfilment:</p>
+<ul>
+<li>electrical survey;</li>
+<li>16A point;</li>
+<li>MCB;</li>
+<li>earthing;</li>
+<li>cabling;</li>
+<li>RWA support.</li>
+</ul>
+<h3>Why valuable</h3>
+<p>Removes an ownership friction River currently places partly on the customer/electrician.</p>
+<h3>Strength</h3>
+<p><strong>High–Medium</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-3-ncr-customer-charging-support">
+        <summary><span class="chev"></span><h2>Wedge 3 — NCR Customer Charging Support</h2></summary>
+        <div class="secbody prose"><h3>River problem</h3>
+<p>Growing owner base; public charging ecosystem not prominently developed.</p>
+<h3>Massive offer</h3>
+<p>If technically compatible:</p>
+<ul>
+<li>selected Massive charging locations;</li>
+<li>emergency/top-up charging;</li>
+<li>River app integration;</li>
+<li>co-branded sites.</li>
+</ul>
+<h3>Strength</h3>
+<p><strong>Medium</strong>
+Technical standard must be established first.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-4-community-workplace-charging">
+        <summary><span class="chev"></span><h2>Wedge 4 — Community / Workplace Charging</h2></summary>
+        <div class="secbody prose"><h3>River problem</h3>
+<p>Some customers lack private home-charging access.</p>
+<h3>Massive offer</h3>
+<p>Managed low-power community charging at:</p>
+<ul>
+<li>RWAs;</li>
+<li>office parks;</li>
+<li>commercial destinations.</li>
+</ul>
+<h3>Strength</h3>
+<p><strong>Medium</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-5-future-product-charging-architecture">
+        <summary><span class="chev"></span><h2>Wedge 5 — Future Product Charging Architecture</h2></summary>
+        <div class="secbody prose"><h3>River problem</h3>
+<p>New product/platform launches require charging strategy.</p>
+<h3>Massive offer</h3>
+<p>Act as charging-infrastructure design / pilot partner.</p>
+<h3>Strength</h3>
+<p><strong>Strategically High, commercially uncertain</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="31-what-massive-should-not-pitch">
+        <summary><span class="chev"></span><h2>31. What Massive Should Not Pitch</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="river-needs-a-nationwide-public-charging-network">
+        <summary><span class="chev"></span><h2>“River needs a nationwide public charging network.”</h2></summary>
+        <div class="secbody prose"><p>Weak.</p>
+<p>River’s CEO does not view urban scooter range anxiety as a core problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="river-needs-a-mobile-app">
+        <summary><span class="chev"></span><h2>“River needs a mobile app.”</h2></summary>
+        <div class="secbody prose"><p>False.</p>
+<p>River already has one.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="river-should-build-expensive-fast-chargers-at-every-dealer">
+        <summary><span class="chev"></span><h2>“River should build expensive fast chargers at every dealer.”</h2></summary>
+        <div class="secbody prose"><p>Not justified by a scooter charging at 480–750 W in routine use.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="river-is-a-fleet-oem">
+        <summary><span class="chev"></span><h2>“River is a fleet OEM.”</h2></summary>
+        <div class="secbody prose"><p>Not currently.</p>
+<p>Recent reporting says River remains focused primarily on retail individual customers.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="river-has-no-fast-charging">
+        <summary><span class="chev"></span><h2>“River has no fast charging.”</h2></summary>
+        <div class="secbody prose"><p>Incorrect.</p>
+<p>Its own spec page says fast charging is supported.</p>
+<p>The correct statement is:</p>
+<blockquote>
+<p>the fast-charging implementation is not sufficiently clear from current public documentation.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="32-possible-pilot-delhi-ncr">
+        <summary><span class="chev"></span><h2>32. Possible Pilot — Delhi NCR</h2></summary>
+        <div class="secbody prose"><p>This is currently the most practical concept.</p>
+</div>
+      </details>
+      <details class="sec" id="why-ncr">
+        <summary><span class="chev"></span><h2>Why NCR</h2></summary>
+        <div class="secbody prose"><p>River:</p>
+<ul>
+<li>northern zonal base;</li>
+<li>two Delhi stores;</li>
+<li>Delhi service operations;</li>
+<li>actively seeking dealership expansion in Delhi-NCR.</li>
+</ul>
+<p>Massive:</p>
+<ul>
+<li>public operating focus in Delhi-NCR;</li>
+<li>site/electrical infrastructure;</li>
+<li>CPO/CMS/O&amp;M capability.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="pilot-structure">
+        <summary><span class="chev"></span><h2>Pilot structure</h2></summary>
+        <div class="secbody prose"><h3>Phase 1 — River site infrastructure</h3>
+<p>Support 3–5 new/existing River sites with:</p>
+<ul>
+<li>electrical assessment;</li>
+<li>charging bay standardisation;</li>
+<li>protected low-power charging;</li>
+<li>metering;</li>
+<li>uptime support.</li>
+</ul>
+<h3>Phase 2 — Home installation</h3>
+<p>Offer River customers a booking flow for:</p>
+<ul>
+<li>socket/electrical installation;</li>
+<li>RWA help;</li>
+<li>installation completion.</li>
+</ul>
+<h3>Phase 3 — Public support</h3>
+<p>Only after compatibility validation:</p>
+<ul>
+<li>expose selected Massive chargers;</li>
+<li>emergency/top-up charging;</li>
+<li>app/API integration.</li>
+</ul>
+<h3>Expansion</h3>
+<p>Use NCR operating data to decide whether to replicate in:</p>
+<ul>
+<li>Agra;</li>
+<li>Lucknow when River enters;</li>
+<li>Jaipur;</li>
+<li>other North markets.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="33-lucknow-different-from-tvs">
+        <summary><span class="chev"></span><h2>33. Lucknow — Different From TVS</h2></summary>
+        <div class="secbody prose"><p>With TVS, Lucknow is an immediate overlap because TVS already has significant EV/3W distribution there.</p>
+<p>With River:</p>
+<ul>
+<li>UP appears in the current River network.</li>
+<li>An official New Agra store is visible.</li>
+<li>A current Lucknow River store did not surface.</li>
+</ul>
+<p>Therefore Lucknow is better framed as:</p>
+<blockquote>
+<p><strong>a future market-entry / dealer-launch support opportunity</strong></p>
+</blockquote>
+<p>rather than an existing River charging-density problem.</p>
+<p>This distinction is important.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="34-commercial-logic-for-massive">
+        <summary><span class="chev"></span><h2>34. Commercial Logic for Massive</h2></summary>
+        <div class="secbody prose"><p>Suppose River reaches 350–400 stores.</p>
+<p>Even a modest per-site infrastructure scope can become material.</p>
+<p>Possible revenue layers:</p>
+<ul>
+<li>site survey fees;</li>
+<li>charger/electrical hardware;</li>
+<li>installation;</li>
+<li>commissioning;</li>
+<li>AMC/O&M;</li>
+<li>CMS where smart chargers are deployed;</li>
+<li>home-installation revenue;</li>
+<li>optional public charging sessions.</li>
+</ul>
+<p>The advantage is repeatability.</p>
+<p>Unlike speculative public charging:</p>
+<blockquote>
+<p><strong>store rollout is tied directly to River’s announced expansion plan.</strong></p>
+</blockquote>
+<p>That makes it easier to forecast.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="35-potential-decision-makers">
+        <summary><span class="chev"></span><h2>35. Potential Decision-Makers</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="aravind-mani">
+        <summary><span class="chev"></span><h2>Aravind Mani</h2></summary>
+        <div class="secbody prose"><p><strong>Role:</strong> Co-founder &amp; CEO</p>
+<h3>Why relevant</h3>
+<p>River is still small enough that a founder-level strategic partnership may be realistic.</p>
+<p>He is directly focused on:</p>
+<ul>
+<li>distribution;</li>
+<li>service quality;</li>
+<li>factory scale;</li>
+<li>profitability.</li>
+</ul>
+<h3>Best pitch</h3>
+<p>Not charging technology.</p>
+<p>Pitch:</p>
+<blockquote>
+<p><strong>reduce the physical execution burden of national expansion.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="vipin-george">
+        <summary><span class="chev"></span><h2>Vipin George</h2></summary>
+        <div class="secbody prose"><p><strong>Role:</strong> Co-founder &amp; Chief Product Officer</p>
+<h3>Why relevant</h3>
+<p>Likely critical for:</p>
+<ul>
+<li>charging architecture;</li>
+<li>product integration;</li>
+<li>future standards;</li>
+<li>app/vehicle interfaces.</li>
+</ul>
+<h3>Best pitch</h3>
+<p>Technical / future-product integration.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="dealership-network-leadership">
+        <summary><span class="chev"></span><h2>Dealership / network leadership</h2></summary>
+        <div class="secbody prose"><p>River’s public dealership channel explicitly has a <strong>Dealership Engagement team</strong>.</p>
+<p>Specific senior individual(s) still need identification.</p>
+<p>This may ultimately be the best operational contact for:</p>
+<ul>
+<li>dealer rollout;</li>
+<li>site infrastructure;</li>
+<li>charging standardisation.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="service-customer-experience-leadership">
+        <summary><span class="chev"></span><h2>Service / customer experience leadership</h2></summary>
+        <div class="secbody prose"><p>Should also be mapped.</p>
+<p>Given River’s stated insistence on service quality, this function could be central to:</p>
+<ul>
+<li>home installation;</li>
+<li>dealer charging;</li>
+<li>RSA / emergency charging.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="36-contact-strategy-working-view">
+        <summary><span class="chev"></span><h2>36. Contact Strategy — Working View</h2></summary>
+        <div class="secbody prose"><p>If our proposition is:</p>
+<h3>Store rollout / home charging</h3>
+<p>Primary should probably be:</p>
+<ul>
+<li>distribution/network/service leader</li>
+</ul>
+<p>CEO as:</p>
+<ul>
+<li>strategic sponsor / alternate</li>
+</ul>
+<p>If proposition is:</p>
+<h3>future product charging architecture</h3>
+<p>Primary could be:</p>
+<ul>
+<li>Vipin George / product leadership</li>
+</ul>
+<p>If River remains lean and functional leadership is hard to identify:</p>
+<ul>
+<li>Aravind Mani may genuinely be reachable enough to be Primary.</li>
+</ul>
+<p>This is unlike BMW/Kia, where CEO-level outreach is probably too high.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="37-information-gaps-to-resolve">
+        <summary><span class="chev"></span><h2>37. Information Gaps to Resolve</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="charging">
+        <summary><span class="chev"></span><h2>Charging</h2></summary>
+        <div class="secbody prose"><ol>
+<li>What does “Fast Charging Supported” mean technically?</li>
+<li>Connector type?</li>
+<li>Max charging power?</li>
+<li>AC vs DC?</li>
+<li>Compatible public network?</li>
+<li>Is functionality enabled in current Gen 3 production?</li>
+<li>Does Yamaha EC-06 use the same charging interface?</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="customer-installation">
+        <summary><span class="chev"></span><h2>Customer installation</h2></summary>
+        <div class="secbody prose"><ol start="8">
+<li>Does River provide home electrical installation today?</li>
+<li>Is any installation partner used?</li>
+<li>Who handles RWA/apartment installation issues?</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="dealer-infrastructure">
+        <summary><span class="chev"></span><h2>Dealer infrastructure</h2></summary>
+        <div class="secbody prose"><ol start="11">
+<li>Standard River store electrical specification?</li>
+<li>How many charging bays per site?</li>
+<li>Is charger equipment centrally procured?</li>
+<li>Who installs and maintains store charging infrastructure?</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="geography">
+        <summary><span class="chev"></span><h2>Geography</h2></summary>
+        <div class="secbody prose"><ol start="15">
+<li>Exact 2026–27 NCR expansion plan.</li>
+<li>Noida/Gurugram/Ghaziabad store timeline.</li>
+<li>Lucknow entry timeline.</li>
+<li>Tier-2 North city priority list.</li>
+</ol>
+</div>
+      </details>
+      <details class="sec" id="product-roadmap">
+        <summary><span class="chev"></span><h2>Product roadmap</h2></summary>
+        <div class="secbody prose"><ol start="19">
+<li>Charging architecture of 2027 products.</li>
+<li>Fixed vs removable battery.</li>
+<li>Commercial/fleet usage.</li>
+<li>Whether LECCS/open fast charging will be adopted.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="38-research-tasks-for-a-second-river-pass">
+        <summary><span class="chev"></span><h2>38. Research Tasks for a Second River Pass</h2></summary>
+        <div class="secbody prose"><p>To make the opportunity fully executable:</p>
+<ol>
+<li>Map all River outlets into a geographic spreadsheet.</li>
+<li>Map River service locations separately.</li>
+<li>Calculate stores without dedicated nearby service sites.</li>
+<li>Identify all announced upcoming store cities.</li>
+<li>Research River store electricity/charger configuration from site photos/videos.</li>
+<li>Validate Indie fast-charging connector through homologation/manual/product team sources.</li>
+<li>Identify distribution/service leaders on LinkedIn and recent conference panels.</li>
+<li>Review River owner communities for recurring:<ul>
+<li>home charging;</li>
+<li>service;</li>
+<li>charger failure;</li>
+<li>apartment installation issues.</li>
+</ul>
+</li>
+<li>Compare Massive NCR operating sites with:<ul>
+<li>Rajouri Garden;</li>
+<li>Dwarka;</li>
+<li>future NCR dealerships.</li>
+</ul>
+</li>
+<li>Track 2027 new-product announcements.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="39-candidate-safe-strategic-conclusion">
+        <summary><span class="chev"></span><h2>39. Candidate-Safe Strategic Conclusion</h2></summary>
+        <div class="secbody prose"><p>Based purely on public information:</p>
+<blockquote>
+<p><strong>River is attractive less because it lacks “charging” and more because it is in the middle of a physical scale-up. The company has grown from 34 stores in late 2025 to 75+ by August 2026 and targets more than 200 by March 2027 and roughly 350–400 by March 2028, while explicitly insisting that retail expansion must preserve service quality. Indie itself is designed around simple home charging from a protected residential 16A supply, so a generic public-network pitch would miss River’s strategy. Massive’s more credible opening is to help River standardise the infrastructure behind expansion — dealer/service charging, home electrical installation and O&amp;M — particularly in Delhi-NCR, where River is actively expanding and Massive has operating depth.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="40-internal-massive-leverage-overlay">
+        <summary><span class="chev"></span><h2>40. Internal Massive Leverage Overlay</h2></summary>
+        <div class="secbody prose"><p><strong>This section uses working Massive knowledge developed inside this project and is not automatically candidate-safe.</strong></p>
+</div>
+      </details>
+      <details class="sec" id="massive-strengths-relevant-to-river">
+        <summary><span class="chev"></span><h2>Massive strengths relevant to River</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Delhi-NCR operational presence</li>
+<li>charging-station site development</li>
+<li>electrical installation</li>
+<li>home/RWA charging</li>
+<li>CPO operations</li>
+<li>charger hardware</li>
+<li>CMS</li>
+<li>payments</li>
+<li>O&amp;M</li>
+<li>Lucknow operating footprint</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="best-overlap">
+        <summary><span class="chev"></span><h2>Best overlap</h2></summary>
+        <div class="secbody prose"><h3>River national expansion</h3>
+<ul>
+<li></li>
+</ul>
+<h3>Massive site / installation / O&amp;M</h3>
+<ul>
+<li></li>
+</ul>
+<h3>NCR geographic overlap</h3>
+<p>=</p>
+<h3><strong>Store + customer charging infrastructure partnership</strong></h3>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="41-comparison-with-tvs">
+        <summary><span class="chev"></span><h2>41. Comparison With TVS</h2></summary>
+        <div class="secbody prose"><p>This is useful for later prioritisation.</p>
+</div>
+      </details>
+      <details class="sec" id="tvs">
+        <summary><span class="chev"></span><h2>TVS</h2></summary>
+        <div class="secbody prose"><p>Charging opportunity:</p>
+<ul>
+<li>fleet/depot E3W;</li>
+<li>higher utilisation;</li>
+<li>larger scale;</li>
+<li>stronger immediate charging economics.</li>
+</ul>
+<p>But:</p>
+<ul>
+<li>larger OEM;</li>
+<li>harder procurement;</li>
+<li>incumbents already present.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="river">
+        <summary><span class="chev"></span><h2>River</h2></summary>
+        <div class="secbody prose"><p>Charging opportunity:</p>
+<ul>
+<li>store/service rollout;</li>
+<li>home installation;</li>
+<li>future architecture.</li>
+</ul>
+<p>Advantages:</p>
+<ul>
+<li>younger organisation;</li>
+<li>expansion model still being built;</li>
+<li>potentially easier to influence;</li>
+<li>founder accessibility may be higher.</li>
+</ul>
+<p>Disadvantage:</p>
+<ul>
+<li>routine scooter charging is low-power and home-based;</li>
+<li>charging revenue per vehicle may be low;</li>
+<li>public-network need is not yet strongly demonstrated.</li>
+</ul>
+<h3>Strategic difference</h3>
+<p><strong>TVS = larger immediate charging economics.</strong><br><strong>River = potentially easier strategic entry and deeper early-stage partnership influence.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="42-working-priority-assessment">
+        <summary><span class="chev"></span><h2>42. Working Priority Assessment</h2></summary>
+        <div class="secbody prose"><h3>Strategic fit</h3>
+<p><strong>Medium–High</strong></p>
+<h3>Timing</h3>
+<p><strong>Very High</strong></p>
+<ul>
+<li>fresh $120m capital;</li>
+<li>distribution scale-up;</li>
+<li>second factory;</li>
+<li>new products;</li>
+<li>northern expansion.</li>
+</ul>
+<h3>Charging whitespace</h3>
+<p><strong>Medium</strong></p>
+<ul>
+<li>public ecosystem appears immature;</li>
+<li>but public charging is not necessarily River’s priority.</li>
+</ul>
+<h3>Massive geographic fit</h3>
+<p><strong>High in NCR</strong>
+<strong>Potentially high in Lucknow later</strong></p>
+<h3>Accessibility</h3>
+<p><strong>High relative to large OEMs</strong>
+Founder-led organisation with active partnership/dealership outreach.</p>
+<h3>Commercial upside</h3>
+<p><strong>Medium initially</strong>
+Could become high if Massive becomes the default infrastructure/installation partner across hundreds of stores or new products.</p>
+<h3>Primary risk</h3>
+<p>A charging partnership can easily become a “solution looking for a problem” if Massive focuses on public chargers rather than River’s actual expansion/service priorities.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="43-source-register">
+        <summary><span class="chev"></span><h2>43. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-river-sources">
+        <summary><span class="chev"></span><h2>Primary River sources</h2></summary>
+        <div class="secbody prose"><p><strong>[R1] River homepage</strong><br><a href="https://www.rideriver.com/">https://www.rideriver.com/</a></p>
+<p><strong>[R2] River Indie specifications</strong><br><a href="https://www.rideriver.com/indie/specs">https://www.rideriver.com/indie/specs</a></p>
+<p><strong>[R3] River current stores</strong><br><a href="https://www.rideriver.com/stores">https://www.rideriver.com/stores</a></p>
+<p><strong>[R4] River service network</strong><br><a href="https://www.rideriver.com/care/service">https://www.rideriver.com/care/service</a></p>
+<p><strong>[R5] River dealership programme</strong><br><a href="https://www.rideriver.com/dealership">https://www.rideriver.com/dealership</a></p>
+<p><strong>[R6] River dealership application / active priority cities</strong><br><a href="https://www.rideriver.com/dealership/enquiry/signin">https://www.rideriver.com/dealership/enquiry/signin</a></p>
+<p><strong>[R7] River Care / RSA</strong><br><a href="https://www.rideriver.com/care/rsa">https://www.rideriver.com/care/rsa</a></p>
+<p><strong>[R8] River warranty</strong><br><a href="https://www.rideriver.com/warranty-policy">https://www.rideriver.com/warranty-policy</a></p>
+<p><strong>[R9] River people</strong><br><a href="https://www.rideriver.com/people">https://www.rideriver.com/people</a></p>
+<p><strong>[R10] River August 2026 Series C announcement</strong><br><a href="https://www.rideriver.com/press/river-mobility-secures-120-million-in-series-c-funding-strengthening-its-next-phase-of-product-and-manufacturing-expansion">https://www.rideriver.com/press/river-mobility-secures-120-million-in-series-c-funding-strengthening-its-next-phase-of-product-and-manufacturing-expansion</a></p>
+<p><strong>[R11] River Rajouri Garden store</strong><br><a href="https://www.rideriver.com/stores/rajouri-garden">https://www.rideriver.com/stores/rajouri-garden</a></p>
+<p><strong>[R12] River Dwarka store</strong><br><a href="https://www.rideriver.com/stores/dwarka">https://www.rideriver.com/stores/dwarka</a></p>
+<p><strong>[R13] River New Agra store</strong><br><a href="https://www.rideriver.com/stores/new-agra">https://www.rideriver.com/stores/new-agra</a></p>
+<p><strong>[R14] River Indie Delhi pricing / charger inclusion</strong><br><a href="https://www.rideriver.com/indie/price/delhi">https://www.rideriver.com/indie/price/delhi</a></p>
+</div>
+      </details>
+      <details class="sec" id="official-yamaha-sources">
+        <summary><span class="chev"></span><h2>Official Yamaha sources</h2></summary>
+        <div class="secbody prose"><p><strong>[Y1] Yamaha Motor global — EC-06 / River collaboration</strong><br><a href="https://global.yamaha-motor.com/news/2025/1112/ev.html">https://global.yamaha-motor.com/news/2025/1112/ev.html</a></p>
+<p><strong>[Y2] Yamaha India EC-06 launch</strong><br><a href="https://www.yamaha-motor-india.com/news-yamaha_charges_into_indias_ev_market_with_ec_06.html">https://www.yamaha-motor-india.com/news-yamaha_charges_into_indias_ev_market_with_ec_06.html</a></p>
+<p><strong>[Y3] Yamaha EC-06 product page</strong><br><a href="https://ev.yamaha-motor-india.com/ec06.html">https://ev.yamaha-motor-india.com/ec06.html</a></p>
+<p><strong>[Y4] Yamaha investment in River — 2024</strong><br><a href="https://global.yamaha-motor.com/news/2024/0206/ev.html">https://global.yamaha-motor.com/news/2024/0206/ev.html</a></p>
+</div>
+      </details>
+      <details class="sec" id="market-interview-sources">
+        <summary><span class="chev"></span><h2>Market / interview sources</h2></summary>
+        <div class="secbody prose"><p><strong>[M1] FADA FY26 E2W data — ETAuto</strong><br><a href="https://auto.economictimes.indiatimes.com/news/two-wheelers/tvs-motor-dominates-as-electric-two-wheeler-sales-surge-to-65-market-share-in-fy26/130087804">https://auto.economictimes.indiatimes.com/news/two-wheelers/tvs-motor-dominates-as-electric-two-wheeler-sales-surge-to-65-market-share-in-fy26/130087804</a></p>
+<p><strong>[M2] River June 2026 sales — Autocar India</strong><br><a href="https://www.autocarindia.com/bike-news/river-indie-posts-best-ever-monthly-sales-in-june-2026-440219">https://www.autocarindia.com/bike-news/river-indie-posts-best-ever-monthly-sales-in-june-2026-440219</a></p>
+<p><strong>[M3] River CEO deep interview — The Week, April 2026</strong><br><a href="https://www.theweek.in/theweek/business/2026/04/11/river-indie-ceo-interview.html">https://www.theweek.in/theweek/business/2026/04/11/river-indie-ceo-interview.html</a></p>
+<p><strong>[M4] River nationwide expansion / factory — ETAuto, Feb 2026</strong><br><a href="https://auto.economictimes.indiatimes.com/news/two-wheelers/river-electric-scooters-set-to-expand-nationwide-in-india/127912005">https://auto.economictimes.indiatimes.com/news/two-wheelers/river-electric-scooters-set-to-expand-nationwide-in-india/127912005</a></p>
+<p><strong>[M5] $120m funding and current operating metrics — TechCrunch, Aug 2026</strong><br><a href="https://techcrunch.com/2026/08/05/indian-ev-two-wheeler-startup-river-raises-120m-after-scaling-with-one-model/">https://techcrunch.com/2026/08/05/indian-ev-two-wheeler-startup-river-raises-120m-after-scaling-with-one-model/</a></p>
+<p><strong>[M6] Series C / store expansion — Business Standard</strong><br><a href="https://www.business-standard.com/companies/news/river-mobility-raises-120-million-in-series-c-led-by-elev8-claypond-126080501366_1.html">https://www.business-standard.com/companies/news/river-mobility-raises-120-million-in-series-c-led-by-elev8-claypond-126080501366_1.html</a></p>
+<p><strong>[M7] R&amp;D/factory allocation and profitability targets — Outlook Business</strong><br><a href="https://www.outlookbusiness.com/corporate/ev-start-up-river-mobility-marks-40-of-120-mn-round-for-rd-factory">https://www.outlookbusiness.com/corporate/ev-start-up-river-mobility-marks-40-of-120-mn-round-for-rd-factory</a></p>
+<p><strong>[M8] Delhi northern-hub opening — ETAuto</strong><br><a href="https://auto.economictimes.indiatimes.com/news/two-wheelers/river-ev-opens-first-delhi-store-plans-80-outlets-nationwide-by-march-2026/124260975">https://auto.economictimes.indiatimes.com/news/two-wheelers/river-ev-opens-first-delhi-store-plans-80-outlets-nationwide-by-march-2026/124260975</a></p>
+<p><strong>[M9] Indie manual mirror — ManualsLib</strong><br><a href="https://www.manualslib.com/manual/3660400/River-Indie.html">https://www.manualslib.com/manual/3660400/River-Indie.html</a></p>
+<p><strong>[M10] Current River App — Google Play</strong><br><a href="https://play.google.com/store/apps/details?hl=en-IN&id=com.rideriver.mobile">https://play.google.com/store/apps/details?hl=en-IN&amp;id=com.rideriver.mobile</a></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="44-fact-check-status">
+        <summary><span class="chev"></span><h2>44. Fact-Check Status</h2></summary>
+        <div class="secbody prose"><ul>
+<li><input checked="" disabled="" type="checkbox"> River own-brand product portfolio checked.</li>
+<li><input checked="" disabled="" type="checkbox"> Indie current official specifications checked.</li>
+<li><input checked="" disabled="" type="checkbox"> 750 W / 480 W charging checked.</li>
+<li><input checked="" disabled="" type="checkbox"> Residential 16A electrical requirement checked from manual material.</li>
+<li><input checked="" disabled="" type="checkbox"> FY26 retail sales checked against FADA reporting.</li>
+<li><input checked="" disabled="" type="checkbox"> June 2026 retail performance checked.</li>
+<li><input checked="" disabled="" type="checkbox"> Current store count checked against August funding sources.</li>
+<li><input checked="" disabled="" type="checkbox"> 2027/28 store expansion targets checked.</li>
+<li><input checked="" disabled="" type="checkbox"> Current factory scale checked across multiple current interviews.</li>
+<li><input checked="" disabled="" type="checkbox"> $120m Series C confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Yamaha EC-06 manufacturing relationship confirmed by Yamaha.</li>
+<li><input checked="" disabled="" type="checkbox"> Delhi northern hub confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Current Delhi store presence confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Uttar Pradesh presence confirmed through River store directory / New Agra page.</li>
+<li><input checked="" disabled="" type="checkbox"> River App current functions checked.</li>
+<li><input checked="" disabled="" type="checkbox"> CEO statement on typical scooter use/range anxiety checked.</li>
+<li><input checked="" disabled="" type="checkbox"> River’s service-quality philosophy checked.</li>
+<li><input disabled="" type="checkbox"> Fast-charging connector/power unresolved.</li>
+<li><input disabled="" type="checkbox"> Existing public CPO relationships unresolved.</li>
+<li><input disabled="" type="checkbox"> Current home-installation partner unresolved.</li>
+<li><input disabled="" type="checkbox"> Noida/Gurugram/Ghaziabad store pipeline unresolved.</li>
+<li><input disabled="" type="checkbox"> Lucknow expansion date unresolved.</li>
+<li><input disabled="" type="checkbox"> Product roadmap specifications unresolved.</li>
+<li><input disabled="" type="checkbox"> Senior distribution/service decision-makers unresolved.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="45-bottom-line-research-judgment">
+        <summary><span class="chev"></span><h2>45. Bottom-Line Research Judgment</h2></summary>
+        <div class="secbody prose"><p>River is easy to misread.</p>
+<p>At first glance, its lack of a visible nationwide charging network looks like an obvious Massive opportunity.</p>
+<p>The deeper research suggests a different conclusion.</p>
+<p>River’s current product is intentionally designed around:</p>
+<ul>
+<li>city use;</li>
+<li>20–30 km typical daily riding;</li>
+<li>home charging;</li>
+<li>a simple portable charger.</li>
+</ul>
+<p>Its CEO does not view range anxiety as the key barrier.</p>
+<p>Therefore the most intelligent Massive pitch is not:</p>
+<blockquote>
+<p><strong>“We will build River a charging network.”</strong></p>
+</blockquote>
+<p>It is:</p>
+<blockquote>
+<p><strong>“As River expands from 75 stores to hundreds of stores and enters new northern markets, Massive can standardise and operate the charging/electrical layer behind that expansion — dealership/service charging, home installation and local field O&amp;M — while keeping optional public-network integration ready for River’s next product generation.”</strong></p>
+</blockquote>
+<p>That thesis matches River’s stated priorities:</p>
+<ul>
+<li>distribution;</li>
+<li>service quality;</li>
+<li>expansion;</li>
+<li>margins;</li>
+<li>execution.</li>
+</ul>
+<p>And it gives Massive a practical entry point in <strong>Delhi-NCR</strong>, where the two companies’ operating geographies already overlap.</p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

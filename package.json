@@ -1,0 +1,16 @@
+{
+  "name": "massive-oem-brief",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plain markdown viewer — sidebar contents, collapsible sections, self-contained HTML.",
+  "scripts": {
+    "build": "node build.mjs",
+    "sync": "node build.mjs --sync",
+    "zip": "powershell -NoProfile -Command \"Compress-Archive -Path docs\\* -DestinationPath Massive-OEM-Answers.zip -Force\"",
+    "serve": "node -e \"import('node:http').then(async h=>{const fs=await import('node:fs'),p=await import('node:path');const t={'.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.md':'text/plain','.xlsx':'application/octet-stream'};h.createServer((q,s)=>{let f=p.join('docs',decodeURIComponent(q.url.split('?')[0]));if(f.endsWith(p.sep)||!p.extname(f))f=p.join(f,'index.html');fs.readFile(f,(e,d)=>{if(e){s.writeHead(404).end('404');return}s.writeHead(200,{'content-type':t[p.extname(f)]||'application/octet-stream'}).end(d)})}).listen(4321,()=>console.log('http://localhost:4321'))})\""
+  },
+  "dependencies": {
+    "marked": "^16.5.0"
+  }
+}

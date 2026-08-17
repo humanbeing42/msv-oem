@@ -1,0 +1,1458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hero VIDA — Partnership Hypothesis</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Task 8 — Hero VIDA × Massive Charging Partnership Hypothesis</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html" class="on">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Hero VIDA · Research appendix</p>
+        <h1>Task 8 — Hero VIDA × Massive Charging Partnership Hypothesis</h1>
+        <p class="src">Hero_VIDA_Massive_Partnership_Hypothesis.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">78 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Task:</strong> Convert VIDA’s identified charging/infrastructure gap into a concrete, testable Massive partnership hypothesis.<br><strong>Status:</strong> Working partnership hypothesis — to be validated before final recommendation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-partnership-hypothesis-one-line-version">
+        <summary><span class="chev"></span><h2>1. Partnership Hypothesis — One-Line Version</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Massive should approach Hero VIDA as a physical charging-expansion partner that complements the existing Ather/LECCS ecosystem, beginning with a city pilot combining community charging, fixed-battery home/parking installations and selected dealer/service O&amp;M in Lucknow or Delhi-NCR.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-the-problem-we-are-solving">
+        <summary><span class="chev"></span><h2>2. The Problem We Are Solving</h2></summary>
+        <div class="secbody prose"><p>VIDA already has a large public charging ecosystem.</p>
+<p>Current public position includes:</p>
+<ul>
+<li>5,900+ VIDA fast-charging points;</li>
+<li>LECCS / Type 7 interoperability;</li>
+<li>Ather Grid integration;</li>
+<li>Ather Grid at 6,100+ public fast chargers across 395+ cities;</li>
+<li>My VIDA charging discovery and connected ownership;</li>
+<li>removable-battery charging from household sockets.</li>
+</ul>
+<p>Therefore the main problem is <strong>not</strong>:</p>
+<blockquote>
+<p>“VIDA customers cannot find public fast chargers.”</p>
+</blockquote>
+<p>The stronger problem is:</p>
+<blockquote>
+<p><strong>How does VIDA extend reliable charging into the places where riders actually live, park, work and interact with the dealer network—especially as fixed-battery products create new parking-level charging needs?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-the-strategic-constraint">
+        <summary><span class="chev"></span><h2>3. The Strategic Constraint</h2></summary>
+        <div class="secbody prose"><p>Hero MotoCorp is deeply invested in Ather.</p>
+<p>Current public evidence shows:</p>
+<ul>
+<li>Hero held 29.48% of Ather Energy on a fully diluted basis as of 30 June 2026;</li>
+<li>Hero approved up to ₹1,000 crore of additional investment in Ather in July 2026;</li>
+<li>Ather operates a large LECCS-based public charging network.</li>
+</ul>
+<p>Therefore Massive should <strong>not</strong> propose:</p>
+<ul>
+<li>replacing Ather Grid;</li>
+<li>building a parallel proprietary VIDA network;</li>
+<li>competing for the same public charging locations without differentiation.</li>
+</ul>
+<p>The strategic rule is:</p>
+<blockquote>
+<p><strong>Complement Ather. Expand the same ecosystem into use cases or locations where physical deployment is still needed.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-why-massive-is-relevant">
+        <summary><span class="chev"></span><h2>4. Why Massive Is Relevant</h2></summary>
+        <div class="secbody prose"><p>Massive’s public capabilities align well with the unsolved physical layer:</p>
+<ul>
+<li>Type 7 / light-EV charging categories;</li>
+<li>community/property charging;</li>
+<li>home charging;</li>
+<li>RWA/society coordination;</li>
+<li>electrical installation;</li>
+<li>charger hardware;</li>
+<li>site development;</li>
+<li>CMS;</li>
+<li>payments;</li>
+<li>CPO operations;</li>
+<li>O&M;</li>
+<li>Delhi-NCR operating presence;</li>
+<li>known operating footprint in Lucknow.</li>
+</ul>
+<p>The value is not merely the charger.</p>
+<p>It is the ability to coordinate:</p>
+<p><strong>property + electrical work + hardware + software + operations + maintenance.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-proposed-partnership-model">
+        <summary><span class="chev"></span><h2>5. Proposed Partnership Model</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="working-name">
+        <summary><span class="chev"></span><h2>Working Name</h2></summary>
+        <div class="secbody prose"><h3><strong>VIDA Community &amp; Home Charging Expansion Programme</strong></h3>
+<p>The programme would add physical charging capacity around VIDA’s existing LECCS ecosystem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-layer-1-community-charging">
+        <summary><span class="chev"></span><h2>6. Layer 1 — Community Charging</h2></summary>
+        <div class="secbody prose"><p>This is the strongest partnership layer.</p>
+<p>VIDA itself publicly identifies community charging as relevant for:</p>
+<ul>
+<li>apartment complexes;</li>
+<li>residential areas;</li>
+<li>parking lots;</li>
+<li>malls;</li>
+<li>markets;</li>
+<li>offices;</li>
+<li>educational institutions;</li>
+<li>public parking;</li>
+<li>transit hubs.</li>
+</ul>
+<h3>Massive scope</h3>
+<p>Massive could identify, deploy and operate LECCS-compatible charging at:</p>
+<ul>
+<li>housing societies;</li>
+<li>gated communities;</li>
+<li>workplaces;</li>
+<li>neighbourhood commercial areas;</li>
+<li>campuses;</li>
+<li>malls;</li>
+<li>transport hubs.</li>
+</ul>
+<h3>Why this matters</h3>
+<p>A public fast charger several kilometres away does not solve:</p>
+<blockquote>
+<p>“Where do I conveniently charge where I park every day?”</p>
+</blockquote>
+<p>Community charging does.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-layer-2-fixed-battery-home-parking-installation">
+        <summary><span class="chev"></span><h2>7. Layer 2 — Fixed-Battery Home / Parking Installation</h2></summary>
+        <div class="secbody prose"><p>VIDA’s current VX2 Go lineup includes a 3.1 kWh fixed-battery variant.</p>
+<p>This changes the home-charging problem.</p>
+<p>With removable batteries:</p>
+<p><strong>park scooter</strong>
+→ remove battery
+→ carry indoors
+→ charge from household socket</p>
+<p>With a fixed battery:</p>
+<p><strong>park scooter</strong>
+→ scooter stays in parking
+→ electricity must reach scooter</p>
+<p>That introduces:</p>
+<ul>
+<li>dedicated socket/charging point;</li>
+<li>cabling;</li>
+<li>earthing;</li>
+<li>circuit protection;</li>
+<li>basement access;</li>
+<li>RWA approval;</li>
+<li>common-area metering;</li>
+<li>landlord permission;</li>
+<li>charger security.</li>
+</ul>
+<h3>Massive service concept</h3>
+</div>
+      </details>
+      <details class="sec" id="vida-fixed-battery-home-ready">
+        <summary><span class="chev"></span><h2>VIDA Fixed-Battery Home Ready</h2></summary>
+        <div class="secbody prose"><p>Massive would provide:</p>
+<ol>
+<li>customer site survey;</li>
+<li>electrical assessment;</li>
+<li>charging-point installation;</li>
+<li>earthing/protection;</li>
+<li>cable routing;</li>
+<li>RWA/NOC support;</li>
+<li>commissioning;</li>
+<li>post-install support.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-layer-3-dealer-service-charging-o-m">
+        <summary><span class="chev"></span><h2>8. Layer 3 — Dealer / Service Charging &amp; O&amp;M</h2></summary>
+        <div class="secbody prose"><p>VIDA already has a large physical footprint.</p>
+<p>Current public examples include:</p>
+<h3>Lucknow</h3>
+<ul>
+<li>6 authorised dealers;</li>
+<li>5 service centres.</li>
+</ul>
+<h3>Delhi</h3>
+<ul>
+<li>13 authorised dealers;</li>
+<li>10 service centres.</li>
+</ul>
+<h3>Gurugram</h3>
+<ul>
+<li>4 authorised dealers;</li>
+<li>4 service centres.</li>
+</ul>
+<p>These locations may need:</p>
+<ul>
+<li>demo charging;</li>
+<li>pre-delivery charging;</li>
+<li>service charging;</li>
+<li>emergency charging;</li>
+<li>charger testing;</li>
+<li>fast-charger support;</li>
+<li>preventive maintenance.</li>
+</ul>
+<h3>Massive scope</h3>
+<ul>
+<li>charger supply where required;</li>
+<li>installation;</li>
+<li>commissioning;</li>
+<li>remote monitoring;</li>
+<li>field O&M;</li>
+<li>AMC.</li>
+</ul>
+<p>This should be a <strong>secondary layer</strong> unless VIDA confirms a real dealer-infrastructure pain.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-layer-4-supplementary-leccs-public-sites">
+        <summary><span class="chev"></span><h2>9. Layer 4 — Supplementary LECCS Public Sites</h2></summary>
+        <div class="secbody prose"><p>Massive could potentially add LECCS-compatible public chargers at:</p>
+<ul>
+<li>high-value residential clusters;</li>
+<li>workplaces;</li>
+<li>markets;</li>
+<li>commercial sites;</li>
+<li>existing Massive stations.</li>
+</ul>
+<h3>But only if they add incremental value.</h3>
+<p>Massive should not pitch:</p>
+<blockquote>
+<p>“We can add another 500 chargers.”</p>
+</blockquote>
+<p>The stronger argument is:</p>
+<blockquote>
+<p><strong>“We can add specific high-usage locations where VIDA/Ather density is weak.”</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-layer-5-infrastructure-backend">
+        <summary><span class="chev"></span><h2>10. Layer 5 — Infrastructure Backend</h2></summary>
+        <div class="secbody prose"><p>VIDA already owns the customer-facing experience.</p>
+<p>Massive should therefore operate below it.</p>
+<p>Potential architecture:</p>
+<p><strong>My VIDA / VIDA Edge</strong>
+→ customer discovery / vehicle experience</p>
+<p><strong>Massive CMS</strong>
+→ charger status / uptime / sessions / energy / faults</p>
+<p><strong>API / integration</strong>
+→ selected data exchange</p>
+<h3>Important</h3>
+<p>Massive should not try to replace:</p>
+<ul>
+<li>My VIDA;</li>
+<li>Ather Grid software;</li>
+<li>VIDA customer app.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-recommended-first-pilot">
+        <summary><span class="chev"></span><h2>11. Recommended First Pilot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="vida-community-fixed-battery-pilot-lucknow">
+        <summary><span class="chev"></span><h2>VIDA Community + Fixed-Battery Pilot — Lucknow</h2></summary>
+        <div class="secbody prose"><p>Lucknow is the strongest test geography because:</p>
+<p>VIDA already has:</p>
+<ul>
+<li>6 dealers;</li>
+<li>5 service centres;</li>
+<li>meaningful local customer presence.</li>
+</ul>
+<p>Massive has:</p>
+<ul>
+<li>known operating depth;</li>
+<li>property/site capability;</li>
+<li>local execution experience.</li>
+</ul>
+<p>The purpose is not to prove EV demand.</p>
+<p>It is to prove:</p>
+<blockquote>
+<p><strong>incremental physical charging value around an existing VIDA ecosystem.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-pilot-design-lucknow">
+        <summary><span class="chev"></span><h2>12. Pilot Design — Lucknow</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="phase-0-mapping">
+        <summary><span class="chev"></span><h2>Phase 0 — Mapping</h2></summary>
+        <div class="secbody prose"><p>Map:</p>
+<ul>
+<li>VIDA dealers;</li>
+<li>VIDA service centres;</li>
+<li>Ather/VIDA public chargers;</li>
+<li>existing Massive sites;</li>
+<li>apartment clusters;</li>
+<li>commercial hubs;</li>
+<li>fixed-battery VIDA customers.</li>
+</ul>
+<h3>Goal</h3>
+<p>Identify gaps rather than duplicate existing infrastructure.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-1-technical-validation">
+        <summary><span class="chev"></span><h2>Phase 1 — Technical Validation</h2></summary>
+        <div class="secbody prose"><p>Before public integration:</p>
+<ol>
+<li>Verify Massive Type 7 / LECCS compatibility.</li>
+<li>Test VIDA charging session on Massive hardware.</li>
+<li>Validate connector/communication.</li>
+<li>Validate safety/certification.</li>
+<li>Confirm warranty implications.</li>
+<li>Confirm backend/authentication requirements.</li>
+</ol>
+<h3>Rule</h3>
+<p>No external pitch should claim compatibility before validation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-2-community-sites">
+        <summary><span class="chev"></span><h2>Phase 2 — Community Sites</h2></summary>
+        <div class="secbody prose"><p>Select:</p>
+<ul>
+<li>2–3 apartment/community sites;</li>
+<li>or workplace/commercial sites.</li>
+</ul>
+<p>Massive provides:</p>
+<ul>
+<li>site survey;</li>
+<li>electrical work;</li>
+<li>charger;</li>
+<li>commissioning;</li>
+<li>CMS;</li>
+<li>operations;</li>
+<li>O&amp;M.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-3-fixed-battery-home-installs">
+        <summary><span class="chev"></span><h2>Phase 3 — Fixed-Battery Home Installs</h2></summary>
+        <div class="secbody prose"><p>Offer installation to:</p>
+<ul>
+<li>10–25 VX2 fixed-battery customers.</li>
+</ul>
+<p>Track:</p>
+<ul>
+<li>survey-to-install time;</li>
+<li>RWA issues;</li>
+<li>cost;</li>
+<li>revisit rate;</li>
+<li>customer satisfaction.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-4-dealer-service-support">
+        <summary><span class="chev"></span><h2>Phase 4 — Dealer / Service Support</h2></summary>
+        <div class="secbody prose"><p>Add:</p>
+<ul>
+<li>one or two VIDA dealer/service locations</li>
+</ul>
+<p>for:</p>
+<ul>
+<li>charger inspection;</li>
+<li>maintenance;</li>
+<li>O&M;</li>
+<li>infrastructure standardisation.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-alternative-pilot-gurugram-ncr">
+        <summary><span class="chev"></span><h2>13. Alternative Pilot — Gurugram / NCR</h2></summary>
+        <div class="secbody prose"><p>NCR is also highly credible.</p>
+<p>Why:</p>
+<ul>
+<li>Massive is operationally strong there;</li>
+<li>VIDA has significant dealer/service presence;</li>
+<li>apartment/RWA charging is highly relevant;</li>
+<li>public fast charging is already relatively mature.</li>
+</ul>
+<h3>Best NCR wedge</h3>
+<p><strong>community + fixed-battery home installation</strong></p>
+<p>Not:</p>
+<ul>
+<li>generic public charging.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-smallest-credible-pilot">
+        <summary><span class="chev"></span><h2>14. Smallest Credible Pilot</h2></summary>
+        <div class="secbody prose"><p>The smallest credible pilot should be narrow.</p>
+<h3>Example</h3>
+<ul>
+<li>2 community sites;</li>
+<li>10–25 fixed-battery home installs;</li>
+<li>1 VIDA dealer/service O&amp;M site.</li>
+</ul>
+<h3>Why this is strong</h3>
+<p>It tests three things at once:</p>
+<ol>
+<li>property execution;</li>
+<li>customer home-charging friction;</li>
+<li>dealer infrastructure support.</li>
+</ol>
+<p>without requiring:</p>
+<ul>
+<li>a nationwide contract;</li>
+<li>a new charging architecture;</li>
+<li>displacement of Ather.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-success-metrics">
+        <summary><span class="chev"></span><h2>15. Success Metrics</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="community-charging">
+        <summary><span class="chev"></span><h2>Community charging</h2></summary>
+        <div class="secbody prose"><p>Measure:</p>
+<ul>
+<li>charger uptime;</li>
+<li>sessions/day;</li>
+<li>kWh/day;</li>
+<li>repeat users;</li>
+<li>utilisation by hour;</li>
+<li>host/property satisfaction.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="home-installation">
+        <summary><span class="chev"></span><h2>Home installation</h2></summary>
+        <div class="secbody prose"><p>Measure:</p>
+<ul>
+<li>survey-to-install turnaround;</li>
+<li>cost/install;</li>
+<li>RWA approval time;</li>
+<li>installation success rate;</li>
+<li>revisit rate;</li>
+<li>customer NPS.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer-o-m">
+        <summary><span class="chev"></span><h2>Dealer/O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Measure:</p>
+<ul>
+<li>charger uptime;</li>
+<li>fault count;</li>
+<li>MTTR;</li>
+<li>service response.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="commercial">
+        <summary><span class="chev"></span><h2>Commercial</h2></summary>
+        <div class="secbody prose"><p>Measure:</p>
+<ul>
+<li>revenue/site;</li>
+<li>installation margin;</li>
+<li>O&amp;M revenue;</li>
+<li>utilisation;</li>
+<li>payback.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-commercial-models">
+        <summary><span class="chev"></span><h2>16. Commercial Models</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="model-a-customer-paid-home-installation">
+        <summary><span class="chev"></span><h2>Model A — Customer-Paid Home Installation</h2></summary>
+        <div class="secbody prose"><p>Customer pays Massive for:</p>
+<ul>
+<li>survey;</li>
+<li>electrical work;</li>
+<li>installation.</li>
+</ul>
+<p>VIDA refers Massive as:</p>
+<ul>
+<li>approved/recommended installer.</li>
+</ul>
+<h3>Advantage</h3>
+<p>Low cost to Hero.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-b-bundled-home-installation">
+        <summary><span class="chev"></span><h2>Model B — Bundled Home Installation</h2></summary>
+        <div class="secbody prose"><p>VIDA includes installation within:</p>
+<ul>
+<li>vehicle package;</li>
+<li>financing;</li>
+<li>premium ownership offer.</li>
+</ul>
+<p>Hero/dealer pays Massive per completed installation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-c-property-community-revenue-share">
+        <summary><span class="chev"></span><h2>Model C — Property / Community Revenue Share</h2></summary>
+        <div class="secbody prose"><p>Massive installs community chargers.</p>
+<p>Property host provides:</p>
+<ul>
+<li>parking;</li>
+<li>electricity;</li>
+<li>access.</li>
+</ul>
+<p>Massive:</p>
+<ul>
+<li>operates charger;</li>
+<li>shares revenue.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-d-hardware-amc">
+        <summary><span class="chev"></span><h2>Model D — Hardware + AMC</h2></summary>
+        <div class="secbody prose"><p>Dealer/property buys charger.</p>
+<p>Massive provides:</p>
+<ul>
+<li>hardware;</li>
+<li>installation;</li>
+<li>AMC/O&amp;M.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-e-charging-as-a-service">
+        <summary><span class="chev"></span><h2>Model E — Charging-as-a-Service</h2></summary>
+        <div class="secbody prose"><p>Massive funds infrastructure.</p>
+<p>Revenue comes from:</p>
+<ul>
+<li>charging sessions;</li>
+<li>minimum guarantees;</li>
+<li>property revenue share.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="model-f-vida-preferred-physical-infrastructure-partner">
+        <summary><span class="chev"></span><h2>Model F — VIDA Preferred Physical Infrastructure Partner</h2></summary>
+        <div class="secbody prose"><p>Longer-term:</p>
+<p>VIDA refers Massive for:</p>
+<ul>
+<li>community charging;</li>
+<li>fixed-battery installations;</li>
+<li>selected dealer sites.</li>
+</ul>
+<p>This is the most scalable structure.</p>
+<p>But it should follow:</p>
+<ul>
+<li>pilot validation;</li>
+<li>technical certification;</li>
+<li>vendor qualification.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-who-pays">
+        <summary><span class="chev"></span><h2>17. Who Pays?</h2></summary>
+        <div class="secbody prose"><p>This varies.</p>
+</div>
+      </details>
+      <details class="sec" id="home-charging">
+        <summary><span class="chev"></span><h2>Home charging</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>customer;</li>
+<li>dealer;</li>
+<li>Hero/VIDA.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="community-charging-x">
+        <summary><span class="chev"></span><h2>Community charging</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>property;</li>
+<li>Massive;</li>
+<li>Hero;</li>
+<li>revenue-share model.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="dealer-charging">
+        <summary><span class="chev"></span><h2>Dealer charging</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>dealer;</li>
+<li>Hero.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="public-leccs-site">
+        <summary><span class="chev"></span><h2>Public LECCS site</h2></summary>
+        <div class="secbody prose"><p>Possible payer:</p>
+<ul>
+<li>Massive;</li>
+<li>property host;</li>
+<li>CPO partnership.</li>
+</ul>
+<h3>Critical point</h3>
+<p>Hero does not necessarily need to fund the infrastructure for a partnership to exist.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-why-vida-should-care">
+        <summary><span class="chev"></span><h2>18. Why VIDA Should Care</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="1-extend-charging-beyond-public-fast-chargers">
+        <summary><span class="chev"></span><h2>1. Extend charging beyond public fast chargers</h2></summary>
+        <div class="secbody prose"><p>Community charging solves:</p>
+<ul>
+<li>daily-location convenience.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="2-support-fixed-battery-products">
+        <summary><span class="chev"></span><h2>2. Support fixed-battery products</h2></summary>
+        <div class="secbody prose"><p>New fixed-battery variants create:</p>
+<ul>
+<li>a home/parking installation need.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="3-improve-customer-experience">
+        <summary><span class="chev"></span><h2>3. Improve customer experience</h2></summary>
+        <div class="secbody prose"><p>Customers get:</p>
+<ul>
+<li>one trusted installation path;</li>
+<li>fewer unsafe electrical workarounds.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="4-reduce-dealer-burden">
+        <summary><span class="chev"></span><h2>4. Reduce dealer burden</h2></summary>
+        <div class="secbody prose"><p>Dealers do not need to coordinate:</p>
+<ul>
+<li>electricians;</li>
+<li>RWA issues;</li>
+<li>charger service</li>
+</ul>
+<p>independently.</p>
+</div>
+      </details>
+      <details class="sec" id="5-expand-leccs-ecosystem-without-competing-with-ather">
+        <summary><span class="chev"></span><h2>5. Expand LECCS ecosystem without competing with Ather</h2></summary>
+        <div class="secbody prose"><p>Massive can add:</p>
+<ul>
+<li>locations;</li>
+<li>physical execution;</li>
+<li>O&amp;M.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-why-massive-should-care">
+        <summary><span class="chev"></span><h2>19. Why Massive Should Care</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="strong-capability-fit">
+        <summary><span class="chev"></span><h2>Strong capability fit</h2></summary>
+        <div class="secbody prose"><p>This opportunity combines:</p>
+<ul>
+<li>property;</li>
+<li>home charging;</li>
+<li>light-EV hardware;</li>
+<li>CPO;</li>
+<li>O&amp;M.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="recurring-revenue">
+        <summary><span class="chev"></span><h2>Recurring revenue</h2></summary>
+        <div class="secbody prose"><p>Potential from:</p>
+<ul>
+<li>sessions;</li>
+<li>AMC;</li>
+<li>community sites.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="installation-revenue">
+        <summary><span class="chev"></span><h2>Installation revenue</h2></summary>
+        <div class="secbody prose"><p>Fixed-battery growth creates:</p>
+<ul>
+<li>repeat customer installations.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="oem-proof">
+        <summary><span class="chev"></span><h2>OEM proof</h2></summary>
+        <div class="secbody prose"><p>Hero/VIDA is a major national OEM.</p>
+</div>
+      </details>
+      <details class="sec" id="geographic-leverage">
+        <summary><span class="chev"></span><h2>Geographic leverage</h2></summary>
+        <div class="secbody prose"><p>Lucknow/NCR overlap is strong.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-why-now">
+        <summary><span class="chev"></span><h2>20. Why Now?</h2></summary>
+        <div class="secbody prose"><p>The timing is compelling because:</p>
+<ul>
+<li>VIDA FY26 sales scaled rapidly;</li>
+<li>cumulative fleet crossed roughly 300,000;</li>
+<li>dealer/service footprint expanded;</li>
+<li>charging network continues to grow;</li>
+<li>the new fixed-battery VX2 Go architecture creates a fresh physical installation need;</li>
+<li>Hero is continuing to invest in the EV ecosystem.</li>
+</ul>
+<p>The fixed-battery shift provides the clearest:</p>
+<blockquote>
+<p><strong>“why now?”</strong></p>
+</blockquote>
+<p>for Massive.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-why-massive-vs-ather">
+        <summary><span class="chev"></span><h2>21. Why Massive vs Ather?</h2></summary>
+        <div class="secbody prose"><p>Massive should never frame this as:</p>
+<blockquote>
+<p>“Massive vs Ather.”</p>
+</blockquote>
+<p>That is strategically wrong.</p>
+<p>The correct distinction is:</p>
+<h3>Ather</h3>
+<ul>
+<li>national public fast-charging backbone;</li>
+<li>LECCS ecosystem;</li>
+<li>major technology/network partner.</li>
+</ul>
+<h3>Massive</h3>
+<ul>
+<li>property/site acquisition;</li>
+<li>community charging;</li>
+<li>home installation;</li>
+<li>dealer O&M;</li>
+<li>regional physical execution.</li>
+</ul>
+<h3>The pitch</h3>
+<blockquote>
+<p><strong>Ather provides backbone. Massive helps extend that backbone into local physical use cases.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-biggest-risk-incumbent-vendors-already-exist">
+        <summary><span class="chev"></span><h2>22. Biggest Risk — Incumbent Vendors Already Exist</h2></summary>
+        <div class="secbody prose"><p>Hero/VIDA may already have:</p>
+<ul>
+<li>community-charging vendors;</li>
+<li>home-installation contractors;</li>
+<li>dealer charger providers;</li>
+<li>O&amp;M partners.</li>
+</ul>
+<p>Therefore:</p>
+<blockquote>
+<p>the existence of a physical problem does not prove the vendor slot is open.</p>
+</blockquote>
+<p>Task 8 must keep this explicit.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-second-risk-removable-batteries-reduce-the-addressable-ho">
+        <summary><span class="chev"></span><h2>23. Second Risk — Removable Batteries Reduce the Addressable Home Market</h2></summary>
+        <div class="secbody prose"><p>Much of VIDA’s lineup remains removable-battery.</p>
+<p>That means many customers do not require:</p>
+<ul>
+<li>parking-level electrical installation.</li>
+</ul>
+<p>Therefore Massive should <strong>not</strong> build the economics around every VIDA sale.</p>
+<p>The addressable segment is:</p>
+<ul>
+<li>fixed-battery customers;</li>
+<li>removable-battery users preferring vehicle-side charging;</li>
+<li>apartments/workplaces wanting shared charging.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-third-risk-community-charging-economics">
+        <summary><span class="chev"></span><h2>24. Third Risk — Community Charging Economics</h2></summary>
+        <div class="secbody prose"><p>Community chargers may have:</p>
+<ul>
+<li>low utilisation;</li>
+<li>long payback;</li>
+<li>host approval complexity.</li>
+</ul>
+<p>Massive needs to understand:</p>
+<ul>
+<li>site demand;</li>
+<li>charger capex;</li>
+<li>electricity tariff;</li>
+<li>parking access;</li>
+<li>host economics.</li>
+</ul>
+<p>The best pilot sites should have:</p>
+<ul>
+<li>concentrated VIDA/Ather ownership;</li>
+<li>predictable parking dwell;</li>
+<li>limited nearby charging alternatives.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="25-partnership-hypothesis-evidence-vs-assumption">
+        <summary><span class="chev"></span><h2>25. Partnership Hypothesis — Evidence vs Assumption</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="verified">
+        <summary><span class="chev"></span><h2>Verified</h2></summary>
+        <div class="secbody prose"><ul>
+<li>VIDA has 5,900+ fast-charging points.</li>
+<li>LECCS is core to VIDA charging.</li>
+<li>Ather Grid has 6,100+ fast chargers.</li>
+<li>Hero has a major strategic stake in Ather.</li>
+<li>VIDA promotes community charging.</li>
+<li>VIDA previously cited 500+ community chargers.</li>
+<li>VX2 Go includes a fixed-battery variant.</li>
+<li>Lucknow has 6 dealers + 5 service centres.</li>
+<li>Delhi/Gurugram have significant VIDA footprint.</li>
+<li>Massive has relevant property/home/O&amp;M capabilities.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="strong-inference">
+        <summary><span class="chev"></span><h2>Strong inference</h2></summary>
+        <div class="secbody prose"><ul>
+<li>fixed-battery customers create more parking-level installation demand;</li>
+<li>community charging is complementary to Ather;</li>
+<li>Lucknow/NCR are strong Massive pilot geographies;</li>
+<li>dealer/service O&amp;M may be a secondary opportunity.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="still-assumption">
+        <summary><span class="chev"></span><h2>Still assumption</h2></summary>
+        <div class="secbody prose"><ul>
+<li>current vendors are insufficient;</li>
+<li>Massive Type 7 hardware is fully VIDA-compatible;</li>
+<li>Hero wants another regional partner;</li>
+<li>enough fixed-battery customers need installations;</li>
+<li>community-site economics work.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="26-partnership-hypothesis-test">
+        <summary><span class="chev"></span><h2>26. Partnership Hypothesis Test</h2></summary>
+        <div class="secbody prose"><p>The hypothesis is validated only if:</p>
+<ol>
+<li>Massive proves VIDA-compatible LECCS charging.</li>
+<li>Hero confirms community/home execution remains a real need.</li>
+<li>A meaningful fixed-battery customer cohort requires parking installation.</li>
+<li>Massive can acquire high-value community sites.</li>
+<li>Pilot economics work.</li>
+<li>Massive complements rather than conflicts with Ather strategy.</li>
+</ol>
+<p>If these fail, VIDA should be downgraded.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="27-exact-discovery-questions-for-vida">
+        <summary><span class="chev"></span><h2>27. Exact Discovery Questions for VIDA</h2></summary>
+        <div class="secbody prose"><ol>
+<li>Who currently deploys VIDA community chargers?</li>
+<li>Is there a national home-installation partner?</li>
+<li>How is the new fixed-battery VX2 home-charging journey handled?</li>
+<li>What percentage of customers need RWA/electrical work?</li>
+<li>Who supplies/maintains chargers at VIDA dealers?</li>
+<li>Does Hero want more third-party LECCS CPO partners?</li>
+<li>What are the technical onboarding requirements?</li>
+<li>Which cities have the largest community-charging gaps?</li>
+<li>Is Lucknow a priority charging market?</li>
+<li>What uptime standards apply?</li>
+<li>Who owns charging partnerships internally?</li>
+<li>Is community charging centrally procured or dealer/property-led?</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="28-who-should-own-the-conversation">
+        <summary><span class="chev"></span><h2>28. Who Should Own the Conversation?</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="senior-business-sponsor">
+        <summary><span class="chev"></span><h2>Senior business sponsor</h2></summary>
+        <div class="secbody prose"><h3><strong>Kausalya Nandakumar</strong></h3>
+<p><strong>Chief Business Officer — Emerging Mobility Business Unit, Hero MotoCorp</strong></p>
+<p>Relevant to:</p>
+<ul>
+<li>VIDA growth;</li>
+<li>business strategy;</li>
+<li>distribution;</li>
+<li>ecosystem partnerships.</li>
+</ul>
+<p>She is a strong senior candidate.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="operational-functions-to-identify">
+        <summary><span class="chev"></span><h2>Operational functions to identify</h2></summary>
+        <div class="secbody prose"><h3>Charging / Ecosystem</h3>
+<p>Owns:</p>
+<ul>
+<li>LECCS;</li>
+<li>community charging;</li>
+<li>public network partnerships.</li>
+</ul>
+<h3>Customer Experience / Post Sales</h3>
+<p>Owns:</p>
+<ul>
+<li>home charging;</li>
+<li>dealer/service issues;</li>
+<li>customer installation.</li>
+</ul>
+<h3>Network Development</h3>
+<p>Owns:</p>
+<ul>
+<li>dealer infrastructure.</li>
+</ul>
+<h3>Product / Engineering</h3>
+<p>Owns:</p>
+<ul>
+<li>fixed-battery charging;</li>
+<li>interoperability.</li>
+</ul>
+<p>Exact individuals come in Tasks 9–12.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="29-suggested-opening-angle">
+        <summary><span class="chev"></span><h2>29. Suggested Opening Angle</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>VIDA already has one of the strongest public light-EV charging ecosystems in India through LECCS and Ather Grid, so Massive would not propose another parallel network. The opportunity we see is closer to the customer: community charging and parking-level installation for the new fixed-battery VX2 architecture, with Massive handling site acquisition, electrical work, charger operations and O&amp;M in selected cities such as Lucknow or NCR.</strong></p>
+</blockquote>
+<p>This shows:</p>
+<ul>
+<li>understanding of Ather;</li>
+<li>understanding of VIDA’s architecture;</li>
+<li>a specific new trigger;</li>
+<li>a complementary proposition.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="30-what-we-should-not-ask-for-initially">
+        <summary><span class="chev"></span><h2>30. What We Should Not Ask for Initially</h2></summary>
+        <div class="secbody prose"><p>Do not ask:</p>
+<blockquote>
+<p>“Can Massive replace Ather?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we build VIDA’s national charging network?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we put chargers at every dealership?”</p>
+</blockquote>
+<p>Do not ask:</p>
+<blockquote>
+<p>“Can we integrate all Massive sites immediately?”</p>
+</blockquote>
+<h3>Better first ask</h3>
+<blockquote>
+<p><strong>Can we test a small community + fixed-battery home-charging pilot in one city?</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="31-smallest-credible-pilot">
+        <summary><span class="chev"></span><h2>31. Smallest Credible Pilot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="geography">
+        <summary><span class="chev"></span><h2>Geography</h2></summary>
+        <div class="secbody prose"><p>Lucknow or Gurugram.</p>
+</div>
+      </details>
+      <details class="sec" id="scope">
+        <summary><span class="chev"></span><h2>Scope</h2></summary>
+        <div class="secbody prose"><ul>
+<li>2 community sites;</li>
+<li>10–25 fixed-battery customer installations;</li>
+<li>optional 1 dealer/service O&amp;M site.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="massive-provides">
+        <summary><span class="chev"></span><h2>Massive provides</h2></summary>
+        <div class="secbody prose"><ul>
+<li>site acquisition;</li>
+<li>electrical work;</li>
+<li>compatible charger;</li>
+<li>installation;</li>
+<li>CMS;</li>
+<li>O&M;</li>
+<li>reporting.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="vida-provides">
+        <summary><span class="chev"></span><h2>VIDA provides</h2></summary>
+        <div class="secbody prose"><ul>
+<li>technical specifications;</li>
+<li>customer referrals;</li>
+<li>ecosystem integration;</li>
+<li>dealer support.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="32-scale-path">
+        <summary><span class="chev"></span><h2>32. Scale Path</h2></summary>
+        <div class="secbody prose"><p>If pilot succeeds:</p>
+<ol>
+<li>One city pilot.</li>
+<li>Expand community sites within city.</li>
+<li>Expand home-install programme.</li>
+<li>Add dealer/service O&amp;M.</li>
+<li>Replicate across NCR/UP.</li>
+<li>Become approved regional infrastructure partner.</li>
+<li>Expand to other VIDA markets.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="33-massive-partnership-hypothesis-score">
+        <summary><span class="chev"></span><h2>33. Massive Partnership Hypothesis Score</h2></summary>
+        <div class="secbody prose"><h3>Problem relevance</h3>
+<p><strong>High</strong></p>
+<h3>Timing</h3>
+<p><strong>Very High</strong></p>
+<h3>Massive capability fit</h3>
+<p><strong>Very High</strong></p>
+<h3>Geographic fit</h3>
+<p><strong>Very High</strong></p>
+<h3>Revenue potential</h3>
+<p><strong>Medium–High</strong></p>
+<h3>Repeatability</h3>
+<p><strong>High</strong></p>
+<h3>Decision-maker clarity</h3>
+<p><strong>Medium–High</strong></p>
+<h3>Technical certainty</h3>
+<p><strong>Medium</strong>
+(LECCS compatibility still must be proven)</p>
+<h3>Procurement certainty</h3>
+<p><strong>Low–Medium</strong></p>
+<h3>Competitive/incumbent risk</h3>
+<p><strong>High</strong>
+because Ather and other vendors are deeply embedded.</p>
+<h3>Overall</h3>
+<p><strong>Strong but constrained hypothesis — best if positioned as complementary physical execution</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="34-final-partnership-hypothesis">
+        <summary><span class="chev"></span><h2>34. Final Partnership Hypothesis</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p><strong>Massive should approach Hero VIDA as a complementary physical charging-expansion partner rather than a replacement public-network provider. The strongest initial proposition is a city pilot combining community charging and fixed-battery home/parking installation, supported by selective dealer/service O&amp;M. This directly addresses use cases that Ather Grid does not necessarily solve at the property or parking level, while remaining within the same LECCS ecosystem. Lucknow and Delhi-NCR are the strongest pilot geographies because VIDA already has meaningful dealer/customer presence and Massive has local execution capability. If Massive can prove VIDA-compatible Type 7 interoperability, strong site economics and fast installation/O&amp;M, the model could scale as an approved regional physical-infrastructure layer around VIDA’s existing charging network.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="35-task-8-status">
+        <summary><span class="chev"></span><h2>35. Task 8 Status</h2></summary>
+        <div class="secbody prose"><p><strong>VIDA partnership hypothesis created: YES</strong></p>
+<p>Before finalising it as assignment-ready:</p>
+<ol>
+<li>verify Massive Type 7 / LECCS compatibility;</li>
+<li>identify current community-charging vendor(s);</li>
+<li>identify fixed-battery home-installation process;</li>
+<li>identify current dealer/O&amp;M providers;</li>
+<li>quantify fixed-battery customer installation need;</li>
+<li>validate one Lucknow/NCR pilot geography.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="36-sequence">
+        <summary><span class="chev"></span><h2>36. Sequence</h2></summary>
+        <div class="secbody prose"><p>Task 8 partnership hypotheses:</p>
+<ol>
+<li>TVS — complete</li>
+<li>River — complete</li>
+<li><strong>VIDA — complete</strong></li>
+<li>Kia</li>
+<li>BMW</li>
+</ol>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

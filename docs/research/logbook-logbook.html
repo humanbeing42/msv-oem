@@ -1,0 +1,2146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Logbook — Massive — OEM Partnership Assignment</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">Project Logbook - Massive Charging OEM Partnership Assignment</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html" class="on">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Logbook · Research appendix</p>
+        <h1>Project Logbook - Massive Charging OEM Partnership Assignment</h1>
+        <p class="src">Shaurya_Logbook_Massive_OEM_Assignment_Process.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">46 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Author:</strong> Kumar Shaurya Singh<br><strong>Project:</strong> Massive Charging - OEM Partnership Prioritisation Mock Assignment<br><strong>Working period:</strong> 13-16 August 2026<br><strong>Status:</strong> Research and first-draft strategy complete; final factual audit and editorial packaging remain<br><strong>Final working priority:</strong> <strong>TVS -&gt; Kia -&gt; VIDA -&gt; River -&gt; BMW</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-purpose-of-this-logbook">
+        <summary><span class="chev"></span><h2>1. Purpose of This Logbook</h2></summary>
+        <div class="secbody prose"><p>This logbook records the complete process I followed after receiving the Massive Charging OEM partnership mock assignment.</p>
+<p>It explains:</p>
+<ul>
+<li>what I did from the first reading of the assignment to the current draft;</li>
+<li>how I broke the problem down;</li>
+<li>how I learned the EV and charging industry sufficiently to make commercial judgments;</li>
+<li>how I researched Massive and the five OEMs;</li>
+<li>how my thinking changed as new facts and better ideas emerged;</li>
+<li>how I selected the partnership proposition and contacts for each OEM;</li>
+<li>what documents, matrices and research files I created;</li>
+<li>how I used AI as a research, learning, analysis, drafting and production tool;</li>
+<li>what decisions remained human and judgment-led;</li>
+<li>what still needs to be completed before submission.</li>
+</ul>
+<p>This is not only a record of the answer. It is a record of <strong>how the answer was built</strong>.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-the-assignment-i-received">
+        <summary><span class="chev"></span><h2>2. The Assignment I Received</h2></summary>
+        <div class="secbody prose"><p>The assignment asked me to assess five OEMs:</p>
+<ol>
+<li>TVS Motor Company</li>
+<li>River Mobility</li>
+<li>Kia India</li>
+<li>BMW India</li>
+<li>Hero VIDA</li>
+</ol>
+<p>For each OEM, I had to provide:</p>
+<ul>
+<li>a 3-4 line explanation of strategic fit;</li>
+<li>two real and reachable people, ranked;</li>
+<li>each person&#39;s current designation;</li>
+<li>why that person should be contacted;</li>
+<li>the angle Massive should use to open the conversation;</li>
+<li>a clear overall priority across all five OEMs.</li>
+</ul>
+<p>The brief explicitly warned that generic observations and website job titles would not be enough. The evaluator would notice whether the contacts were real, current and relevant. The assignment also stated that there was no single correct ranking; the quality of reasoning mattered more than the conclusion.</p>
+<p>That changed the nature of the exercise. It was not a simple research task. It was a test of:</p>
+<ul>
+<li>commercial judgment;</li>
+<li>problem definition;</li>
+<li>partnership design;</li>
+<li>contact mapping;</li>
+<li>prioritisation;</li>
+<li>clarity of communication.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-my-governing-principles">
+        <summary><span class="chev"></span><h2>3. My Governing Principles</h2></summary>
+        <div class="secbody prose"><p>Before beginning the research, I established several working principles.</p>
+<h3>3.1 Work as an outsider</h3>
+<p>I treated myself as a potential candidate who did <strong>not</strong> have privileged access to Massive&#39;s internal Source of Truth.</p>
+<p>Internal knowledge could help me understand the business and challenge public inconsistencies, but the final candidate response had to be defensible from public information or clearly labelled inference.</p>
+<p>This distinction became central to the whole process.</p>
+<h3>3.2 Understand Massive before judging OEM fit</h3>
+<p>I could not decide which OEM was suitable without first understanding:</p>
+<ul>
+<li>what Massive actually does;</li>
+<li>what products and services it can credibly offer;</li>
+<li>where it operates;</li>
+<li>what customer categories it serves;</li>
+<li>what operational proof it has;</li>
+<li>what parts of the EV charging stack it owns.</li>
+</ul>
+<h3>3.3 Diagnose the problem before proposing the solution</h3>
+<p>I avoided starting with:</p>
+<blockquote>
+<p>Massive has chargers; which OEM can buy them?</p>
+</blockquote>
+<p>Instead, I tried to ask:</p>
+<blockquote>
+<p>What is each OEM trying to achieve, what charging or infrastructure constraint may arise from that strategy, and which part of Massive&#39;s stack naturally addresses it?</p>
+</blockquote>
+<h3>3.4 Research one OEM at a time</h3>
+<p>I repeatedly chose depth over shallow simultaneous comparison.</p>
+<p>The sequence was:</p>
+<blockquote>
+<p>Research one OEM -&gt; identify its actual gap -&gt; design the partnership -&gt; map ownership -&gt; validate contacts -&gt; then move to the next OEM.</p>
+</blockquote>
+<h3>3.5 Separate evidence, inference and unknowns</h3>
+<p>For each company, I distinguished:</p>
+<ul>
+<li>verified public evidence;</li>
+<li>strong inference;</li>
+<li>assumptions requiring validation;</li>
+<li>information that could not be learned reliably from public sources.</li>
+</ul>
+<h3>3.6 Keep an artifact trail</h3>
+<p>I converted major stages into Markdown files, ZIP research bundles and a scoring workbook.</p>
+<p>This allowed the work to become auditable, reusable and editable rather than remaining scattered across chat messages.</p>
+<h3>3.7 Challenge weak outputs instead of accepting them</h3>
+<p>I did not accept the first draft simply because it was complete.</p>
+<p>When a pitch felt generic, technically mismatched or lacking imagination, I stopped and reframed it. This happened most clearly with:</p>
+<ul>
+<li>the TVS pitch;</li>
+<li>River and VIDA Community Charging;</li>
+<li>Kia&#39;s role as a CPO partner under K-Charge;</li>
+<li>BMW&#39;s shift from generic charging to premium lifestyle/destination execution;</li>
+<li>the final contact rankings.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-the-master-task-architecture">
+        <summary><span class="chev"></span><h2>4. The Master Task Architecture</h2></summary>
+        <div class="secbody prose"><p>I converted the assignment into a staged workflow.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Task</th>
+<th>Purpose</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>1</strong></td>
+<td>Understand the assignment and outputs</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>2</strong></td>
+<td>Research Massive publicly as an outsider</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>3</strong></td>
+<td>Build the “What Massive Does” capability sheet</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>4</strong></td>
+<td>Identify information gaps and request missing data</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>4.5</strong></td>
+<td>Build a quick EV-industry crash course</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>5</strong></td>
+<td>Create one research file for each OEM</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>6</strong></td>
+<td>Research each OEM&#39;s EV strategy in depth</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>7</strong></td>
+<td>Diagnose the real charging/infrastructure gap</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>8</strong></td>
+<td>Convert each gap into a Massive partnership hypothesis</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>9</strong></td>
+<td>Map which functions and people own the problem</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>10</strong></td>
+<td>Build a 4-6 person longlist per OEM</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>11</strong></td>
+<td>Validate roles, relevance and reachability</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>12</strong></td>
+<td>Select the final two people per OEM</td>
+<td>Complete, later refined</td>
+</tr>
+<tr>
+<td><strong>13</strong></td>
+<td>Develop a tailored opening angle for each contact</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>14</strong></td>
+<td>Draft the strategic-fit response</td>
+<td>Complete, later expanded</td>
+</tr>
+<tr>
+<td><strong>15</strong></td>
+<td>Build the scoring framework</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>16</strong></td>
+<td>Score and rank all five OEMs</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>17</strong></td>
+<td>Take a clear overall priority position</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>18</strong></td>
+<td>Detailed final fact-check</td>
+<td>Deliberately postponed</td>
+</tr>
+<tr>
+<td><strong>19</strong></td>
+<td>Assemble the first complete submission</td>
+<td>Complete</td>
+</tr>
+<tr>
+<td><strong>20</strong></td>
+<td>Hiring-manager quality review and final polish</td>
+<td>Pending</td>
+</tr>
+</tbody></table></div>
+<p>This task architecture became the backbone of the entire project.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-chronological-process-log">
+        <summary><span class="chev"></span><h2>5. Chronological Process Log</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="phase-1-decomposing-the-assignment">
+        <summary><span class="chev"></span><h2>Phase 1 - Decomposing the Assignment</h2></summary>
+        <div class="secbody prose"><h3>What I did</h3>
+<p>I first converted the email brief into a simple actionable task chart.</p>
+<p>The initial insight was that the final writing should come <strong>after</strong> acquiring the right information. The work therefore had to begin with:</p>
+<ul>
+<li>understanding Massive;</li>
+<li>understanding the EV industry;</li>
+<li>researching each OEM;</li>
+<li>identifying relevant people;</li>
+<li>comparing opportunities.</li>
+</ul>
+<h3>Why this mattered</h3>
+<p>Without the task chart, it would have been easy to jump directly into writing five shallow company paragraphs and collecting senior names from LinkedIn.</p>
+<p>Instead, the assignment became a structured research and decision-making project.</p>
+<h3>How I used AI</h3>
+<p>I asked AI to:</p>
+<ul>
+<li>break the assignment into simple bullets and sub-bullets;</li>
+<li>identify what could be found publicly;</li>
+<li>identify what would need to be requested from the team;</li>
+<li>turn the final deliverables into a sequence of executable tasks.</li>
+</ul>
+<p>I used AI here as a <strong>project architect</strong>, not as the final answer writer.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-2-understanding-massive-as-an-outsider">
+        <summary><span class="chev"></span><h2>Phase 2 - Understanding Massive as an Outsider</h2></summary>
+        <div class="secbody prose"><h3>What I researched</h3>
+<p>I initiated a public research exercise covering:</p>
+<ul>
+<li>Massive Charging&#39;s website;</li>
+<li>Massive Mobility&#39;s website and company profile;</li>
+<li>company LinkedIn pages;</li>
+<li>founders and team profiles;</li>
+<li>press releases and news coverage;</li>
+<li>earlier partnerships;</li>
+<li>charger deployments and operating projects;</li>
+<li>products and services;</li>
+<li>geography;</li>
+<li>publicly named customers and partners.</li>
+</ul>
+<h3>The key question</h3>
+<blockquote>
+<p>If I knew nothing internally, what would I believe Massive actually was?</p>
+</blockquote>
+<h3>What emerged</h3>
+<p>The public story suggested that Massive was not only a charger manufacturer. It appeared to operate across:</p>
+<ul>
+<li>AC and DC charging hardware;</li>
+<li>2W/3W charging;</li>
+<li>home charging;</li>
+<li>fleet/depot charging;</li>
+<li>public charging and CPO operations;</li>
+<li>CMS and remote operations;</li>
+<li>Gridwatch/load management;</li>
+<li>payments;</li>
+<li>roaming;</li>
+<li>property charging;</li>
+<li>OEM/white-label solutions.</li>
+</ul>
+<h3>The problem I discovered</h3>
+<p>The public information did not always make Massive&#39;s real operating capability visible.</p>
+<p>For example, I personally knew of meaningful 24/7 charging operations and substantial activity in Lucknow, but the public research did not surface that reality clearly.</p>
+<p>This led to an important secondary project:</p>
+<blockquote>
+<p>The assignment was not only revealing which OEM Massive should pursue. It was also revealing how difficult it was for an intelligent outsider to understand Massive accurately.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-3-public-information-audit">
+        <summary><span class="chev"></span><h2>Phase 3 - Public Information Audit</h2></summary>
+        <div class="secbody prose"><h3>What I created</h3>
+<p>I wrote:</p>
+<ul>
+<li><code>Shaurya_Reflection_Public_Info_Audit.md</code></li>
+<li><code>Shaurya_Business_Visibility_Ideas_and_Developments.md</code></li>
+</ul>
+<h3>What the audit did</h3>
+<p>The audit compared three layers:</p>
+<ol>
+<li>Publicly available information</li>
+<li>Internal working information / Source of Truth</li>
+<li>Verified operating fact that should ultimately be confirmed by a current owner or data source</li>
+</ol>
+<h3>Major red flags identified</h3>
+<h4>Network counting</h4>
+<p>Public materials could mix:</p>
+<ul>
+<li>owned chargers;</li>
+<li>operated chargers;</li>
+<li>installed chargers;</li>
+<li>CMS-managed chargers;</li>
+<li>partner chargers;</li>
+<li>roaming-accessible chargers.</li>
+</ul>
+<p>I concluded that these are all legitimate metrics, but they are <strong>not interchangeable</strong>.</p>
+<h4>Geography</h4>
+<p>Public claims appeared to mix:</p>
+<ul>
+<li>direct operating cities;</li>
+<li>installation/service cities;</li>
+<li>software-managed cities;</li>
+<li>roaming-accessible cities.</li>
+</ul>
+<h4>Partnerships</h4>
+<p>Historical announcements such as Hero Electric and Altigreen were useful proof of OEM engagement, but announced rollout targets should not automatically be presented as completed deployments.</p>
+<h4>Brand architecture</h4>
+<p>Massive Mobility, Massive Charging and legacy platform names could confuse an outsider unless their relationship was explained clearly.</p>
+<h3>Strategy that emerged</h3>
+<p>I recommended a dated and classified public metrics system:</p>
+<ul>
+<li>directly owned/operated;</li>
+<li>installed;</li>
+<li>CMS-managed;</li>
+<li>roaming-accessible;</li>
+<li>operating cities;</li>
+<li>service/install cities.</li>
+</ul>
+<h3>How I used AI</h3>
+<p>AI helped me:</p>
+<ul>
+<li>structure the audit;</li>
+<li>create red/amber/green flags;</li>
+<li>translate observations into business-visibility tasks;</li>
+<li>turn personal knowledge and public inconsistency into a professional internal note.</li>
+</ul>
+<p>I remained responsible for the central judgment: <strong>the public story was understating or confusing the operating reality</strong>.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-4-building-the-what-massive-does-sheet">
+        <summary><span class="chev"></span><h2>Phase 4 - Building the “What Massive Does” Sheet</h2></summary>
+        <div class="secbody prose"><h3>What I mapped</h3>
+<p>I organised Massive into five categories.</p>
+<h4>Products</h4>
+<ul>
+<li>AC chargers</li>
+<li>DC chargers</li>
+<li>2W/3W chargers</li>
+<li>specialised light-EV hardware</li>
+</ul>
+<h4>Services</h4>
+<ul>
+<li>installation;</li>
+<li>CPO operations;</li>
+<li>maintenance;</li>
+<li>site development;</li>
+<li>fleet charging;</li>
+<li>home charging;</li>
+<li>dealer charging;</li>
+<li>managed charging.</li>
+</ul>
+<h4>Technology</h4>
+<ul>
+<li>CMS;</li>
+<li>consumer app;</li>
+<li>payments;</li>
+<li>OCPP;</li>
+<li>OCPI;</li>
+<li>APIs;</li>
+<li>roaming;</li>
+<li>load management.</li>
+</ul>
+<h4>Market presence</h4>
+<ul>
+<li>cities;</li>
+<li>stations;</li>
+<li>chargers;</li>
+<li>partner networks;</li>
+<li>customers.</li>
+</ul>
+<h4>Partnerships</h4>
+<ul>
+<li>OEMs;</li>
+<li>fleets;</li>
+<li>payment companies;</li>
+<li>CPOs;</li>
+<li>real-estate/site partners.</li>
+</ul>
+<h3>What changed in my understanding</h3>
+<p>I began to see Massive as an <strong>integrated infrastructure stack</strong>, not a single product company.</p>
+<p>The most useful description became:</p>
+<blockquote>
+<p>Massive is the infrastructure layer between the electricity grid and electric mobility.</p>
+</blockquote>
+<p>Later, this was developed into two documents:</p>
+<ul>
+<li><code>What_Is_Massive_And_What_Is_It_Doing.md</code></li>
+<li><code>Massive_Charging_Corporate_Profile_Publishable.md</code></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-5-identifying-missing-information-and-requesting-it">
+        <summary><span class="chev"></span><h2>Phase 5 - Identifying Missing Information and Requesting It</h2></summary>
+        <div class="secbody prose"><h3>What I did</h3>
+<p>I created a separate “Information gaps about Massive” list.</p>
+<p>Questions included:</p>
+<ul>
+<li>Which OEM partnership types is Massive actively seeking?</li>
+<li>Which services does Massive most want to sell?</li>
+<li>Which geographies can Massive currently serve?</li>
+<li>Which charger capacities and vehicle categories are commercially active?</li>
+<li>Does Massive provide home charging?</li>
+<li>Can it deploy at dealerships?</li>
+<li>Can it white-label software or hardware?</li>
+<li>Can it integrate into an OEM app?</li>
+<li>Does it provide O&amp;M nationally or regionally?</li>
+<li>Does it use revenue-share/CPO models?</li>
+<li>What public case studies can a candidate legitimately cite?</li>
+<li>Does Massive already work with automotive OEMs?</li>
+</ul>
+<p>I then drafted a compact email to the team asking for the missing facts, with every request linked to its purpose.</p>
+<h3>Why this mattered</h3>
+<p>This prevented the research from pretending that every important fact was publicly discoverable.</p>
+<p>It also separated:</p>
+<blockquote>
+<p>lack of evidence</p>
+</blockquote>
+<p>from:</p>
+<blockquote>
+<p>evidence of absence.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-6-ev-industry-crash-course">
+        <summary><span class="chev"></span><h2>Phase 6 - EV Industry Crash Course</h2></summary>
+        <div class="secbody prose"><h3>Why I paused the assignment</h3>
+<p>Before conducting OEM research, I recognised that I needed enough first-principles understanding of EVs and charging to avoid making weak or technically incorrect recommendations.</p>
+<p>I inserted a new stage between Tasks 4 and 5:</p>
+<blockquote>
+<p><strong>Task 4.5 - EV Industry Crash Course</strong></p>
+</blockquote>
+<h3>My learning architecture</h3>
+<p>I formalised a quick-learning method:</p>
+<blockquote>
+<p><strong>Syllabus → Glossary → Dictionary → Execution → Architecture → Integration</strong></p>
+</blockquote>
+<p>The goal was not academic mastery. It was to acquire enough structured understanding to conduct deep industry research and make commercial judgments.</p>
+<h3>Topics covered</h3>
+<p>The learning sequence included:</p>
+<ul>
+<li>electricity, energy, power, kW and kWh;</li>
+<li>battery, motor, BMS, VCU and power electronics;</li>
+<li>EV segments and use cases;</li>
+<li>2W, 3W, passenger vehicles, commercial vehicles and fleets;</li>
+<li>battery chemistry and degradation;</li>
+<li>AC and DC charging;</li>
+<li>home, public, destination, highway and fleet charging;</li>
+<li>Type 2, CCS2, Type 6, Type 7 and LECCS;</li>
+<li>site and electrical infrastructure;</li>
+<li>CPO models;</li>
+<li>charging economics and utilisation;</li>
+<li>CMS, payments and analytics;</li>
+<li>OCPP, OCPI, APIs and roaming.</li>
+</ul>
+<p>The consolidated glossary became <code>Concepts.md</code>.</p>
+<h3>How I used AI</h3>
+<p>I used AI as a <strong>structured tutor</strong>.</p>
+<p>Instead of asking broad questions such as “teach me EVs,” I asked it to:</p>
+<ol>
+<li>map the whole territory;</li>
+<li>split it into levels;</li>
+<li>provide the glossary for each level;</li>
+<li>define every term in dictionary language;</li>
+<li>later connect the terms to execution and architecture.</li>
+</ol>
+<p>This gave me a reusable learning system rather than a one-off explanation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-7-creating-the-oem-research-architecture">
+        <summary><span class="chev"></span><h2>Phase 7 - Creating the OEM Research Architecture</h2></summary>
+        <div class="secbody prose"><h3>What I created</h3>
+<p>I created one research file for each OEM and later populated all five.</p>
+<p>The bundled files were saved in:</p>
+<ul>
+<li><code>OEM_Research_Files.zip</code></li>
+<li><code>OEM_Research_Files_Populated_2026-08-15.zip</code></li>
+</ul>
+<p>Each research file covered:</p>
+<ul>
+<li>EV products;</li>
+<li>recent launches;</li>
+<li>announced vehicles;</li>
+<li>sales and market performance;</li>
+<li>distribution and dealerships;</li>
+<li>EV-specific network;</li>
+<li>service network;</li>
+<li>charging strategy;</li>
+<li>home charging;</li>
+<li>dealer charging;</li>
+<li>public charging;</li>
+<li>charging partners;</li>
+<li>standards;</li>
+<li>recent partnerships;</li>
+<li>factories, leadership, funding and expansion;</li>
+<li>geography and practical Massive leverage points.</li>
+</ul>
+<h3>Research strategy</h3>
+<p>I deliberately researched the OEMs <strong>one by one</strong> to avoid producing five generic profiles.</p>
+<p>The objective was to understand:</p>
+<blockquote>
+<p>What is this OEM actually trying to do now?</p>
+</blockquote>
+<p>not merely:</p>
+<blockquote>
+<p>Does this OEM sell EVs?</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-8-deep-oem-research">
+        <summary><span class="chev"></span><h2>Phase 8 - Deep OEM Research</h2></summary>
+        <div class="secbody prose"><h3>TVS</h3>
+<p>I identified two different EV stories:</p>
+<ul>
+<li>a mature consumer scooter ecosystem around iQube;</li>
+<li>a rapidly developing electric commercial-mobility business around King passenger and cargo 3Ws.</li>
+</ul>
+<p>This distinction later became decisive.</p>
+<h3>River</h3>
+<p>I identified River as:</p>
+<ul>
+<li>a young, design-led EV company;</li>
+<li>home-charging oriented;</li>
+<li>rapidly expanding its store/service network;</li>
+<li>likely more open to new partnerships than a mature OEM.</li>
+</ul>
+<h3>VIDA</h3>
+<p>I identified:</p>
+<ul>
+<li>a substantial existing public charging ecosystem;</li>
+<li>Ather/LECCS as a strategic backbone;</li>
+<li>removable and fixed-battery charging journeys;</li>
+<li>a potential role for Community Charging and home/parking execution.</li>
+</ul>
+<h3>Kia</h3>
+<p>I identified:</p>
+<ul>
+<li>K-Charge as an existing customer-facing charging layer;</li>
+<li>external CPOs and installers already embedded in the model;</li>
+<li>a clear supplier category for Massive;</li>
+<li>home charging, dealer charging and integration opportunities.</li>
+</ul>
+<h3>BMW</h3>
+<p>I identified:</p>
+<ul>
+<li>a mature premium charging ecosystem;</li>
+<li>home Wallbox installation;</li>
+<li>public and destination charging;</li>
+<li>a high-power corridor;</li>
+<li>limited whitespace for a generic charging proposition.</li>
+</ul>
+<p>The BMW opportunity would have to be selective and premium.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-9-charging-gap-diagnosis">
+        <summary><span class="chev"></span><h2>Phase 9 - Charging-Gap Diagnosis</h2></summary>
+        <div class="secbody prose"><p>I then stopped treating “charging gap” as a single concept.</p>
+<p>Each OEM received a separate diagnosis.</p>
+<h3>TVS</h3>
+<h4>Final diagnosis</h4>
+<blockquote>
+<p>Commercial electric 3W fleet/depot charging, charger uptime, shared city charging and regional operations.</p>
+</blockquote>
+<h4>Key insight</h4>
+<p>TVS did not primarily need another iQube public charging proposition. Its strongest Massive opportunity was the operating infrastructure behind passenger and cargo 3W scale.</p>
+<h3>River</h3>
+<h4>Initial diagnosis</h4>
+<ul>
+<li>store/service electrical readiness;</li>
+<li>home-charging support;</li>
+<li>expansion consistency.</li>
+</ul>
+<h4>Later refinement</h4>
+<p>Community Charging became the stronger customer proposition, with dealer and home charging as supporting layers.</p>
+<h3>VIDA</h3>
+<h4>Initial diagnosis</h4>
+<ul>
+<li>community charging;</li>
+<li>fixed-battery home/parking installation;</li>
+<li>dealer charging and O&amp;M.</li>
+</ul>
+<h4>Final refinement</h4>
+<p>Massive should build the <strong>dwell-time layer</strong> around VIDA&#39;s existing fast-charging ecosystem:</p>
+<blockquote>
+<p>Home → Community → Fast Charging</p>
+</blockquote>
+<h3>Kia</h3>
+<h4>Diagnosis</h4>
+<p>Kia had already solved the digital charging layer.</p>
+<p>The opportunity was:</p>
+<ul>
+<li>CPO participation;</li>
+<li>network expansion;</li>
+<li>home AC charging;</li>
+<li>dealer DC charging;</li>
+<li>O&M;</li>
+<li>API/CMS integration beneath K-Charge.</li>
+</ul>
+<h3>BMW</h3>
+<h4>Diagnosis</h4>
+<p>BMW did not have a meaningful general charging shortage.</p>
+<p>The opportunity was:</p>
+<ul>
+<li>premium destination/lifestyle charging;</li>
+<li>difficult home installations;</li>
+<li>Retail.NEXT charging;</li>
+<li>regional O&M;</li>
+<li>premium SLA;</li>
+<li>white-label/invisible infrastructure.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-10-partnership-hypotheses">
+        <summary><span class="chev"></span><h2>Phase 10 - Partnership Hypotheses</h2></summary>
+        <div class="secbody prose"><p>For every OEM, I converted the diagnosed gap into a concrete partnership hypothesis.</p>
+<p>Each hypothesis covered:</p>
+<ul>
+<li>problem statement;</li>
+<li>Massive role;</li>
+<li>first pilot;</li>
+<li>geography;</li>
+<li>success metrics;</li>
+<li>possible commercial models;</li>
+<li>who pays;</li>
+<li>why the OEM should care;</li>
+<li>why Massive should care;</li>
+<li>technical and procurement risks;</li>
+<li>evidence vs assumption;</li>
+<li>scale path.</li>
+</ul>
+<p>The files created were:</p>
+<ul>
+<li><code>TVS_Motor_Company_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>River_Mobility_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>Hero_VIDA_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>Kia_India_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>BMW_India_Massive_Partnership_Hypothesis.md</code></li>
+</ul>
+<h3>What this stage changed</h3>
+<p>The assignment stopped being:</p>
+<blockquote>
+<p>Which OEM likes EV charging?</p>
+</blockquote>
+<p>and became:</p>
+<blockquote>
+<p>What specific partnership should Massive propose, to which function, through what pilot, and with what measurable outcome?</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-11-problem-ownership-maps">
+        <summary><span class="chev"></span><h2>Phase 11 - Problem Ownership Maps</h2></summary>
+        <div class="secbody prose"><p>For each OEM, I mapped the internal decision chain.</p>
+<p>The goal was to identify:</p>
+<ul>
+<li>the business owner;</li>
+<li>the technical gatekeeper;</li>
+<li>the operating owner;</li>
+<li>the customer/network owner;</li>
+<li>the procurement owner;</li>
+<li>the senior sponsor.</li>
+</ul>
+<p>Files created:</p>
+<ul>
+<li><code>TVS_Motor_Company_Problem_Ownership_Map.md</code></li>
+<li><code>River_Mobility_Problem_Ownership_Map.md</code></li>
+<li><code>Hero_VIDA_Problem_Ownership_Map.md</code></li>
+<li><code>Kia_India_Problem_Ownership_Map.md</code></li>
+<li><code>BMW_India_Problem_Ownership_Map.md</code></li>
+</ul>
+<h3>Major insight</h3>
+<p>The right doorway differed by OEM.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>OEM</th>
+<th>Correct organisational doorway</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TVS</strong></td>
+<td>Commercial Mobility</td>
+</tr>
+<tr>
+<td><strong>River</strong></td>
+<td>Customer Experience + Dealer Development</td>
+</tr>
+<tr>
+<td><strong>VIDA</strong></td>
+<td>Emerging Mobility + Charging Infrastructure</td>
+</tr>
+<tr>
+<td><strong>Kia</strong></td>
+<td>Charging Partnership + EV Ecosystem Integration</td>
+</tr>
+<tr>
+<td><strong>BMW</strong></td>
+<td>Strategy + Network Development</td>
+</tr>
+</tbody></table></div>
+<p>This prevented me from defaulting to CEOs or generic “Head of EV” titles.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-12-contact-longlists-validation-and-final-selection">
+        <summary><span class="chev"></span><h2>Phase 12 - Contact Longlists, Validation and Final Selection</h2></summary>
+        <div class="secbody prose"><h3>What I did</h3>
+<p>For each OEM, I:</p>
+<ol>
+<li>built a 4-6 person longlist;</li>
+<li>checked current role and company;</li>
+<li>assessed actual problem ownership;</li>
+<li>assessed pilot authority;</li>
+<li>considered reachability;</li>
+<li>removed outdated or mismatched contacts;</li>
+<li>selected a Primary and Alternate.</li>
+</ol>
+<p>This created three files per OEM:</p>
+<ul>
+<li>Contact Longlist - Task 10</li>
+<li>Contact Validation - Task 11</li>
+<li>Final Two Contacts - Task 12</li>
+</ul>
+<h3>Contact decisions evolved with the pitches</h3>
+<p>The final working list became:</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>OEM</th>
+<th>Primary</th>
+<th>Alternate</th>
+<th>Additional strategic lead</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TVS</strong></td>
+<td>Rajat Gupta</td>
+<td>Nivedita Ganesh</td>
+<td>Chaitanya / Deepak / Sharad</td>
+</tr>
+<tr>
+<td><strong>VIDA</strong></td>
+<td>Kausalya Nandakumar</td>
+<td>Ajay Kumar Soni</td>
+<td>Ashutosh Dugal</td>
+</tr>
+<tr>
+<td><strong>River</strong></td>
+<td>Roshan Harith</td>
+<td>Binoy Vijayan</td>
+<td>Sudhir Eswaran Maharabooshanam</td>
+</tr>
+<tr>
+<td><strong>Kia</strong></td>
+<td>Atul Sood</td>
+<td>Manish Sharma</td>
+<td>Bhimsen / Jitendra / Joonsu</td>
+</tr>
+<tr>
+<td><strong>BMW</strong></td>
+<td>Shashank Shekhar</td>
+<td>David Kim</td>
+<td>Ulrich / Vimal / Arvind</td>
+</tr>
+</tbody></table></div>
+<h3>Important corrections</h3>
+<ul>
+<li>Outdated TVS contacts were removed.</li>
+<li>River&#39;s Rituraj Singh was removed after evidence showed he had moved.</li>
+<li>River&#39;s final order changed from Binoy first to Roshan first after the Community Charging proposition became customer-experience led.</li>
+<li>VIDA&#39;s alternate changed from Ashutosh Dugal to Ajay Kumar Soni when the final proposition emphasised CPO/CMS/O&amp;M operations.</li>
+<li>Kia&#39;s alternate changed from Bhimsen Gulabani to Manish Sharma after the proposition was reframed around K-Charge/API integration.</li>
+<li>BMW&#39;s primary changed from David Kim to Shashank Shekhar after the proposition became strategic, premium and cross-functional.</li>
+<li>Sudhir Eswaran Maharabooshanam was retained as an interesting River-related sourcing/procurement lead because of his cross-OEM background, while his exact current employer was explicitly flagged for verification.</li>
+</ul>
+<h3>What this demonstrates</h3>
+<p>I did not treat the contact list as independent from the pitch.</p>
+<p>When the proposition changed, the people changed.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-13-contact-specific-opening-angles">
+        <summary><span class="chev"></span><h2>Phase 13 - Contact-Specific Opening Angles</h2></summary>
+        <div class="secbody prose"><p>I created <code>Task13_OEM_Contact_Opening_Angles.md</code>.</p>
+<p>The key principle was:</p>
+<blockquote>
+<p>The same Massive capability must be translated into a different business problem for each person.</p>
+</blockquote>
+<p>Examples:</p>
+<ul>
+<li>Rajat Gupta: commercial 3W economics and city operations</li>
+<li>Nivedita Ganesh: one real institutional fleet pilot</li>
+<li>Roshan Harith: charging convenience and customer experience</li>
+<li>Kausalya Nandakumar: complete charging ecosystem</li>
+<li>Ajay Kumar Soni: operational Community Charging and O&amp;M</li>
+<li>Atul Sood: CPO onboarding beneath K-Charge</li>
+<li>Manish Sharma: CMS/API/network integration</li>
+<li>Shashank Shekhar: premium strategic charging experience</li>
+<li>David Kim: destination and Retail.NEXT execution</li>
+</ul>
+<p>I explicitly rejected the generic opening:</p>
+<blockquote>
+<p>Massive is an EV charging company and would like to partner.</p>
+</blockquote>
+<p>The preferred structure became:</p>
+<blockquote>
+<p>OEM&#39;s current move → operational consequence → Massive fit → small pilot → measurable outcome.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-14-strategic-fit-writing">
+        <summary><span class="chev"></span><h2>Phase 14 - Strategic-Fit Writing</h2></summary>
+        <div class="secbody prose"><p>I first drafted compact 3-4 line strategic-fit paragraphs in <code>Task14_Strategic_Fit_Submission_Ready.md</code>.</p>
+<p>Later, I realised the final response needed more than compressed facts. It needed a visible partnership story.</p>
+<p>The format evolved into:</p>
+<ol>
+<li>Status table</li>
+<li>Opportunity</li>
+<li>Primary proposition</li>
+<li>Broader Massive offer</li>
+<li>Pitch from Massive&#39;s perspective</li>
+<li>Partnership benefits</li>
+<li>Core partnership story</li>
+</ol>
+<p>This created separate strategic-fit files for all five OEMs.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-15-the-major-pitch-reframes">
+        <summary><span class="chev"></span><h2>Phase 15 - The Major Pitch Reframes</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="tvs-from-charging-supplier-to-urban-energy-infrastructure-pa">
+        <summary><span class="chev"></span><h2>TVS - From “charging supplier” to “urban energy infrastructure partner”</h2></summary>
+        <div class="secbody prose"><p>The first TVS pitch was not good enough. It had lost the core story and imagination.</p>
+<p>I supplied the key conceptual units:</p>
+<ul>
+<li>Massive Charging;</li>
+<li>city operations;</li>
+<li>high-density traffic;</li>
+<li>3W passenger and cargo vehicles;</li>
+<li>98% uptime;</li>
+<li>sessions/day and kWh/session;</li>
+<li>remote operations;</li>
+<li>fleet app and fleet management;</li>
+<li>CPO experience;</li>
+<li>Noida City Centre as a 24/7 high-density hotspot;</li>
+<li>Lucknow operating experience;</li>
+<li>fleet, dealer network and city operations.</li>
+</ul>
+<p>The final story became:</p>
+<blockquote>
+<p><strong>TVS is building the electric 3W vehicle ecosystem. Massive can build the urban energy infrastructure around it.</strong></p>
+</blockquote>
+<p>The image was no longer “Massive installs chargers.”</p>
+<p>It became:</p>
+<blockquote>
+<p>A TVS King moves through depot, commercial district, dealer/service point and 24/7 city hub, while Massive operates the charging layer underneath the journey.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="river-and-vida-community-charging">
+        <summary><span class="chev"></span><h2>River and VIDA - Community Charging</h2></summary>
+        <div class="secbody prose"><p>I recognised that 2W charging could not be treated like 4W fast charging.</p>
+<p>For most private 2W users, home charging already solves the primary need.</p>
+<p>The stronger proposition was:</p>
+<blockquote>
+<p><strong>Turn dwell time into charging time.</strong></p>
+</blockquote>
+<p>Community Charging would place right-sized charging at:</p>
+<ul>
+<li>apartments;</li>
+<li>RWAs;</li>
+<li>offices;</li>
+<li>malls;</li>
+<li>cinemas;</li>
+<li>hotels;</li>
+<li>commercial parking;</li>
+<li>dealer/service locations.</li>
+</ul>
+<p>The customer would charge while already parked.</p>
+<p>The idea became:</p>
+<blockquote>
+<p><strong>Charge where life happens.</strong></p>
+</blockquote>
+<h3>Important correction</h3>
+<p>Community Charging was initially allowed to dominate too much.</p>
+<p>I then corrected the architecture:</p>
+<blockquote>
+<p><strong>Community Charging is the entry proposition. Massive&#39;s full charging stack is the partnership.</strong></p>
+</blockquote>
+<p>The broader stack included:</p>
+<ul>
+<li>charging products;</li>
+<li>home charging;</li>
+<li>dealer/service charging;</li>
+<li>network access;</li>
+<li>CPO operations;</li>
+<li>CMS;</li>
+<li>APIs;</li>
+<li>payments;</li>
+<li>white label;</li>
+<li>O&amp;M.</li>
+</ul>
+<h3>River final architecture</h3>
+<blockquote>
+<p>Home Charging → Dealer/Service Charging → Community Charging</p>
+</blockquote>
+<h3>VIDA final architecture</h3>
+<blockquote>
+<p>Home Charging → Community Charging → Existing Fast-Charging Network</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="kia-cpo-partner-under-k-charge">
+        <summary><span class="chev"></span><h2>Kia - CPO Partner Under K-Charge</h2></summary>
+        <div class="secbody prose"><p>The final Kia thesis became structurally clear:</p>
+<blockquote>
+<p><strong>Kia owns the digital charging experience. Massive can expand and operate the physical layer beneath it.</strong></p>
+</blockquote>
+<p>Massive&#39;s role could include:</p>
+<ul>
+<li>CPO participation;</li>
+<li>network expansion;</li>
+<li>home AC charging;</li>
+<li>dealer charging;</li>
+<li>regional O&M;</li>
+<li>premium community/destination charging;</li>
+<li>CMS/API integration;</li>
+<li>white-label infrastructure.</li>
+</ul>
+<p>This also changed the alternate contact from a customer-experience leader to Manish Sharma, whose mobility innovation and EV ecosystem remit better matched the integration thesis.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="bmw-premium-charging-delivered-invisibly">
+        <summary><span class="chev"></span><h2>BMW - Premium Charging, Delivered Invisibly</h2></summary>
+        <div class="secbody prose"><p>BMW was the hardest OEM because it already had a mature charging ecosystem.</p>
+<p>I stopped trying to manufacture a generic “charging gap.”</p>
+<p>The proposition became:</p>
+<ul>
+<li>premium destination/lifestyle charging;</li>
+<li>complex home/Wallbox execution;</li>
+<li>Retail.NEXT charging;</li>
+<li>regional O&M;</li>
+<li>premium SLA;</li>
+<li>white-label/invisible infrastructure.</li>
+</ul>
+<p>The final story became:</p>
+<blockquote>
+<p><strong>BMW already has the charging ecosystem. Massive can make selected parts of it denser, more local, more premium and operationally stronger.</strong></p>
+</blockquote>
+<p>And the core line became:</p>
+<blockquote>
+<p><strong>Premium Charging, Delivered Invisibly.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-16-scoring-and-prioritisation">
+        <summary><span class="chev"></span><h2>Phase 16 - Scoring and Prioritisation</h2></summary>
+        <div class="secbody prose"><p>I created <code>OEM_Strategic_Fit_Scoring_Matrix.xlsx</code>.</p>
+<p>The framework scored the OEMs across:</p>
+<ul>
+<li>Massive capability fit;</li>
+<li>why-now urgency;</li>
+<li>gap severity;</li>
+<li>pilot feasibility;</li>
+<li>scale/revenue potential;</li>
+<li>decision-maker access;</li>
+<li>competitive whitespace;</li>
+<li>strategic/reference value.</li>
+</ul>
+<h3>Initial analytical ranking</h3>
+<p>The first weighted matrix placed the companies approximately as:</p>
+<blockquote>
+<p>TVS → VIDA → River → Kia → BMW</p>
+</blockquote>
+<h3>Final judgment-led ranking</h3>
+<p>After pitch refinement and consideration of warmth, structural openness and partnership pathway, I changed the final priority to:</p>
+<blockquote>
+<p><strong>TVS → Kia → VIDA → River → BMW</strong></p>
+</blockquote>
+<h3>Why the ranking changed</h3>
+<p>Kia moved above VIDA and River because:</p>
+<ul>
+<li>K-Charge already uses external CPO partners;</li>
+<li>the supplier category exists;</li>
+<li>Massive can enter as a CPO/infrastructure partner;</li>
+<li>home, dealer, network and API opportunities are all visible.</li>
+</ul>
+<p>TVS remained the clear winner because it combined:</p>
+<ul>
+<li>best capability fit;</li>
+<li>strongest geography;</li>
+<li>3W operating relevance;</li>
+<li>fleet economics;</li>
+<li>high-revenue project potential;</li>
+<li>clear business owners;</li>
+<li>a natural NCR/UP pilot.</li>
+</ul>
+<p>BMW remained last because the opportunity was strategically attractive but comparatively cold and narrow.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="phase-17-first-submission-draft-and-final-parts">
+        <summary><span class="chev"></span><h2>Phase 17 - First Submission Draft and Final Parts</h2></summary>
+        <div class="secbody prose"><p>I assembled the first complete submission in:</p>
+<ul>
+<li><code>Massive_Charging_OEM_Assignment_First_Draft_Submission.md</code></li>
+</ul>
+<p>Then I created the final working components:</p>
+<h3>Part 1 - Strategic fit and partnership propositions</h3>
+<p>Separate files for:</p>
+<ul>
+<li>TVS</li>
+<li>River</li>
+<li>VIDA</li>
+<li>Kia</li>
+<li>BMW</li>
+</ul>
+<h3>Part 2 - Ranked contacts</h3>
+<p>The contact section evolved through several versions:</p>
+<ul>
+<li>ranked final draft;</li>
+<li>version with LinkedIn and official outreach routes;</li>
+<li>version with wider “Other Leads” and Sudhir highlighted.</li>
+</ul>
+<h3>Part 3 - Overall priority</h3>
+<p>The final structured priority was:</p>
+<ol>
+<li>TVS - aggressive reachout</li>
+<li>Kia - warm and structurally open</li>
+<li>VIDA - strategic entry into Hero ecosystem</li>
+<li>River - attractive early relationship</li>
+<li>BMW - selective, cold, low immediate priority</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-oem-strategy-evolution-one-page-view">
+        <summary><span class="chev"></span><h2>6. OEM Strategy Evolution - One-Page View</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>OEM</th>
+<th>Initial Interpretation</th>
+<th>Final Partnership Thesis</th>
+<th>Final Primary / Alternate</th>
+<th align="right">Priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>TVS</strong></td>
+<td>Broad EV OEM with strong iQube footprint</td>
+<td>Urban 3W fleet/city charging and operating layer for passenger/cargo King vehicles</td>
+<td>Rajat Gupta / Nivedita Ganesh</td>
+<td align="right"><strong>1</strong></td>
+</tr>
+<tr>
+<td><strong>Kia</strong></td>
+<td>Home/dealer physical execution beneath K-Charge</td>
+<td>CPO partner + network expansion + home/dealer charging + CMS/API integration</td>
+<td>Atul Sood / Manish Sharma</td>
+<td align="right"><strong>2</strong></td>
+</tr>
+<tr>
+<td><strong>VIDA</strong></td>
+<td>Fixed-battery home and community charging</td>
+<td>Home + Community + existing fast charging; full CPO/CMS/O&amp;M stack</td>
+<td>Kausalya Nandakumar / Ajay Kumar Soni</td>
+<td align="right"><strong>3</strong></td>
+</tr>
+<tr>
+<td><strong>River</strong></td>
+<td>Store/service rollout and home readiness</td>
+<td>Home + Dealer + Community Charging as a customer-experience proposition</td>
+<td>Roshan Harith / Binoy Vijayan</td>
+<td align="right"><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>BMW</strong></td>
+<td>Premium destination/home/dealer execution</td>
+<td>Premium Destination &amp; Lifestyle Charging + high-touch home execution + regional O&amp;M</td>
+<td>Shashank Shekhar / David Kim</td>
+<td align="right"><strong>5</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-major-decision-log">
+        <summary><span class="chev"></span><h2>7. Major Decision Log</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Decision Point</th>
+<th>Earlier Position</th>
+<th>Revised Position</th>
+<th>Why It Changed</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Massive identity</strong></td>
+<td>Charger/network company</td>
+<td>Integrated charging infrastructure + technology + operations platform</td>
+<td>Public research showed hardware, site, CMS, CPO, payments, roaming and OEM stack</td>
+</tr>
+<tr>
+<td><strong>TVS target</strong></td>
+<td>Broad EV/iQube opportunity</td>
+<td>Commercial 3W fleet/city operations</td>
+<td>iQube charging was already mature; King deployments created stronger operating need</td>
+</tr>
+<tr>
+<td><strong>TVS pitch</strong></td>
+<td>Depot charging and O&amp;M</td>
+<td>City-wide urban energy layer around TVS King</td>
+<td>Original pitch lacked imagination, proof and Massive&#39;s city-operations identity</td>
+</tr>
+<tr>
+<td><strong>River proposition</strong></td>
+<td>Dealer/site electrical rollout</td>
+<td>Customer-led Community Charging + dealer/home support</td>
+<td>The stronger idea was convenience during dwell time rather than infrastructure shortage</td>
+</tr>
+<tr>
+<td><strong>River contact order</strong></td>
+<td>Binoy first</td>
+<td>Roshan first</td>
+<td>Pitch became customer-experience led</td>
+</tr>
+<tr>
+<td><strong>VIDA proposition</strong></td>
+<td>Fixed-battery home charging</td>
+<td>Home + Community + existing fast charging</td>
+<td>Broader, more strategic and complementary to Ather</td>
+</tr>
+<tr>
+<td><strong>VIDA alternate</strong></td>
+<td>Ashutosh Dugal</td>
+<td>Ajay Kumar Soni</td>
+<td>Final pitch emphasised CPO/CMS/O&amp;M infrastructure operations</td>
+</tr>
+<tr>
+<td><strong>Kia proposition</strong></td>
+<td>Home/dealer physical fulfilment</td>
+<td>CPO partner beneath K-Charge + API integration</td>
+<td>Kia already had a structurally open external CPO ecosystem</td>
+</tr>
+<tr>
+<td><strong>Kia alternate</strong></td>
+<td>Bhimsen Gulabani</td>
+<td>Manish Sharma</td>
+<td>Digital/network integration became central to the pitch</td>
+</tr>
+<tr>
+<td><strong>BMW proposition</strong></td>
+<td>Selective destination charging</td>
+<td>Premium lifestyle/destination + invisible execution</td>
+<td>BMW had no broad charging gap; proposition needed premium strategic framing</td>
+</tr>
+<tr>
+<td><strong>BMW primary</strong></td>
+<td>David Kim</td>
+<td>Shashank Shekhar</td>
+<td>Final proposition became cross-functional and strategic</td>
+</tr>
+<tr>
+<td><strong>Final priority</strong></td>
+<td>TVS, VIDA, River, Kia, BMW</td>
+<td>TVS, Kia, VIDA, River, BMW</td>
+<td>Kia&#39;s structural openness and CPO pathway improved its practical attractiveness</td>
+</tr>
+<tr>
+<td><strong>Sudhir</strong></td>
+<td>Not in final contact list</td>
+<td>Retained as strategic/procurement lead</td>
+<td>Cross-OEM sourcing background made him valuable despite employer ambiguity</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-how-i-used-ai">
+        <summary><span class="chev"></span><h2>8. How I Used AI</h2></summary>
+        <div class="secbody prose"><p>AI was used throughout the process, but not in one single role.</p>
+</div>
+      </details>
+      <details class="sec" id="8-1-ai-as-project-architect">
+        <summary><span class="chev"></span><h2>8.1 AI as Project Architect</h2></summary>
+        <div class="secbody prose"><p>I used AI to:</p>
+<ul>
+<li>convert the assignment into a task chart;</li>
+<li>identify dependencies;</li>
+<li>sequence research before writing;</li>
+<li>create intermediate deliverables;</li>
+<li>preserve progress across a long project.</li>
+</ul>
+<p>The key prompting pattern was:</p>
+<blockquote>
+<p>Break the task into simple actionable bullets and sub-bullets before doing the work.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-2-ai-as-research-assistant">
+        <summary><span class="chev"></span><h2>8.2 AI as Research Assistant</h2></summary>
+        <div class="secbody prose"><p>I used AI to:</p>
+<ul>
+<li>search official websites and current public sources;</li>
+<li>gather products, sales, dealerships, charging partners and recent moves;</li>
+<li>create OEM research dossiers;</li>
+<li>compare geography and partnership evidence;</li>
+<li>identify potential contacts;</li>
+<li>check whether titles appeared current.</li>
+</ul>
+<p>I repeatedly instructed AI to:</p>
+<ul>
+<li>scour the internet;</li>
+<li>prioritise verifiable information;</li>
+<li>include geography and practical Massive leverage;</li>
+<li>distinguish official evidence from inference;</li>
+<li>avoid limiting research only to the narrow assignment headings.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-3-ai-as-tutor">
+        <summary><span class="chev"></span><h2>8.3 AI as Tutor</h2></summary>
+        <div class="secbody prose"><p>I designed the learning method and used AI to execute it.</p>
+<p>My prompting architecture was:</p>
+<blockquote>
+<p><strong>Syllabus → Glossary → Dictionary → Execution → Architecture → Integration</strong></p>
+</blockquote>
+<p>This was a deliberate way to learn quickly without losing structure.</p>
+<p>AI became a tutor that could:</p>
+<ul>
+<li>map the territory;</li>
+<li>define the vocabulary;</li>
+<li>explain how the components fit;</li>
+<li>connect technical concepts to business execution.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-4-ai-as-analytical-sparring-partner">
+        <summary><span class="chev"></span><h2>8.4 AI as Analytical Sparring Partner</h2></summary>
+        <div class="secbody prose"><p>I used AI to generate hypotheses, but I actively challenged them.</p>
+<p>Examples:</p>
+<ul>
+<li>I rejected the initial TVS pitch because it had lost the vision and story.</li>
+<li>I questioned whether River and VIDA really needed large charging infrastructure when home sockets solved much of the need.</li>
+<li>I introduced Community Charging and dwell time as a stronger thesis.</li>
+<li>I corrected the overemphasis on Community Charging by restoring Massive&#39;s complete hardware/software/CPO offer.</li>
+<li>I reframed Kia around CPO participation beneath K-Charge.</li>
+<li>I asked AI to make the BMW call when the fit was unclear, then shaped the premium proposition.</li>
+</ul>
+<p>AI helped me test and expand ideas, but I made the key strategic calls.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-5-ai-as-red-team-and-auditor">
+        <summary><span class="chev"></span><h2>8.5 AI as Red-Team and Auditor</h2></summary>
+        <div class="secbody prose"><p>I used AI to challenge:</p>
+<ul>
+<li>inconsistent public charger counts;</li>
+<li>stale contact titles;</li>
+<li>outdated team members;</li>
+<li>announced partnership targets versus delivered infrastructure;</li>
+<li>weak claims about compatibility;</li>
+<li>the difference between owned, operated, managed and roaming chargers;</li>
+<li>overly generic partnership language.</li>
+</ul>
+<p>This was especially useful in contact validation and the public-information audit.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-6-ai-as-writer-and-editor">
+        <summary><span class="chev"></span><h2>8.6 AI as Writer and Editor</h2></summary>
+        <div class="secbody prose"><p>I used AI to turn analysis into:</p>
+<ul>
+<li>professional paragraphs;</li>
+<li>tables;</li>
+<li>status matrices;</li>
+<li>elevator pitches;</li>
+<li>company profiles;</li>
+<li>contact rationales;</li>
+<li>structured final answers.</li>
+</ul>
+<p>But the process was iterative.</p>
+<p>My instructions often became more precise after reviewing a draft:</p>
+<ul>
+<li>“The pitch is not good.”</li>
+<li>“The core story has been cropped out.”</li>
+<li>“Use these keywords as the units of the idea.”</li>
+<li>“Community Charging should be primary, but do not remove the broader offer.”</li>
+<li>“Put the broader offer into a 10-row table.”</li>
+<li>“Give a strict, clean, editorial, publishable version.”</li>
+<li>“Give the MD.”</li>
+</ul>
+<p>This meant AI was not producing an answer once. It was participating in a controlled editorial process.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-7-ai-as-artifact-producer">
+        <summary><span class="chev"></span><h2>8.7 AI as Artifact Producer</h2></summary>
+        <div class="secbody prose"><p>I repeatedly asked AI to convert work into reusable files.</p>
+<p>Outputs included:</p>
+<ul>
+<li>Markdown research files;</li>
+<li>audit notes;</li>
+<li>research bundles;</li>
+<li>contact longlists;</li>
+<li>validation files;</li>
+<li>partnership hypotheses;</li>
+<li>final pitch files;</li>
+<li>a publishable corporate profile;</li>
+<li>an Excel scoring matrix.</li>
+</ul>
+<p>The artifact requirement forced the work to become organised and inspectable.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-8-what-i-did-vs-what-ai-did">
+        <summary><span class="chev"></span><h2>8.8 What I Did vs What AI Did</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>I controlled</th>
+<th>AI supported</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Problem framing</td>
+<td>Task decomposition</td>
+</tr>
+<tr>
+<td>Outsider/public-data discipline</td>
+<td>Public research and synthesis</td>
+</tr>
+<tr>
+<td>Learning architecture</td>
+<td>Explanations and glossary production</td>
+</tr>
+<tr>
+<td>Strategic reframing</td>
+<td>Hypothesis generation and comparison</td>
+</tr>
+<tr>
+<td>Final OEM proposition</td>
+<td>Drafting and structuring</td>
+</tr>
+<tr>
+<td>Contact ranking logic</td>
+<td>Search, role mapping and validation</td>
+</tr>
+<tr>
+<td>Rejection of weak outputs</td>
+<td>Revision and rewriting</td>
+</tr>
+<tr>
+<td>Final priority judgment</td>
+<td>Scoring and evidence collation</td>
+</tr>
+<tr>
+<td>Editorial direction</td>
+<td>Markdown/Excel artifact creation</td>
+</tr>
+</tbody></table></div>
+<p>The central principle was:</p>
+<blockquote>
+<p><strong>I did not outsource judgment. I used AI to increase the speed, breadth, structure and quality of judgment.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-my-prompting-strategy">
+        <summary><span class="chev"></span><h2>9. My Prompting Strategy</h2></summary>
+        <div class="secbody prose"><p>The prompting method evolved into a repeatable pattern.</p>
+<h3>Step 1 - Define the operating lens</h3>
+<p>Example:</p>
+<blockquote>
+<p>Work as a potential external candidate without secret information.</p>
+</blockquote>
+<h3>Step 2 - Decompose before executing</h3>
+<p>Example:</p>
+<blockquote>
+<p>Give the task list first in simple bullets and sub-bullets.</p>
+</blockquote>
+<h3>Step 3 - Build knowledge before judgment</h3>
+<p>Example:</p>
+<blockquote>
+<p>Create the EV-industry syllabus and glossary before researching OEM strategy.</p>
+</blockquote>
+<h3>Step 4 - Work one layer or OEM at a time</h3>
+<p>Example:</p>
+<blockquote>
+<p>Do the detailed dossier for one OEM first, then move to the next.</p>
+</blockquote>
+<h3>Step 5 - Force evidence and practical relevance</h3>
+<p>Example:</p>
+<blockquote>
+<p>Conduct proper research, use verifiable data, include geography and anything Massive can actually leverage.</p>
+</blockquote>
+<h3>Step 6 - Separate gap from solution</h3>
+<p>Example:</p>
+<blockquote>
+<p>First diagnose the charging gap. Then convert it into the Massive partnership hypothesis.</p>
+</blockquote>
+<h3>Step 7 - Critique the result</h3>
+<p>Example:</p>
+<blockquote>
+<p>This is not good because it removed the core story. Rebuild it from these concept units.</p>
+</blockquote>
+<h3>Step 8 - Supply the idea atoms</h3>
+<p>For TVS, I supplied terms such as:</p>
+<ul>
+<li>city operations;</li>
+<li>high-density traffic;</li>
+<li>passenger/cargo 3W;</li>
+<li>uptime;</li>
+<li>sessions/day;</li>
+<li>remote operations;</li>
+<li>Noida City Centre;</li>
+<li>Lucknow;</li>
+<li>fleet;</li>
+<li>CPO;</li>
+<li>app/API.</li>
+</ul>
+<p>AI then structured them into a pitch.</p>
+<h3>Step 9 - Control the format</h3>
+<p>Examples:</p>
+<ul>
+<li>Status table with five rows</li>
+<li>Opportunity before Pitch</li>
+<li>Ten-row broader-offer table</li>
+<li>Contact-at-a-glance table at the top</li>
+<li>Header and paragraph format for Part 3</li>
+<li>Markdown file output</li>
+</ul>
+<h3>Step 10 - Preserve version history</h3>
+<p>Instead of deleting earlier reasoning, I created new files for revised propositions and final drafts.</p>
+<p>This created an audit trail of how the work evolved.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-work-products-created">
+        <summary><span class="chev"></span><h2>10. Work Products Created</h2></summary>
+        <div class="secbody prose"><p>The current workspace contains <strong>55 artefacts</strong>:</p>
+<ul>
+<li><strong>52 Markdown files</strong></li>
+<li><strong>2 ZIP research bundles</strong></li>
+<li><strong>1 Excel scoring workbook</strong></li>
+</ul>
+<p>Some files are deliberate iterations or versioned refinements rather than unique final outputs.</p>
+<h3>10.1 Massive understanding and public audit</h3>
+<ul>
+<li><code>Shaurya_Reflection_Public_Info_Audit.md</code></li>
+<li><code>Shaurya_Business_Visibility_Ideas_and_Developments.md</code></li>
+<li><code>Concepts.md</code></li>
+<li><code>What_Is_Massive_And_What_Is_It_Doing.md</code></li>
+<li><code>Massive_Charging_Corporate_Profile_Publishable.md</code></li>
+</ul>
+<h3>10.2 OEM research bundles</h3>
+<ul>
+<li><code>OEM_Research_Files.zip</code></li>
+<li><code>OEM_Research_Files_Populated_2026-08-15.zip</code></li>
+</ul>
+<p>These bundles contain the five OEM research files and README.</p>
+<h3>10.3 Partnership hypotheses</h3>
+<ul>
+<li><code>TVS_Motor_Company_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>River_Mobility_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>Hero_VIDA_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>Kia_India_Massive_Partnership_Hypothesis.md</code></li>
+<li><code>BMW_India_Massive_Partnership_Hypothesis.md</code></li>
+</ul>
+<h3>10.4 Ownership and contact research</h3>
+<p>For each OEM:</p>
+<ul>
+<li>Problem Ownership Map</li>
+<li>Contact Longlist - Task 10</li>
+<li>Contact Validation - Task 11</li>
+<li>Final Two Contacts - Task 12</li>
+</ul>
+<p>Plus:</p>
+<ul>
+<li><code>Part_02_OEM_Contact_List_Ranked_Final_Draft.md</code></li>
+<li><code>Part_02_OEM_Contacts_With_LinkedIn_And_Outreach.md</code></li>
+<li><code>Part_02_OEM_Contacts_Ranked_Plus_Other_Leads.md</code></li>
+</ul>
+<h3>10.5 Strategic-fit and pitch documents</h3>
+<ul>
+<li><code>TVS_Motor_Company_Strategic_Fit_Final_Draft.md</code></li>
+<li><code>River_Mobility_Strategic_Fit_Community_Charging.md</code></li>
+<li><code>River_Mobility_Strategic_Fit_Compact_Offer_Table.md</code></li>
+<li><code>River_Mobility_Strategic_Fit_Full_Massive_Offer.md</code></li>
+<li><code>Hero_VIDA_Strategic_Fit_Community_Charging.md</code></li>
+<li><code>Hero_VIDA_Strategic_Fit_Compact_Offer_Table.md</code></li>
+<li><code>Hero_VIDA_Strategic_Fit_Full_Massive_Offer.md</code></li>
+<li><code>Kia_India_Strategic_Fit_Full_Massive_Offer.md</code></li>
+<li><code>BMW_India_Strategic_Fit_Premium_Charging_Offer.md</code></li>
+</ul>
+<h3>10.6 Synthesis and final response files</h3>
+<ul>
+<li><code>Task13_OEM_Contact_Opening_Angles.md</code></li>
+<li><code>Task14_Strategic_Fit_Submission_Ready.md</code></li>
+<li><code>Massive_Charging_OEM_Assignment_First_Draft_Submission.md</code></li>
+<li><code>Part_03_Overall_OEM_Priority.md</code></li>
+<li><code>Part_03_Overall_Priority_Structured.md</code></li>
+<li><code>OEM_Strategic_Fit_Scoring_Matrix.xlsx</code></li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-what-i-produced-beyond-the-assignment">
+        <summary><span class="chev"></span><h2>11. What I Produced Beyond the Assignment</h2></summary>
+        <div class="secbody prose"><p>The work created more than the requested three-part answer.</p>
+<h3>11.1 A public-information audit of Massive</h3>
+<p>The assignment became a diagnostic tool for Massive&#39;s external visibility.</p>
+<h3>11.2 A company capability architecture</h3>
+<p>I now have a clear model of Massive as:</p>
+<ul>
+<li>charger company;</li>
+<li>infrastructure/EPC company;</li>
+<li>software platform;</li>
+<li>CPO;</li>
+<li>enterprise/OEM/fleet partner.</li>
+</ul>
+<h3>11.3 A reusable EV learning framework</h3>
+<p>The Syllabus-to-Integration methodology can be used for future industries and projects.</p>
+<h3>11.4 A reusable OEM partnership method</h3>
+<p>The process can be reused:</p>
+<blockquote>
+<p>Company understanding → OEM research → gap diagnosis → partnership hypothesis → ownership map → contact validation → pitch → scoring → priority.</p>
+</blockquote>
+<h3>11.5 A potential new business proposition</h3>
+<p>Community Charging emerged as more than a River/VIDA pitch.</p>
+<p>It could become a distinct Massive vertical:</p>
+<blockquote>
+<p><strong>Massive Community Charging - Charge Where Life Happens</strong></p>
+</blockquote>
+<h3>11.6 A clearer OEM sales narrative</h3>
+<p>The project clarified that Massive should not sell the same product to every OEM.</p>
+<p>It should select the correct part of its stack for the OEM&#39;s current business problem.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-what-the-process-reveals-about-my-working-style">
+        <summary><span class="chev"></span><h2>12. What the Process Reveals About My Working Style</h2></summary>
+        <div class="secbody prose"><p>This process shows several characteristics of how I work.</p>
+<h3>12.1 I begin with structure</h3>
+<p>I prefer turning an ambiguous task into a complete task architecture before execution.</p>
+<h3>12.2 I learn the system before giving advice</h3>
+<p>I paused the assignment to learn EVs from first principles because I did not want the recommendation to be based on superficial industry language.</p>
+<h3>12.3 I distinguish public narrative from operating reality</h3>
+<p>I repeatedly separated:</p>
+<ul>
+<li>what an outsider can verify;</li>
+<li>what I know internally;</li>
+<li>what still needs formal confirmation.</li>
+</ul>
+<h3>12.4 I do not accept the first frame</h3>
+<p>I changed major parts of the answer when the first hypothesis was too generic or weak.</p>
+<h3>12.5 I think in operating systems, not isolated products</h3>
+<p>The final pitches connected:</p>
+<ul>
+<li>vehicle;</li>
+<li>customer;</li>
+<li>site;</li>
+<li>charger;</li>
+<li>software;</li>
+<li>payment;</li>
+<li>CPO;</li>
+<li>O&M;</li>
+<li>geography;</li>
+<li>economics.</li>
+</ul>
+<h3>12.6 I use writing as a thinking tool</h3>
+<p>The Markdown documents were not only final outputs. They were a method of clarifying, testing and improving the reasoning.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-key-lessons">
+        <summary><span class="chev"></span><h2>13. Key Lessons</h2></summary>
+        <div class="secbody prose"><h3>Lesson 1 - Research is not the answer</h3>
+<p>The dossiers created the evidence base, but the actual value came from identifying <strong>which fact mattered commercially</strong>.</p>
+<h3>Lesson 2 - “Charging gap” is not one problem</h3>
+<p>It can mean:</p>
+<ul>
+<li>home installation;</li>
+<li>community convenience;</li>
+<li>fleet uptime;</li>
+<li>dealer readiness;</li>
+<li>public-network access;</li>
+<li>API integration;</li>
+<li>premium experience;</li>
+<li>O&amp;M.</li>
+</ul>
+<h3>Lesson 3 - The right contact depends on the pitch</h3>
+<p>A change in the proposition can change the correct person.</p>
+<h3>Lesson 4 - Public information quality affects partnership credibility</h3>
+<p>Massive&#39;s real operating capability must be represented through clear definitions, dated metrics and visible case studies.</p>
+<h3>Lesson 5 - AI is most useful under active direction</h3>
+<p>The strongest outputs came when I:</p>
+<ul>
+<li>challenged the draft;</li>
+<li>supplied the missing idea;</li>
+<li>constrained the format;</li>
+<li>required evidence;</li>
+<li>iterated until the narrative matched the commercial logic.</li>
+</ul>
+<h3>Lesson 6 - A pilot is more persuasive than a broad partnership request</h3>
+<p>The final propositions repeatedly converged on:</p>
+<ul>
+<li>one city;</li>
+<li>one fleet;</li>
+<li>one dealer;</li>
+<li>one customer cohort;</li>
+<li>a small number of sites;</li>
+<li>measurable outcomes.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-current-project-status">
+        <summary><span class="chev"></span><h2>14. Current Project Status</h2></summary>
+        <div class="secbody prose"><h3>Complete</h3>
+<ul>
+<li>Assignment decomposition</li>
+<li>Massive public research</li>
+<li>Public information audit</li>
+<li>EV industry crash course</li>
+<li>Five OEM research files</li>
+<li>Five charging-gap diagnoses</li>
+<li>Five partnership hypotheses</li>
+<li>Five ownership maps</li>
+<li>Contact longlists and validation</li>
+<li>Final contact pairs</li>
+<li>Contact-specific opening angles</li>
+<li>Strategic-fit pitches</li>
+<li>Scoring framework</li>
+<li>Final ranking</li>
+<li>First assembled submission</li>
+<li>Corporate Massive primers</li>
+<li>Revised Part 1, Part 2 and Part 3 working drafts</li>
+</ul>
+<h3>Pending</h3>
+<h4>Final factual audit</h4>
+<ul>
+<li>verify every time-sensitive metric;</li>
+<li>verify every contact title and employer;</li>
+<li>verify LinkedIn URLs;</li>
+<li>reconcile Massive charger/network metrics;</li>
+<li>verify product/connector compatibility claims;</li>
+<li>verify geography and operating-site claims;</li>
+<li>distinguish announced partnership targets from delivered outcomes.</li>
+</ul>
+<h4>Final editorial compression</h4>
+<p>The current working files are intentionally rich. The final assignment will need:</p>
+<ul>
+<li>concise, consistent sections;</li>
+<li>exact source notes;</li>
+<li>removal of repetition;</li>
+<li>a unified tone;</li>
+<li>clear separation of submission text and supporting research.</li>
+</ul>
+<h4>Final packaging</h4>
+<p>Potential final package:</p>
+<ol>
+<li>Main assignment document</li>
+<li>Optional appendix with contact/source notes</li>
+<li>Short email to HR</li>
+<li>Supporting research retained privately, not attached unless requested</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-final-reflection">
+        <summary><span class="chev"></span><h2>15. Final Reflection</h2></summary>
+        <div class="secbody prose"><p>I began with a short mock assignment asking who Massive should call among five OEMs.</p>
+<p>The work developed into a complete operating analysis of:</p>
+<ul>
+<li>Massive&#39;s identity and public positioning;</li>
+<li>the EV charging industry;</li>
+<li>the strategic direction of five OEMs;</li>
+<li>the specific infrastructure problem at each OEM;</li>
+<li>the correct partnership model;</li>
+<li>the relevant internal decision-makers;</li>
+<li>the contact and outreach strategy;</li>
+<li>the comparative priority.</li>
+</ul>
+<p>The final result was not produced by asking AI for an answer in one prompt.</p>
+<p>It was produced through a controlled sequence of:</p>
+<blockquote>
+<p><strong>Decomposition → Learning → Research → Diagnosis → Hypothesis → Ownership → Validation → Pitch → Comparison → Revision</strong></p>
+</blockquote>
+<p>AI accelerated the process, widened the research surface, organised information and created editable artefacts.</p>
+<p>My role was to:</p>
+<ul>
+<li>decide what the real question was;</li>
+<li>reject generic reasoning;</li>
+<li>provide the missing conceptual direction;</li>
+<li>separate evidence from assumption;</li>
+<li>change the strategy when the facts or proposition demanded it;</li>
+<li>select the final priority.</li>
+</ul>
+<p>The strongest summary of my AI use is:</p>
+<blockquote>
+<p><strong>I used AI as a structured research and thinking partner, while retaining human control over framing, judgment, strategy and editorial direction.</strong></p>
+</blockquote>
+<p>And the strongest summary of the assignment process is:</p>
+<blockquote>
+<p><strong>I did not begin by choosing an OEM. I built the knowledge system required to make the choice intelligently.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-final-working-conclusion">
+        <summary><span class="chev"></span><h2>16. Final Working Conclusion</h2></summary>
+        <div class="secbody prose"><p>The current strategic answer is:</p>
+<h3><strong>TVS - First Priority</strong></h3>
+<p>Because it offers the strongest convergence of:</p>
+<ul>
+<li>Massive capability fit;</li>
+<li>3W commercial-mobility need;</li>
+<li>city/fleet operations;</li>
+<li>Delhi-NCR/UP geography;</li>
+<li>high-utilisation charging potential;</li>
+<li>scalable revenue opportunity;</li>
+<li>clear business ownership;</li>
+<li>a credible pilot path.</li>
+</ul>
+<h3>Final order</h3>
+<blockquote>
+<p><strong>TVS → Kia → VIDA → River → BMW</strong></p>
+</blockquote>
+<p>This conclusion remains subject to the final factual audit, but the strategic reasoning, process architecture and partnership logic are complete.</p>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

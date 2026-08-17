@@ -1,0 +1,2210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TVS Motor Company — Deep-Dive Research Dossier</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">TVS Motor Company — Deep-Dive EV &amp; Charging Research Dossier</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html" class="on">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">TVS Motor Company · Research appendix</p>
+        <h1>TVS Motor Company — Deep-Dive EV &amp; Charging Research Dossier</h1>
+        <p class="src">TVS_Motor_Company_Deep_Dive_Research_Dossier.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">106 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="intro" open>
+        <summary><span class="chev"></span><h2>Introduction</h2></summary>
+        <div class="secbody prose"><p><strong>Assignment:</strong> Massive Charging — OEM Partnership Prioritisation<br><strong>Research cut-off:</strong> 15 August 2026<br><strong>Research mode:</strong> Independent OEM deep dive<br><strong>Purpose:</strong> Understand TVS Motor’s EV strategy deeply enough to identify specific, geographically actionable and commercially credible opportunities for Massive Charging.<br><strong>Evidence discipline:</strong> Official company/filing sources are preferred. Third-party market data is labelled. Inferences are separated from verified facts. Internal Massive knowledge is isolated from candidate-safe public evidence.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="0-executive-research-snapshot">
+        <summary><span class="chev"></span><h2>0. Executive Research Snapshot</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="current-position">
+        <summary><span class="chev"></span><h2>Current position</h2></summary>
+        <div class="secbody prose"><p>TVS Motor has moved well beyond “testing” electric mobility. It is now:</p>
+<ul>
+<li>India’s largest electric two-wheeler player on FY26 retail-registration data.</li>
+<li>A one-million-plus iQube producer.</li>
+<li>Operating a 3,300+ sales-and-service EV touchpoint network across 3,000+ cities.</li>
+<li>Scaling electric two-wheelers rapidly, with Q1 FY27 E2W sales of 129,940 units, up 86% YoY.</li>
+<li>Building a serious electric commercial-mobility business through the King EV MAX passenger E3W and King Kargo HD EV cargo E3W.</li>
+<li>Using fleet/leasing partnerships to create concentrated commercial-EV demand.</li>
+<li>Co-developing a next-generation E3W with Hyundai.</li>
+<li>Investing heavily in capacity, engineering, software-defined vehicles and connected platforms.</li>
+</ul>
+<p>The most important conclusion for Massive is:</p>
+<blockquote>
+<p><strong>TVS does not need somebody to explain EV charging to it. The opportunity is to solve a specific infrastructure execution problem that appears as TVS scales electric commercial mobility and expands EV deployment across real fleets and cities.</strong></p>
+</blockquote>
+<p>The most interesting wedge is therefore <strong>not generic iQube public charging</strong>.</p>
+<p>The stronger opportunity appears to be:</p>
+<blockquote>
+<p><strong>Commercial E3W charging infrastructure — depot/site deployment, fleet charging, O&amp;M and city-level CPO operations — especially in geographies where TVS is actively deploying King EV vehicles and Massive already has operational strength.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="1-why-tvs-matters-to-massive">
+        <summary><span class="chev"></span><h2>1. Why TVS Matters to Massive</h2></summary>
+        <div class="secbody prose"><p>TVS is strategically relevant for five separate reasons.</p>
+</div>
+      </details>
+      <details class="sec" id="1-1-ev-volume">
+        <summary><span class="chev"></span><h2>1.1 EV volume</h2></summary>
+        <div class="secbody prose"><p>TVS is no longer a niche EV manufacturer.</p>
+<p>FY25-26:</p>
+<ul>
+<li>TVS reported <strong>371,387 EV sales</strong> on its company-sales basis.</li>
+<li>Its directors’ report states electric two-wheeler sales rose 35% to approximately <strong>367,000 units</strong>, making it the No. 1 E2W player in India for FY26.</li>
+<li>FADA-derived retail data also places TVS first, at roughly <strong>24% of India’s E2W market</strong>.</li>
+</ul>
+<p>Q1 FY26-27:</p>
+<ul>
+<li><strong>129,940 electric two-wheelers</strong></li>
+<li><strong>+86% YoY</strong></li>
+<li>More than <strong>1 million EV customers</strong></li>
+</ul>
+<p>This means even a narrow OEM infrastructure relationship could become repeatable at substantial scale.</p>
+</div>
+      </details>
+      <details class="sec" id="1-2-distribution-density">
+        <summary><span class="chev"></span><h2>1.2 Distribution density</h2></summary>
+        <div class="secbody prose"><p>By June 2026 the iQube was supported by:</p>
+<ul>
+<li><strong>3,300+ sales and service touchpoints</strong></li>
+<li><strong>3,000+ cities</strong></li>
+</ul>
+<p>TVS is therefore not looking for basic EV market access. It has distribution.</p>
+<p>The partnership question is:</p>
+<blockquote>
+<p>What part of that network or customer ecosystem is operationally difficult enough to outsource?</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="1-3-commercial-mobility-is-accelerating">
+        <summary><span class="chev"></span><h2>1.3 Commercial mobility is accelerating</h2></summary>
+        <div class="secbody prose"><p>TVS’s FY26 commercial mobility business grew rapidly:</p>
+<ul>
+<li>India commercial-mobility sales cited at about <strong>61,000 units</strong></li>
+<li><strong>109% growth</strong></li>
+<li>overall three-wheeler sales reached about <strong>219,000 units</strong>, +63%</li>
+</ul>
+<p>The electric side has also moved quickly:</p>
+<ul>
+<li>King EV MAX launched in early 2025.</li>
+<li>King Kargo HD EV followed in 2025.</li>
+<li>TVS crossed 10,000 cumulative E3W sales within months of entry.</li>
+<li>By April/May 2026 it was selling more than 3,000 electric three-wheelers per month in third-party registration reporting.</li>
+</ul>
+<p>This is a different charging problem from retail scooters.</p>
+</div>
+      </details>
+      <details class="sec" id="1-4-tvs-is-deliberately-creating-fleet-demand">
+        <summary><span class="chev"></span><h2>1.4 TVS is deliberately creating fleet demand</h2></summary>
+        <div class="secbody prose"><p>TVS has signed fleet/commercial partnerships including:</p>
+<ul>
+<li><strong>ALT Mobility:</strong> up to 3,000 TVS electric three-wheelers for passenger and cargo deployment.</li>
+<li><strong>Kadam Mobility:</strong> 500 King EV MAX vehicles for fleet deployment.</li>
+<li><strong>OOR Cabs:</strong> reported 500-unit King EV MAX order.</li>
+<li><strong>IndianOil:</strong> King Kargo HD deployment across IndianOil’s enormous LPG-distributor ecosystem.</li>
+</ul>
+<p>These partnerships create <strong>concentrated, predictable-use vehicles</strong>, where charging utilisation and uptime become operationally important.</p>
+</div>
+      </details>
+      <details class="sec" id="1-5-the-platform-is-becoming-bigger">
+        <summary><span class="chev"></span><h2>1.5 The platform is becoming bigger</h2></summary>
+        <div class="secbody prose"><p>In April 2026, Hyundai and TVS signed a Joint Development Agreement to commercialise a new electric three-wheeler for:</p>
+<ul>
+<li>passenger mobility;</li>
+<li>cargo;</li>
+<li>emergency services;</li>
+<li>India;</li>
+<li>additional global markets.</li>
+</ul>
+<p>This is a strong “why now” trigger.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="2-company-structure-manufacturing-and-strategic-capacity">
+        <summary><span class="chev"></span><h2>2. Company Structure, Manufacturing and Strategic Capacity</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="tvs-motor-footprint">
+        <summary><span class="chev"></span><h2>TVS Motor footprint</h2></summary>
+        <div class="secbody prose"><p>TVS publicly lists four manufacturing facilities:</p>
+<h3>India</h3>
+<ul>
+<li><strong>Hosur, Tamil Nadu</strong></li>
+<li><strong>Mysuru, Karnataka</strong></li>
+<li><strong>Nalagarh, Himachal Pradesh</strong></li>
+</ul>
+<h3>International</h3>
+<ul>
+<li><strong>Karawang, Indonesia</strong></li>
+</ul>
+<p>The one-millionth iQube was produced at <strong>Hosur</strong> in June 2026.</p>
+<p>As of March 2025, an official information memorandum stated installed annual manufacturing capacity of approximately:</p>
+<ul>
+<li><strong>6.182 million two-wheelers</strong></li>
+<li><strong>249,000 three-wheelers</strong></li>
+</ul>
+<p>TVS subsequently announced plans to add about <strong>1.5 million units</strong> of capacity over roughly 12 months, taking overall capacity toward approximately <strong>8.3 million units annually</strong>.</p>
+</div>
+      </details>
+      <details class="sec" id="fy27-investment">
+        <summary><span class="chev"></span><h2>FY27 investment</h2></summary>
+        <div class="secbody prose"><p>Management has publicly discussed approximately <strong>₹3,500 crore of FY27 capex</strong>, covering:</p>
+<ul>
+<li>capacity expansion;</li>
+<li>product development;</li>
+<li>R&D;</li>
+<li>EVs;</li>
+<li>premium motorcycles;</li>
+<li>export growth.</li>
+</ul>
+<p>TVS’s R&amp;D spending was reported at approximately <strong>₹1,254 crore in FY26</strong>, with over 2,000 engineers working across electrification, connected technology, AI and related capabilities.</p>
+<h3>Massive implication</h3>
+<p>TVS has capital and engineering capability.</p>
+<p>Massive should therefore not pitch itself as a substitute for TVS engineering.</p>
+<p>The value must be one of:</p>
+<ul>
+<li>deployment speed;</li>
+<li>site access;</li>
+<li>field operations;</li>
+<li>charging utilisation;</li>
+<li>commercial network execution;</li>
+<li>O&M;</li>
+<li>infrastructure aggregation;</li>
+<li>geographic density.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3-ev-product-architecture">
+        <summary><span class="chev"></span><h2>3. EV Product Architecture</h2></summary>
+        <div class="secbody prose"><p>TVS now operates across several electric-mobility use cases.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3a-electric-two-wheelers">
+        <summary><span class="chev"></span><h2>3A. Electric Two-Wheelers</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="tvs-iqube">
+        <summary><span class="chev"></span><h2>TVS iQube</h2></summary>
+        <div class="secbody prose"><p>The iQube is TVS’s core family EV.</p>
+<p>Current 2026 portfolio includes battery options around:</p>
+<ul>
+<li>2.2 kWh</li>
+<li>3.1 kWh</li>
+<li>3.5 kWh</li>
+<li>4.7 kWh</li>
+<li>5.3 kWh</li>
+</ul>
+<h3>iQube S 4.7 kWh example</h3>
+<p>Official current product material states:</p>
+<ul>
+<li>Battery: <strong>4.7 kWh</strong></li>
+<li>IDC range: <strong>175 km</strong></li>
+<li>Top speed: <strong>82 km/h</strong></li>
+<li>Portable charger: <strong>950 W</strong></li>
+<li>0–80%: approximately <strong>4 hours</strong></li>
+</ul>
+<p>TVS also markets 650 W, 950 W and higher-power portable charging choices across variants; current TVS consumer material references a 1,500 W faster charger on certain top-end configurations.</p>
+<h3>Practical charging behaviour</h3>
+<p>The iQube is architected primarily around:</p>
+<blockquote>
+<p><strong>overnight / destination AC charging using a portable off-board charger and a standard household electrical connection</strong></p>
+</blockquote>
+<p>This means routine scooter charging is not the same market as passenger-car DC fast charging.</p>
+<h3>What the customer actually needs</h3>
+<p>For many users the real infrastructure problem is:</p>
+<ul>
+<li>access to a safe 15A socket;</li>
+<li>earthing;</li>
+<li>stable voltage;</li>
+<li>apartment parking access;</li>
+<li>charger security;</li>
+<li>charger replacement/service;</li>
+<li>daytime top-up for high-mileage users.</li>
+</ul>
+<p>This matters because a public “fast charging network” may be less valuable to an average iQube commuter than reliable <strong>home/community charging</strong>.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tvs-orbiter">
+        <summary><span class="chev"></span><h2>TVS Orbiter</h2></summary>
+        <div class="secbody prose"><p>Orbiter widened TVS’s EV portfolio below/alongside iQube.</p>
+<p>TVS launched Orbiter in August 2025 and a Battery-as-a-Service variant in March 2026.</p>
+<p>Its role is strategically important because TVS is using:</p>
+<ul>
+<li>more price points;</li>
+<li>more ownership models;</li>
+<li>subscriptions/BaaS;</li>
+<li>broader customer targeting</li>
+</ul>
+<p>to accelerate EV penetration.</p>
+<h3>Massive implication</h3>
+<p>The scooter opportunity is not simply charger sales.</p>
+<p>Possible infrastructure relevance includes:</p>
+<ul>
+<li>apartment/community charging;</li>
+<li>workplace charging;</li>
+<li>dealer/demo charging;</li>
+<li>shared charging for high-mileage users;</li>
+<li>charging visibility/operations in cities where public top-up matters.</li>
+</ul>
+<p>But these need evidence before being prioritised.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tvs-x">
+        <summary><span class="chev"></span><h2>TVS X</h2></summary>
+        <div class="secbody prose"><p>TVS continues to list the TVS X as an electric product.</p>
+<p>It represents TVS’s higher-performance / technology-forward EV approach.</p>
+<p>For Massive, however, the commercial opportunity is likely smaller than iQube/Orbiter or commercial E3Ws because of lower expected volumes.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="3b-electric-three-wheelers">
+        <summary><span class="chev"></span><h2>3B. Electric Three-Wheelers</h2></summary>
+        <div class="secbody prose"><p>This is where the charging opportunity becomes much more interesting.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tvs-king-ev-max-passenger">
+        <summary><span class="chev"></span><h2>TVS King EV MAX — Passenger</h2></summary>
+        <div class="secbody prose"><h3>Core specifications</h3>
+<ul>
+<li>Vehicle category: electric passenger three-wheeler</li>
+<li>Battery: <strong>9.2 kWh LFP</strong></li>
+<li>Motor: <strong>11 kW PMSM</strong></li>
+<li>Torque: <strong>40 Nm</strong></li>
+<li>Certified range: <strong>179 km</strong></li>
+<li>Top speed: around <strong>60 km/h</strong></li>
+<li>Portable charger: <strong>3 kW</strong></li>
+<li>0–80% charging: approximately <strong>2 h 15 min</strong></li>
+<li>0–100%: approximately <strong>3 h 25–30 min</strong></li>
+<li>Warranty: <strong>6 years / 150,000 km</strong></li>
+<li>First three years include roadside assistance / free-maintenance positioning</li>
+</ul>
+<h3>Connected functions</h3>
+<p>TVS markets 26 connected features including:</p>
+<ul>
+<li>remote charging status;</li>
+<li>vehicle location;</li>
+<li>ride history;</li>
+<li>diagnostics;</li>
+<li>geofencing;</li>
+<li>fleet management;</li>
+<li>charging history;</li>
+<li>utilisation metrics;</li>
+<li>cost-per-km / fleet visibility.</li>
+</ul>
+<h3>Why charging matters economically</h3>
+<p>Unlike a household scooter:</p>
+<blockquote>
+<p><strong>Every hour an auto is charging instead of transporting passengers can represent lost driver income.</strong></p>
+</blockquote>
+<p>That makes:</p>
+<ul>
+<li>charger availability;</li>
+<li>charging location;</li>
+<li>queue time;</li>
+<li>charger uptime;</li>
+<li>time-to-repair</li>
+</ul>
+<p>commercial variables rather than convenience variables.</p>
+<p>TVS itself explicitly markets charging time as part of the vehicle’s “higher uptime” proposition.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tvs-king-kargo-hd-ev-cargo">
+        <summary><span class="chev"></span><h2>TVS King Kargo HD EV — Cargo</h2></summary>
+        <div class="secbody prose"><h3>Core specifications</h3>
+<ul>
+<li>Category: L5N electric cargo three-wheeler</li>
+<li>Battery: approximately <strong>8.9 kWh LFP</strong></li>
+<li>Motor: <strong>11 kW</strong></li>
+<li>Torque: <strong>40 Nm</strong></li>
+<li>Certified range: approximately <strong>156 km</strong></li>
+<li>Top speed: approximately <strong>60 km/h</strong></li>
+<li>Charger: <strong>3 kW off-board</strong></li>
+<li>Full charging time: approximately <strong>3 h 10 min</strong></li>
+<li>Load deck: <strong>6.6 ft</strong></li>
+<li>Multiple cargo-body configurations</li>
+<li>Connected fleet platform</li>
+</ul>
+<h3>TVS Connect Fleet</h3>
+<p>TVS explicitly markets a web-based fleet platform giving fleet operators visibility into:</p>
+<ul>
+<li>vehicle location;</li>
+<li>driving behaviour;</li>
+<li>vehicle utilisation;</li>
+<li>charging;</li>
+<li>operations.</li>
+</ul>
+<h3>Key implication</h3>
+<p>TVS already owns the <strong>vehicle-management data layer</strong>.</p>
+<p>A Massive CMS pitch should therefore focus on:</p>
+<blockquote>
+<p><strong>charging-infrastructure management</strong></p>
+</blockquote>
+<p>rather than trying to replace TVS’s vehicle telematics.</p>
+<p>Possible integration architecture:</p>
+<p><strong>TVS Connect Fleet</strong>
+→ vehicle / driver / trip layer</p>
+<p><strong>Massive CMS</strong>
+→ charger / energy / station / tariff / uptime layer</p>
+<p>An API-level integration between those layers could be more credible than “use our CMS.”</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="4-charging-standard-important-unknown">
+        <summary><span class="chev"></span><h2>4. Charging Standard — Important Unknown</h2></summary>
+        <div class="secbody prose"><p>TVS clearly publishes the charging power and charging time of its E3Ws:</p>
+<ul>
+<li>3 kW off-board charging</li>
+<li>roughly 2–3.5 hour charging cycles</li>
+</ul>
+<p>However, the exact connector / interoperable public fast-charging standard for the TVS King EV range did <strong>not surface clearly enough in the official sources reviewed</strong>.</p>
+<p>This is one of the most important technical diligence questions for Massive.</p>
+<p>Before proposing Massive’s Type 6 / Type 7 / LECCS hardware to TVS:</p>
+<ul>
+<li>connector compatibility must be confirmed;</li>
+<li>voltage/current profile must be confirmed;</li>
+<li>charger communication requirements must be confirmed;</li>
+<li>warranty implications must be confirmed.</li>
+</ul>
+<h3>Do not assume compatibility from power rating alone.</h3>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-ev-sales-and-market-position">
+        <summary><span class="chev"></span><h2>5. EV Sales and Market Position</h2></summary>
+        <div class="secbody prose"><hr>
+</div>
+      </details>
+      <details class="sec" id="5-1-electric-two-wheelers">
+        <summary><span class="chev"></span><h2>5.1 Electric two-wheelers</h2></summary>
+        <div class="secbody prose"><h3>FY26</h3>
+<p>TVS’s company reporting:</p>
+<ul>
+<li><strong>~367k electric two-wheelers</strong></li>
+<li>approximately <strong>35% growth</strong></li>
+<li>No. 1 player</li>
+</ul>
+<p>Industry / FADA-derived reporting:</p>
+<ul>
+<li>approximately <strong>339k–342k retail registrations</strong></li>
+<li>around <strong>24% market share</strong></li>
+<li>No. 1 player</li>
+</ul>
+<p>The exact number varies by wholesale/company sales vs retail registration methodology.</p>
+<h3>Q1 FY27</h3>
+<p>Official TVS release:</p>
+<ul>
+<li><strong>129,940 electric two-wheelers</strong></li>
+<li>vs 70,060 in Q1 FY26</li>
+<li><strong>+86%</strong></li>
+</ul>
+<h3>June 2026 milestone</h3>
+<ul>
+<li>One-millionth iQube produced</li>
+<li>3,300+ sales/service touchpoints</li>
+<li>3,000+ cities</li>
+</ul>
+<p>TVS has therefore crossed from “EV challenger” to incumbent scale.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="5-2-electric-three-wheelers">
+        <summary><span class="chev"></span><h2>5.2 Electric three-wheelers</h2></summary>
+        <div class="secbody prose"><p>TVS entered later than Mahindra/Bajaj and other established E3W players but scaled quickly.</p>
+<p>Third-party registration reporting shows:</p>
+<h3>H1 2025</h3>
+<ul>
+<li>King EV MAX: <strong>5,624 units</strong></li>
+<li>about <strong>1.55%</strong> share of the overall E3W market dataset</li>
+</ul>
+<h3>First eight months of CY2025</h3>
+<ul>
+<li>TVS cumulative E3W: <strong>10,044</strong></li>
+<li>approximately <strong>2%</strong> share</li>
+</ul>
+<h3>First 11 months of CY2025</h3>
+<ul>
+<li>TVS cumulative E3W: <strong>18,116</strong></li>
+<li>approximately <strong>2.55%</strong> share</li>
+<li>November monthly share about <strong>3%</strong></li>
+</ul>
+<h3>April 2026</h3>
+<ul>
+<li>TVS exceeded <strong>3,000 monthly electric 3W registrations</strong></li>
+</ul>
+<h3>May 2026</h3>
+<ul>
+<li>TVS reported by industry media at <strong>3,590 E3Ws</strong></li>
+<li>+122% YoY</li>
+</ul>
+<h3>Strategic conclusion</h3>
+<p>The E3W business is climbing share from a low base.</p>
+<p>That is exactly the type of stage where a charging-infrastructure partner can potentially become embedded before vendor relationships fully mature.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-tvs-s-geographic-ev-footprint">
+        <summary><span class="chev"></span><h2>6. TVS’s Geographic EV Footprint</h2></summary>
+        <div class="secbody prose"><hr>
+</div>
+      </details>
+      <details class="sec" id="6-1-electric-scooters">
+        <summary><span class="chev"></span><h2>6.1 Electric scooters</h2></summary>
+        <div class="secbody prose"><p>TVS states iQube now spans:</p>
+<ul>
+<li><strong>3,000+ cities</strong></li>
+<li><strong>3,300+ sales and service touchpoints</strong></li>
+</ul>
+<p>The official dealer system shows iQube availability across essentially every Indian state/UT market.</p>
+<p>Examples relevant to Massive include official iQube dealers in:</p>
+<h3>Lucknow</h3>
+<p>Examples found:</p>
+<ul>
+<li>Raftaar Motor Company — Hussainganj</li>
+<li>Chandra Taanush Auto Sales — Lalbagh</li>
+<li>Speed Motor Company — Bijnour / Shaheed Path</li>
+<li>Narayan Motofab — Buddheswar Chauraha</li>
+<li>additional Lucknow localities</li>
+</ul>
+<h3>Noida</h3>
+<p>Examples:</p>
+<ul>
+<li>Aditi Automobiles — Sector 10</li>
+<li>Aditi Automobiles — Sector 63</li>
+<li>Anirudh Motors — Tigri</li>
+<li>Kartikeya Automobiles — Sector 49</li>
+</ul>
+<h3>Gurugram</h3>
+<p>Examples:</p>
+<ul>
+<li>Sri Bhagwan TVS — Sector 52</li>
+<li>Sri Bhagwan Automobile — Krishna Nagar</li>
+<li>B D Motors — Badshahpur</li>
+<li>Ahinhsa TVS — Sector 89</li>
+<li>other Gurugram/Sohna locations</li>
+</ul>
+<h3>Delhi</h3>
+<p>Multiple official iQube dealers including:</p>
+<ul>
+<li>Shakarpur</li>
+<li>Dilshad Garden</li>
+<li>Uttam Nagar</li>
+<li>Kalkaji</li>
+<li>Shahdara</li>
+<li>Mayur Vihar</li>
+<li>Darya Ganj</li>
+</ul>
+<h3>Massive relevance</h3>
+<p>This establishes a dense <strong>TVS EV retail overlap</strong> with Delhi-NCR and Lucknow.</p>
+<p>But dealer presence alone is not enough.</p>
+<p>The next diligence question is:</p>
+<blockquote>
+<p>Which of these sites already have charging infrastructure, what kind, and who maintains it?</p>
+</blockquote>
+<p>That becomes a location-by-location opportunity map.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-2-passenger-e3w-launch-geography">
+        <summary><span class="chev"></span><h2>6.2 Passenger E3W launch geography</h2></summary>
+        <div class="secbody prose"><p>King EV MAX initially launched across select dealerships in:</p>
+<ul>
+<li>Uttar Pradesh</li>
+<li>Bihar</li>
+<li>Jammu &amp; Kashmir</li>
+<li>Delhi</li>
+<li>West Bengal</li>
+</ul>
+<p>TVS subsequently expanded the product into additional markets including Tamil Nadu.</p>
+<h3>Critical Massive overlap</h3>
+<p>The earliest King EV MAX launch states include:</p>
+<blockquote>
+<p><strong>Uttar Pradesh + Delhi</strong></p>
+</blockquote>
+<p>These are highly relevant to Massive’s known operating geography.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-3-cargo-e3w-launch-geography">
+        <summary><span class="chev"></span><h2>6.3 Cargo E3W launch geography</h2></summary>
+        <div class="secbody prose"><p>King Kargo HD EV’s first-phase markets included:</p>
+<ul>
+<li>Delhi</li>
+<li>NCR:<ul>
+<li>Faridabad</li>
+<li>Noida</li>
+<li>Gurugram</li>
+<li>Ghaziabad</li>
+</ul>
+</li>
+<li>parts of Rajasthan</li>
+<li>Bengaluru</li>
+</ul>
+<p>Again, the overlap with Massive’s Delhi-NCR footprint is unusually strong.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="6-4-tvs-three-wheeler-dealer-presence-in-uttar-pradesh">
+        <summary><span class="chev"></span><h2>6.4 TVS three-wheeler dealer presence in Uttar Pradesh</h2></summary>
+        <div class="secbody prose"><p>TVS’s official 3W locator shows dealer coverage across UP including:</p>
+<ul>
+<li>Agra</li>
+<li>Aligarh</li>
+<li>Prayagraj</li>
+<li>Azamgarh</li>
+<li>Bahraich</li>
+<li>Bareilly</li>
+<li>Bhadohi</li>
+<li>Bulandshahr</li>
+<li>Ghaziabad</li>
+<li>Gorakhpur</li>
+<li>Greater Noida</li>
+<li>Kanpur</li>
+<li><strong>Lucknow</strong></li>
+<li>Moradabad</li>
+<li>Noida</li>
+<li>Raebareli</li>
+<li>Varanasi</li>
+<li>others</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="lucknow-specifically">
+        <summary><span class="chev"></span><h2>Lucknow specifically</h2></summary>
+        <div class="secbody prose"><p>At least two official TVS 3W dealer pages surfaced:</p>
+<ul>
+<li><strong>Bright Onwheels Pvt Ltd — TP Nagar, Lucknow</strong></li>
+<li><strong>Shri Gajanan Maharaj Industries — Transport Nagar, Lucknow</strong></li>
+</ul>
+<p>Both are categorised as electric motor vehicle dealers on TVS’s official dealer system.</p>
+<h3>This is strategically useful</h3>
+<p>Transport Nagar is exactly the kind of commercial-vehicle cluster where:</p>
+<ul>
+<li>3W dealerships;</li>
+<li>logistics activity;</li>
+<li>fleet operators;</li>
+<li>commercial charging demand</li>
+</ul>
+<p>can converge.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-charging-strategy-electric-scooters">
+        <summary><span class="chev"></span><h2>7. Charging Strategy — Electric Scooters</h2></summary>
+        <div class="secbody prose"><p>TVS’s scooter charging strategy has multiple layers.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-1-home-charging-first">
+        <summary><span class="chev"></span><h2>7.1 Home charging first</h2></summary>
+        <div class="secbody prose"><p>TVS emphasises simple portable charging.</p>
+<p>Current official charging guidance says:</p>
+<ul>
+<li>normal 15A household socket;</li>
+<li>portable charger;</li>
+<li>no special public station required for routine use;</li>
+<li>charging status visible in the vehicle/app.</li>
+</ul>
+<p>This keeps infrastructure friction low for individual users.</p>
+<h3>Hidden pain point</h3>
+<p>The technical simplicity does not eliminate site friction:</p>
+<ul>
+<li>apartments may lack sockets;</li>
+<li>earthing may be poor;</li>
+<li>extension cables may be unsafe;</li>
+<li>dedicated meter/payment may be needed;</li>
+<li>housing society permission may be difficult.</li>
+</ul>
+<p>This creates a possible <strong>community/RWA charging</strong> opportunity.</p>
+<p>But it is unlikely to be the most valuable first TVS partnership.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-2-public-charging">
+        <summary><span class="chev"></span><h2>7.2 Public charging</h2></summary>
+        <div class="secbody prose"><p>TVS’s FY26 Management Discussion &amp; Analysis states:</p>
+<ul>
+<li>public charging networks have expanded to <strong>upwards of 5,000 charging points</strong></li>
+</ul>
+<p>The historical Tata Power MoU covered:</p>
+<ul>
+<li>regular AC charging;</li>
+<li>DC fast charging for electric two-wheelers;</li>
+<li>access through TVS customer app / Tata Power EZ Charge;</li>
+<li>renewable-energy opportunities at TVS locations.</li>
+</ul>
+<h3>Important limitation</h3>
+<p>The 2021 MoU is clearly public, but its <strong>current 2026 operational scope</strong> is not fully visible.</p>
+<p>Questions:</p>
+<ul>
+<li>How many TVS-compatible chargers are actually operational?</li>
+<li>Which standards?</li>
+<li>Which CPOs beyond Tata Power?</li>
+<li>How many are visible in TVS Connect?</li>
+<li>How heavily are they used by iQube owners?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="7-3-tvs-connect-app">
+        <summary><span class="chev"></span><h2>7.3 TVS Connect App</h2></summary>
+        <div class="secbody prose"><p>The current app listing states iQube / TVS X users can access:</p>
+<ul>
+<li>live vehicle location;</li>
+<li>live charging status;</li>
+<li>current range;</li>
+<li>nearest charging station;</li>
+<li>geofencing;</li>
+<li>ride data;</li>
+<li>service booking.</li>
+</ul>
+<p>Therefore TVS already owns a strong customer interface.</p>
+<h3>Massive implication</h3>
+<p>Massive should not lead with:</p>
+<blockquote>
+<p>“We have an EV app.”</p>
+</blockquote>
+<p>Instead:</p>
+<blockquote>
+<p>“We can expose our infrastructure into your existing app / connected ecosystem if technically and commercially relevant.”</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-charging-strategy-electric-commercial-mobility">
+        <summary><span class="chev"></span><h2>8. Charging Strategy — Electric Commercial Mobility</h2></summary>
+        <div class="secbody prose"><p>This is more commercially important.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-1-charging-time-is-part-of-the-business-model">
+        <summary><span class="chev"></span><h2>8.1 Charging time is part of the business model</h2></summary>
+        <div class="secbody prose"><p>King EV MAX:</p>
+<ul>
+<li>~179 km range</li>
+<li>0–80% ~2 h 15 min</li>
+</ul>
+<p>King Kargo HD EV:</p>
+<ul>
+<li>~156 km range</li>
+<li>full charge ~3 h 10 min</li>
+</ul>
+<p>These vehicles can complete substantial daily mileage, but the business economics depend on:</p>
+<ul>
+<li>shift design;</li>
+<li>depot availability;</li>
+<li>overnight charging;</li>
+<li>opportunity top-ups;</li>
+<li>charger queueing;</li>
+<li>fleet utilisation.</li>
+</ul>
+<p>A fleet of 100 vehicles is a very different charging problem from one retail scooter.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="8-2-the-simplest-fleet-charging-model">
+        <summary><span class="chev"></span><h2>8.2 The simplest fleet charging model</h2></summary>
+        <div class="secbody prose"><p>Example:</p>
+<p>100 King Kargo HD EVs<br>× ~9 kWh usable pack class<br>≈ <strong>900 kWh</strong> required for one full-fleet charging cycle.</p>
+<p>Even without sophisticated fast charging, this creates:</p>
+<ul>
+<li>electrical-load planning;</li>
+<li>charger quantity planning;</li>
+<li>staggered charging;</li>
+<li>charger uptime requirements;</li>
+<li>energy monitoring;</li>
+<li>fleet billing/attribution.</li>
+</ul>
+<p>This is precisely where a CPO/CMS/energy-management partner becomes relevant.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-tvs-fleet-commercial-partnerships">
+        <summary><span class="chev"></span><h2>9. TVS Fleet &amp; Commercial Partnerships</h2></summary>
+        <div class="secbody prose"><p>This is one of the most important parts of the dossier.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-1-alt-mobility-up-to-3-000-e3ws">
+        <summary><span class="chev"></span><h2>9.1 ALT Mobility — up to 3,000 E3Ws</h2></summary>
+        <div class="secbody prose"><p>September 2025 public reporting states TVS signed an MoU with ALT Mobility to enable:</p>
+<ul>
+<li>leasing/deployment of up to <strong>3,000 electric three-wheelers</strong></li>
+<li>passenger + cargo</li>
+<li>FY25-26</li>
+<li>individual drivers + fleet operators</li>
+<li>Drive-to-own leasing</li>
+</ul>
+<h3>Massive opportunity question</h3>
+<p>Who provides charging for those vehicles?</p>
+<p>If distributed:</p>
+<ul>
+<li>public/shared charging may matter.</li>
+</ul>
+<p>If fleet/depot based:</p>
+<ul>
+<li>dedicated infrastructure may matter.</li>
+</ul>
+<p>This partnership creates an account-adjacent opportunity even if TVS itself does not procure every charger.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-2-kadam-mobility-500-king-ev-max">
+        <summary><span class="chev"></span><h2>9.2 Kadam Mobility — 500 King EV MAX</h2></summary>
+        <div class="secbody prose"><p>TVS signed an MoU to deploy:</p>
+<ul>
+<li><strong>500 King EV MAX</strong></li>
+<li>through Kadam Mobility</li>
+<li>metro and Tier-1 focus</li>
+<li>phased deployment</li>
+</ul>
+<p>Kadam is described as both:</p>
+<ul>
+<li>fleet operator;</li>
+<li>EV infrastructure platform.</li>
+</ul>
+<h3>Consequence</h3>
+<p>Kadam may already provide infrastructure, meaning Massive must understand whether it is:</p>
+<ul>
+<li>competitor;</li>
+<li>customer;</li>
+<li>complementary infrastructure partner.</li>
+</ul>
+<p>This illustrates why partnership mapping matters.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-3-oor-cabs-500-reported-vehicles">
+        <summary><span class="chev"></span><h2>9.3 OOR Cabs — 500 reported vehicles</h2></summary>
+        <div class="secbody prose"><p>Industry reporting states OOR Cabs placed an order for:</p>
+<ul>
+<li><strong>500 TVS King EV MAX</strong></li>
+<li>Chennai-based electric-cab deployment</li>
+</ul>
+<h3>Massive implication</h3>
+<p>Passenger-E3W fleet use can create repeated charging demand at:</p>
+<ul>
+<li>city hubs;</li>
+<li>taxi stands;</li>
+<li>fleet yards;</li>
+<li>driver home clusters.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="9-4-indianoil-nationwide-lpg-distributor-ecosystem">
+        <summary><span class="chev"></span><h2>9.4 IndianOil — nationwide LPG-distributor ecosystem</h2></summary>
+        <div class="secbody prose"><p>July 2026 official TVS announcement:</p>
+<ul>
+<li>TVS and IndianOil signed a strategic partnership.</li>
+<li>TVS will work with IndianOil’s network of <strong>13,000+ LPG distributors</strong>.</li>
+<li>King Kargo HD vehicles will be introduced for doorstep LPG-cylinder distribution.</li>
+<li>The programme explicitly includes electric cargo vehicles.</li>
+<li>First-phase deliveries are beginning.</li>
+</ul>
+<h3>Decision-maker clue</h3>
+<p>The official release names:</p>
+<p><strong>Rajat Gupta — Business Head, Commercial Mobility, TVS Motor Company</strong></p>
+<p>He is directly quoted and is highly relevant to:</p>
+<ul>
+<li>fleet partnerships;</li>
+<li>commercial E3W deployments;</li>
+<li>operational ecosystem;</li>
+<li>business development.</li>
+</ul>
+<p>This makes Rajat Gupta a much stronger eventual contact candidate than a generic corporate executive if Massive pursues the E3W thesis.</p>
+<h3>Massive opportunity</h3>
+<p>IndianOil LPG distributor fleets are highly localised.</p>
+<p>Each distributor could create a repeatable infrastructure template:</p>
+<p><strong>vehicles</strong>
+→ depot/warehouse
+→ electrical load
+→ overnight charging
+→ charger monitoring
+→ driver/vehicle allocation
+→ O&amp;M</p>
+<p>That is a potentially scalable charging product.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="10-hyundai-tvs-e3w-programme">
+        <summary><span class="chev"></span><h2>10. Hyundai–TVS E3W Programme</h2></summary>
+        <div class="secbody prose"><p>On 20 April 2026 Hyundai and TVS signed a Joint Development Agreement.</p>
+<p>The programme is intended to create purpose-built E3Ws for:</p>
+<ul>
+<li>passenger transport;</li>
+<li>logistics;</li>
+<li>emergency response;</li>
+<li>Indian roads / climate;</li>
+<li>potential export markets.</li>
+</ul>
+<h3>Roles</h3>
+<p>Hyundai:</p>
+<ul>
+<li>design leadership;</li>
+<li>R&amp;D contribution;</li>
+<li>advanced mobility technologies.</li>
+</ul>
+<p>TVS:</p>
+<ul>
+<li>electric three-wheeler platform;</li>
+<li>engineering;</li>
+<li>manufacturing;</li>
+<li>India-market understanding;</li>
+<li>local sales;</li>
+<li>future exports.</li>
+</ul>
+<h3>Strategic contact clue</h3>
+<p>The agreement was publicly represented by:</p>
+<p><strong>Sharad Mishra — President, Group Strategy, TVS Motor Company</strong></p>
+<h3>Implication for Massive</h3>
+<p>This creates two possible entry levels.</p>
+<h4>Level 1 — Existing King platform</h4>
+<p>Immediate:</p>
+<ul>
+<li>fleet charging;</li>
+<li>dealer/site charging;</li>
+<li>O&amp;M.</li>
+</ul>
+<h4>Level 2 — Future Hyundai–TVS platform</h4>
+<p>Strategic:</p>
+<ul>
+<li>charging design requirements;</li>
+<li>infrastructure partnerships;</li>
+<li>fleet/depot ecosystem;</li>
+<li>customer charging architecture.</li>
+</ul>
+<p>A future product could potentially be easier to influence <strong>before</strong> the infrastructure model is locked.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="11-technology-architecture">
+        <summary><span class="chev"></span><h2>11. Technology Architecture</h2></summary>
+        <div class="secbody prose"><p>TVS is technologically sophisticated.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="vehicle-layer">
+        <summary><span class="chev"></span><h2>Vehicle layer</h2></summary>
+        <div class="secbody prose"><p>SmartXonnect and TVS Connect Fleet provide:</p>
+<ul>
+<li>telematics;</li>
+<li>diagnostics;</li>
+<li>location;</li>
+<li>charging status;</li>
+<li>fleet utilisation;</li>
+<li>driving behaviour;</li>
+<li>cost-per-km information.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="customer-app">
+        <summary><span class="chev"></span><h2>Customer app</h2></summary>
+        <div class="secbody prose"><p>TVS Connect provides:</p>
+<ul>
+<li>vehicle state;</li>
+<li>range;</li>
+<li>charging status;</li>
+<li>navigation;</li>
+<li>charging-station discovery;</li>
+<li>service functions.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="charging-infrastructure-layer">
+        <summary><span class="chev"></span><h2>Charging infrastructure layer</h2></summary>
+        <div class="secbody prose"><p>The public sources do not make a single proprietary TVS charger-management architecture obvious.</p>
+<p>This may create an integration opportunity.</p>
+<h3>Potential division of labour</h3>
+<p><strong>TVS</strong></p>
+<ul>
+<li>vehicle</li>
+<li>BMS</li>
+<li>driver/fleet telemetry</li>
+<li>customer app</li>
+</ul>
+<p><strong>Massive</strong></p>
+<ul>
+<li>charger</li>
+<li>station</li>
+<li>energy</li>
+<li>tariff</li>
+<li>uptime</li>
+<li>payment</li>
+<li>CPO operations</li>
+</ul>
+<p><strong>API</strong></p>
+<ul>
+<li>bridge the two</li>
+</ul>
+<p>This is strategically stronger than trying to compete with TVS software.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="12-competitive-partner-landscape">
+        <summary><span class="chev"></span><h2>12. Competitive / Partner Landscape</h2></summary>
+        <div class="secbody prose"><p>Any Massive approach must acknowledge existing relationships.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="tata-power">
+        <summary><span class="chev"></span><h2>Tata Power</h2></summary>
+        <div class="secbody prose"><p>Historic TVS partner for:</p>
+<ul>
+<li>E2W public charging;</li>
+<li>AC/DC charging;</li>
+<li>app/network access;</li>
+<li>renewable energy.</li>
+</ul>
+<p>Potential conflict:</p>
+<ul>
+<li>mature incumbent;</li>
+<li>national brand;</li>
+<li>infrastructure scale.</li>
+</ul>
+<p>Potential whitespace:</p>
+<ul>
+<li>commercial E3W may not be identical to the original iQube MoU.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="kadam-mobility">
+        <summary><span class="chev"></span><h2>Kadam Mobility</h2></summary>
+        <div class="secbody prose"><p>Fleet + EV infrastructure platform.</p>
+<p>Potential:</p>
+<ul>
+<li>deployment partner;</li>
+<li>competitor;</li>
+<li>customer.</li>
+</ul>
+<p>Needs investigation.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="alt-mobility">
+        <summary><span class="chev"></span><h2>ALT Mobility</h2></summary>
+        <div class="secbody prose"><p>Leasing/asset-management player.</p>
+<p>Potential:</p>
+<ul>
+<li>fleet financing partner;</li>
+<li>source of charging demand;</li>
+<li>potential direct customer for Massive.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="hyundai">
+        <summary><span class="chev"></span><h2>Hyundai</h2></summary>
+        <div class="secbody prose"><p>Strategic product-development partner.</p>
+<p>Potential:</p>
+<ul>
+<li>future E3W ecosystem decisions may involve both companies.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="indianoil">
+        <summary><span class="chev"></span><h2>IndianOil</h2></summary>
+        <div class="secbody prose"><p>Major commercial fleet/use-case partner.</p>
+<p>Potential:</p>
+<ul>
+<li>IndianOil sites/distributors may become infrastructure endpoints.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="13-customer-journey-iqube-orbiter">
+        <summary><span class="chev"></span><h2>13. Customer Journey — iQube / Orbiter</h2></summary>
+        <div class="secbody prose"><p>A typical customer journey is:</p>
+<ol>
+<li>Discover/test ride at TVS EV dealer.</li>
+<li>Select battery/range/finance/BaaS model.</li>
+<li>Receive portable charger.</li>
+<li>Charge primarily at home or workplace.</li>
+<li>Use TVS Connect for vehicle/charge state.</li>
+<li>Public charging used as supplemental infrastructure.</li>
+<li>Service handled through extensive TVS network.</li>
+</ol>
+<h3>Major friction categories Massive could theoretically address</h3>
+<h4>Apartment charging</h4>
+<p>Potential issues:</p>
+<ul>
+<li>socket availability</li>
+<li>RWA approval</li>
+<li>metering</li>
+<li>safe cabling</li>
+<li>earthing</li>
+</ul>
+<h4>Workplace/destination charging</h4>
+<p>Useful for:</p>
+<ul>
+<li>customers without private parking</li>
+<li>high-mileage commuters</li>
+</ul>
+<h4>Charger reliability</h4>
+<p>Portable/off-board charger faults can create downtime.</p>
+<h3>But:</h3>
+<p>TVS may prefer to keep this customer journey simple and hardware-light.</p>
+<p>The scooter use case should not be over-engineered.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="14-customer-journey-commercial-e3w">
+        <summary><span class="chev"></span><h2>14. Customer Journey — Commercial E3W</h2></summary>
+        <div class="secbody prose"><p>The E3W journey is very different.</p>
+<ol>
+<li>Driver/fleet purchases or leases vehicle.</li>
+<li>Vehicle is assigned to route/shift.</li>
+<li>Vehicle returns to:<ul>
+<li>fleet hub;</li>
+<li>depot;</li>
+<li>driver home;</li>
+<li>market stand;</li>
+<li>logistics warehouse.</li>
+</ul>
+</li>
+<li>Vehicle needs predictable charging.</li>
+<li>Charging must fit around earning hours.</li>
+<li>Operator needs:<ul>
+<li>charger availability;</li>
+<li>energy cost;</li>
+<li>vehicle assignment;</li>
+<li>session history;</li>
+<li>fault resolution.</li>
+</ul>
+</li>
+<li>Driver cannot tolerate repeated charger downtime.</li>
+</ol>
+<h3>This is the stronger Massive business case.</h3>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="15-practical-geographic-opportunity-map">
+        <summary><span class="chev"></span><h2>15. Practical Geographic Opportunity Map</h2></summary>
+        <div class="secbody prose"><p>This is a <strong>working opportunity map</strong>, not a claim that TVS currently lacks infrastructure in every listed market.</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Geography</th>
+<th>TVS EV evidence</th>
+<th>Why commercially relevant</th>
+<th>Possible Massive leverage</th>
+<th>Research priority</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lucknow</strong></td>
+<td>iQube dealers + official TVS 3W dealers</td>
+<td>Dense urban mobility / logistics; UP was early King EV MAX market</td>
+<td>Massive has known local operations; potential E3W city pilot</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Noida</strong></td>
+<td>iQube dealers; TVS 3W presence; Kargo launch geography</td>
+<td>Logistics, warehousing, delivery fleets, NCR</td>
+<td>Massive operating base / site-development potential</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Gurugram</strong></td>
+<td>iQube dealers; official TVS 3W dealer; Kargo launch geography</td>
+<td>Corporate/fleet/logistics density</td>
+<td>Massive HQ/operating base</td>
+<td><strong>Very High</strong></td>
+</tr>
+<tr>
+<td><strong>Delhi</strong></td>
+<td>dense iQube dealer network; King EV launch geography</td>
+<td>passenger 3W + cargo + public charging</td>
+<td>Massive NCR capability</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>Ghaziabad/Faridabad</strong></td>
+<td>Kargo first-phase geography</td>
+<td>industrial/logistics/fleet activity</td>
+<td>NCR adjacency</td>
+<td><strong>High</strong></td>
+</tr>
+<tr>
+<td><strong>Rajasthan</strong></td>
+<td>Kargo first-phase</td>
+<td>regional logistics</td>
+<td>Requires Massive execution proof</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Bengaluru</strong></td>
+<td>Kargo first-phase; high E2W penetration</td>
+<td>mature EV market</td>
+<td>Competitive / distant from Massive core</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>Bihar</strong></td>
+<td>King EV MAX early launch</td>
+<td>strong passenger 3W use case</td>
+<td>Limited known Massive footprint</td>
+<td>Medium</td>
+</tr>
+<tr>
+<td><strong>West Bengal</strong></td>
+<td>King EV MAX early launch</td>
+<td>passenger mobility</td>
+<td>Limited known Massive footprint</td>
+<td>Medium</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="16-lucknow-why-it-deserves-special-attention">
+        <summary><span class="chev"></span><h2>16. Lucknow — Why It Deserves Special Attention</h2></summary>
+        <div class="secbody prose"><p>This is the clearest potentially actionable geography.</p>
+</div>
+      </details>
+      <details class="sec" id="tvs-side-public-evidence">
+        <summary><span class="chev"></span><h2>TVS-side public evidence</h2></summary>
+        <div class="secbody prose"><p>TVS has:</p>
+<ul>
+<li>multiple iQube dealers in Lucknow;</li>
+<li>at least two official three-wheeler dealer locations in Transport Nagar / TP Nagar;</li>
+<li>broader 3W coverage across UP;</li>
+<li>King EV MAX launched early in UP.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="massive-side-known-context">
+        <summary><span class="chev"></span><h2>Massive-side known context</h2></summary>
+        <div class="secbody prose"><p><strong>Internal / non-public information supplied during this project and not automatically safe for a candidate submission:</strong></p>
+<ul>
+<li>Massive has 25+ real operational charging stations in Lucknow.</li>
+<li>The sites are understood to operate 24/7 and serve actual users.</li>
+</ul>
+<p>This should be verified internally and, if public disclosure is allowed, could become extremely valuable.</p>
+</div>
+      </details>
+      <details class="sec" id="why-the-overlap-matters">
+        <summary><span class="chev"></span><h2>Why the overlap matters</h2></summary>
+        <div class="secbody prose"><p>TVS:</p>
+<ul>
+<li>sells electric 2W;</li>
+<li>sells electric passenger 3W;</li>
+<li>sells electric cargo 3W;</li>
+<li>has dealers in the city.</li>
+</ul>
+<p>Massive:</p>
+<ul>
+<li>has an existing charging operating footprint.</li>
+</ul>
+<p>Therefore a partnership does not need to begin with:</p>
+<blockquote>
+<p>“Let us build a nationwide network.”</p>
+</blockquote>
+<p>It could begin with:</p>
+<blockquote>
+<p><strong>“Let us prove a TVS-linked commercial charging model in one city where both companies already operate.”</strong></p>
+</blockquote>
+<h3>Possible Lucknow pilot</h3>
+<p><strong>Phase 1</strong></p>
+<ul>
+<li>Map existing King EV/Kargo owners and dealers.</li>
+<li>Identify high-use transport/logistics clusters.</li>
+<li>Make selected Massive stations technically compatible, if possible.</li>
+<li>Add TVS vehicle discovery/signage/co-branding.</li>
+</ul>
+<p><strong>Phase 2</strong></p>
+<ul>
+<li>Deploy dedicated 3 kW / compatible E3W chargers at:<ul>
+<li>TVS 3W dealerships;</li>
+<li>fleet yards;</li>
+<li>Transport Nagar;</li>
+<li>IndianOil distributor depots;</li>
+<li>logistics centres.</li>
+</ul>
+</li>
+</ul>
+<p><strong>Phase 3</strong></p>
+<ul>
+<li>API/CMS integration.</li>
+<li>Fleet charging reporting.</li>
+<li>Expand to NCR.</li>
+</ul>
+<p>This is the sort of <strong>small, credible pilot</strong> that is easier to sell than a broad strategic alliance.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="17-delhi-ncr-second-high-priority-opportunity">
+        <summary><span class="chev"></span><h2>17. Delhi-NCR — Second High-Priority Opportunity</h2></summary>
+        <div class="secbody prose"><p>NCR has unusually strong overlap:</p>
+<p>TVS:</p>
+<ul>
+<li>King Kargo first-phase launch geography.</li>
+<li>King EV presence.</li>
+<li>large iQube network.</li>
+<li>commercial fleet/logistics demand.</li>
+</ul>
+<p>Massive:</p>
+<ul>
+<li>public/core operating focus in Delhi-NCR.</li>
+<li>hardware, CPO, CMS and O&amp;M capabilities.</li>
+<li>potential site relationships.</li>
+</ul>
+<h3>Likely use cases</h3>
+<ul>
+<li>cargo-depot charging;</li>
+<li>3W dealer charging;</li>
+<li>shared fleet hubs;</li>
+<li>corporate/last-mile logistics;</li>
+<li>high-utilisation urban charging;</li>
+<li>public charging around logistics corridors.</li>
+</ul>
+<h3>Strongest sales message</h3>
+<p>Not:</p>
+<blockquote>
+<p>“We can install chargers.”</p>
+</blockquote>
+<p>Instead:</p>
+<blockquote>
+<p><strong>“We can operate the charging layer around your commercial-mobility deployments in NCR.”</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="18-commercial-charging-economics-why-e3w-is-attractive">
+        <summary><span class="chev"></span><h2>18. Commercial Charging Economics — Why E3W Is Attractive</h2></summary>
+        <div class="secbody prose"><p>A scooter customer may charge 2–4 kWh at home and rarely use a public charger.</p>
+<p>A commercial 3W can create far more predictable consumption.</p>
+<p>Illustrative example:</p>
+<ul>
+<li>100 vehicles</li>
+<li>8–9 kWh daily charge need</li>
+<li>800–900 kWh/day</li>
+<li>30 days</li>
+</ul>
+<p>= approximately <strong>24–27 MWh/month</strong></p>
+<p>A larger 500-vehicle programme can therefore create a meaningful energy throughput base.</p>
+<p>Actual utilisation will depend on:</p>
+<ul>
+<li>route length;</li>
+<li>state of charge;</li>
+<li>opportunity charging;</li>
+<li>fleet uptime;</li>
+<li>charging losses.</li>
+</ul>
+<h3>Why Massive should care</h3>
+<p>Commercial fleets can potentially provide:</p>
+<ul>
+<li>high utilisation;</li>
+<li>recurring charging revenue;</li>
+<li>hardware deployment revenue;</li>
+<li>CMS revenue;</li>
+<li>O&amp;M revenue;</li>
+<li>long-term fleet/customer relationship.</li>
+</ul>
+<p>This aligns well with Massive’s business model.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="19-massive-capability-match">
+        <summary><span class="chev"></span><h2>19. Massive Capability Match</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="19-1-hardware">
+        <summary><span class="chev"></span><h2>19.1 Hardware</h2></summary>
+        <div class="secbody prose"><p>Potential relevance:</p>
+<ul>
+<li>dedicated light-EV / 2W/3W chargers</li>
+<li>3 kW / 12 kW product categories</li>
+<li>site-specific infrastructure</li>
+</ul>
+<p><strong>Critical diligence:</strong> TVS connector/communication compatibility.</p>
+</div>
+      </details>
+      <details class="sec" id="19-2-site-development">
+        <summary><span class="chev"></span><h2>19.2 Site development</h2></summary>
+        <div class="secbody prose"><p>Very relevant for:</p>
+<ul>
+<li>fleet depots;</li>
+<li>commercial yards;</li>
+<li>dealerships;</li>
+<li>LPG distributor sites;</li>
+<li>logistics sites.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="19-3-cpo-operations">
+        <summary><span class="chev"></span><h2>19.3 CPO operations</h2></summary>
+        <div class="secbody prose"><p>Potentially one of the strongest matches:</p>
+<ul>
+<li>tariff</li>
+<li>payments</li>
+<li>monitoring</li>
+<li>uptime</li>
+<li>station management</li>
+<li>recurring operations.</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="19-4-cms">
+        <summary><span class="chev"></span><h2>19.4 CMS</h2></summary>
+        <div class="secbody prose"><p>Potential value:</p>
+<ul>
+<li>charging asset layer</li>
+<li>energy</li>
+<li>charger health</li>
+<li>sessions</li>
+<li>station utilisation</li>
+</ul>
+<p>Should complement TVS Connect Fleet rather than replace it.</p>
+</div>
+      </details>
+      <details class="sec" id="19-5-o-m">
+        <summary><span class="chev"></span><h2>19.5 O&amp;M</h2></summary>
+        <div class="secbody prose"><p>Highly relevant to commercial mobility.</p>
+<p>For a fleet:</p>
+<blockquote>
+<p>charger downtime = vehicle downtime = lost revenue.</p>
+</blockquote>
+<p>This makes service SLA a real commercial selling point.</p>
+</div>
+      </details>
+      <details class="sec" id="19-6-public-network-roaming">
+        <summary><span class="chev"></span><h2>19.6 Public network / roaming</h2></summary>
+        <div class="secbody prose"><p>Potentially relevant to passenger King EV drivers.</p>
+<p>But this should be proven using:</p>
+<ul>
+<li>actual TVS-compatible charger availability;</li>
+<li>exact charging standard;</li>
+<li>driver use pattern.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="20-what-massive-should-not-pitch">
+        <summary><span class="chev"></span><h2>20. What Massive Should Not Pitch</h2></summary>
+        <div class="secbody prose"><p>Avoid these weak angles.</p>
+</div>
+      </details>
+      <details class="sec" id="tvs-needs-public-charging">
+        <summary><span class="chev"></span><h2>“TVS needs public charging.”</h2></summary>
+        <div class="secbody prose"><p>Too generic.</p>
+<p>TVS already references 5,000+ public charging points.</p>
+</div>
+      </details>
+      <details class="sec" id="tvs-needs-an-ev-app">
+        <summary><span class="chev"></span><h2>“TVS needs an EV app.”</h2></summary>
+        <div class="secbody prose"><p>Incorrect framing.</p>
+<p>TVS has SmartXonnect / TVS Connect and sophisticated connected capabilities.</p>
+</div>
+      </details>
+      <details class="sec" id="tvs-needs-a-cms">
+        <summary><span class="chev"></span><h2>“TVS needs a CMS.”</h2></summary>
+        <div class="secbody prose"><p>Too broad.</p>
+<p>TVS has a fleet-management layer.</p>
+<p>Massive must specify the <strong>charger-infrastructure layer</strong>.</p>
+</div>
+      </details>
+      <details class="sec" id="massive-can-replace-tata-power">
+        <summary><span class="chev"></span><h2>“Massive can replace Tata Power.”</h2></summary>
+        <div class="secbody prose"><p>Unnecessary and unrealistic without evidence.</p>
+</div>
+      </details>
+      <details class="sec" id="we-can-serve-all-3-300-dealers">
+        <summary><span class="chev"></span><h2>“We can serve all 3,300 dealers.”</h2></summary>
+        <div class="secbody prose"><p>Massive must first prove deployment/O&amp;M scale.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="21-strong-partnership-wedges">
+        <summary><span class="chev"></span><h2>21. Strong Partnership Wedges</h2></summary>
+        <div class="secbody prose"><p>Ranked as working hypotheses.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-1-commercial-e3w-fleet-charging">
+        <summary><span class="chev"></span><h2>Wedge 1 — Commercial E3W Fleet Charging</h2></summary>
+        <div class="secbody prose"><h3>Problem</h3>
+<p>TVS is rapidly deploying electric passenger and cargo fleets.</p>
+<h3>Massive offer</h3>
+<ul>
+<li>site survey</li>
+<li>electrical design</li>
+<li>charger supply</li>
+<li>commissioning</li>
+<li>CMS</li>
+<li>load management</li>
+<li>monitoring</li>
+<li>O&amp;M</li>
+<li>fleet billing / energy reporting</li>
+</ul>
+<h3>Target users</h3>
+<ul>
+<li>ALT Mobility fleets</li>
+<li>IndianOil distributors</li>
+<li>Kadam fleets</li>
+<li>OOR Cabs</li>
+<li>other King fleet customers</li>
+</ul>
+<h3>Why strong</h3>
+<p>Fleet charging can create high utilisation and measurable economics.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-2-lucknow-city-pilot">
+        <summary><span class="chev"></span><h2>Wedge 2 — Lucknow City Pilot</h2></summary>
+        <div class="secbody prose"><h3>Problem</h3>
+<p>TVS has EV sales/dealer presence but the city-level infrastructure opportunity needs mapping.</p>
+<h3>Massive advantage</h3>
+<p>Existing local operating footprint.</p>
+<h3>Offer</h3>
+<ul>
+<li>selected public/shared charging</li>
+<li>TVS dealer/3W charging</li>
+<li>fleet hubs</li>
+<li>CPO management</li>
+<li>O&amp;M</li>
+</ul>
+<h3>Why strong</h3>
+<p>Low-friction proof of execution before a larger partnership.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-3-ncr-kargo-logistics-charging">
+        <summary><span class="chev"></span><h2>Wedge 3 — NCR Kargo / Logistics Charging</h2></summary>
+        <div class="secbody prose"><h3>Problem</h3>
+<p>King Kargo launched first in NCR, where logistics intensity is high.</p>
+<h3>Massive offer</h3>
+<ul>
+<li>depot charging</li>
+<li>industrial/logistics-site charging</li>
+<li>fleet charging</li>
+<li>uptime services</li>
+</ul>
+<h3>Why strong</h3>
+<p>TVS and Massive already overlap geographically.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-4-dealer-charging-commercial-mobility-hubs">
+        <summary><span class="chev"></span><h2>Wedge 4 — Dealer Charging / Commercial-Mobility Hubs</h2></summary>
+        <div class="secbody prose"><h3>Problem</h3>
+<p>Large dealer network, but charging infrastructure standardisation is not publicly quantified.</p>
+<h3>Offer</h3>
+<ul>
+<li>dealer charger supply</li>
+<li>CMS</li>
+<li>uptime monitoring</li>
+<li>customer/fleet charging</li>
+</ul>
+<h3>Why moderate</h3>
+<p>Potentially large, but procurement and incumbent vendors may be entrenched.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="wedge-5-future-hyundai-tvs-e3w-ecosystem">
+        <summary><span class="chev"></span><h2>Wedge 5 — Future Hyundai–TVS E3W Ecosystem</h2></summary>
+        <div class="secbody prose"><h3>Problem</h3>
+<p>A new platform needs a charging/ownership model before launch.</p>
+<h3>Massive offer</h3>
+<p>Participate as:</p>
+<ul>
+<li>infrastructure advisor;</li>
+<li>pilot CPO;</li>
+<li>selected geography partner.</li>
+</ul>
+<h3>Why strategic</h3>
+<p>Potentially high long-term value.</p>
+<h3>Why difficult</h3>
+<p>Early-stage platform decisions may be tightly controlled by TVS/Hyundai.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="22-organisation-and-decision-maker-map">
+        <summary><span class="chev"></span><h2>22. Organisation and Decision-Maker Map</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="rajat-gupta">
+        <summary><span class="chev"></span><h2>Rajat Gupta</h2></summary>
+        <div class="secbody prose"><p><strong>Current public role:</strong> Business Head — Commercial Mobility, TVS Motor Company</p>
+<h3>Evidence</h3>
+<ul>
+<li>Publicly represented TVS in IndianOil King Kargo partnership.</li>
+<li>Quoted on Kargo market strategy.</li>
+<li>Associated with commercial-mobility partnerships.</li>
+</ul>
+<h3>Relevance</h3>
+<p>If Massive leads with:</p>
+<ul>
+<li>E3W fleet charging;</li>
+<li>Kargo deployment;</li>
+<li>commercial mobility infrastructure;</li>
+</ul>
+<p>Rajat appears to be a <strong>very strong functional target</strong>.</p>
+<h3>Current working ranking</h3>
+<p><strong>Primary candidate for E3W thesis — subject to reachability validation.</strong></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="sharad-mishra">
+        <summary><span class="chev"></span><h2>Sharad Mishra</h2></summary>
+        <div class="secbody prose"><p><strong>Role:</strong> President — Group Strategy, TVS Motor Company</p>
+<h3>Evidence</h3>
+<ul>
+<li>Represented TVS in Hyundai E3W JDA.</li>
+<li>Directly connected to next-generation mobility strategy.</li>
+</ul>
+<h3>Relevance</h3>
+<p>Best for:</p>
+<ul>
+<li>strategic E3W ecosystem;</li>
+<li>future Hyundai–TVS platform;</li>
+<li>broader partnership sponsorship.</li>
+</ul>
+<h3>Current working ranking</h3>
+<p>Potential <strong>senior sponsor / alternate</strong>, rather than operational first call.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="sudarshan-venu">
+        <summary><span class="chev"></span><h2>Sudarshan Venu</h2></summary>
+        <div class="secbody prose"><p><strong>Role:</strong> Chairman and Managing Director</p>
+<h3>Relevance</h3>
+<p>Ultimate strategic authority.</p>
+<h3>Limitation</h3>
+<p>Likely too senior for first outreach unless Massive has a warm introduction or material partnership already formulated.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="additional-roles-to-locate">
+        <summary><span class="chev"></span><h2>Additional roles to locate</h2></summary>
+        <div class="secbody prose"><p>Before final assignment submission:</p>
+<ul>
+<li>charging/ecosystem lead;</li>
+<li>EV product/business lead;</li>
+<li>commercial mobility network/dealer lead;</li>
+<li>service/O&amp;M leadership;</li>
+<li>strategic procurement;</li>
+<li>digital/fleet platform owner.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="23-potential-opening-conversation">
+        <summary><span class="chev"></span><h2>23. Potential Opening Conversation</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="e3w-version">
+        <summary><span class="chev"></span><h2>E3W version</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>TVS is rapidly scaling electric passenger and cargo 3Ws through King EV MAX, Kargo HD EV and fleet partnerships such as IndianOil, ALT and Kadam. We see the infrastructure problem moving from vehicle availability to fleet uptime — particularly depot/site charging and field O&amp;M. Massive operates charging infrastructure and could explore a city-level deployment model around TVS commercial-mobility clusters before discussing broader rollout.</p>
+</blockquote>
+</div>
+      </details>
+      <details class="sec" id="lucknow-version">
+        <summary><span class="chev"></span><h2>Lucknow version</h2></summary>
+        <div class="secbody prose"><blockquote>
+<p>TVS already has both iQube and three-wheeler presence in Lucknow. Massive has operating charging infrastructure in the city, creating an opportunity to test a TVS-linked commercial charging model locally — dealer/fleet/public charging, uptime management and usage data — before scaling into NCR or other markets.</p>
+</blockquote>
+<p><strong>Note:</strong> The Massive Lucknow proof should only be used externally after internal confirmation that the figures are public/shareable.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="24-questions-to-answer-before-contacting-tvs">
+        <summary><span class="chev"></span><h2>24. Questions to Answer Before Contacting TVS</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="technical">
+        <summary><span class="chev"></span><h2>Technical</h2></summary>
+        <div class="secbody prose"><ul>
+<li>What exact charging connector does King EV MAX use?</li>
+<li>What exact charging connector does King Kargo HD EV use?</li>
+<li>Are third-party chargers supported?</li>
+<li>Is public fast charging technically supported beyond the portable 3 kW charger?</li>
+<li>What charging communication protocol is used?</li>
+<li>Can TVS Connect consume third-party charger APIs?</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="commercial">
+        <summary><span class="chev"></span><h2>Commercial</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Who currently supplies King chargers?</li>
+<li>Does TVS want fleets to charge privately or use public infrastructure?</li>
+<li>Are chargers bundled with vehicle financing?</li>
+<li>Does TVS have an approved CPO/vendor list?</li>
+<li>Who owns charging at ALT/Kadam/IndianOil deployments?</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="geographic">
+        <summary><span class="chev"></span><h2>Geographic</h2></summary>
+        <div class="secbody prose"><ul>
+<li>King EV/Kargo registrations by city</li>
+<li>highest fleet-density markets</li>
+<li>UP / Lucknow volumes</li>
+<li>NCR volumes</li>
+<li>future launch-city schedule</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="partnership">
+        <summary><span class="chev"></span><h2>Partnership</h2></summary>
+        <div class="secbody prose"><ul>
+<li>Is Tata Power partnership still active and what does it cover today?</li>
+<li>Is there a commercial-E3W charging partner?</li>
+<li>Would TVS consider a city pilot?</li>
+<li>Does the Hyundai E3W programme include charging ecosystem planning?</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="25-research-opportunities-for-the-next-pass">
+        <summary><span class="chev"></span><h2>25. Research Opportunities for the Next Pass</h2></summary>
+        <div class="secbody prose"><p>To make this dossier even more executable, later research should collect:</p>
+<ol>
+<li><strong>Vahan/FADA city/state registration data</strong> for TVS King EV/Kargo.</li>
+<li>Exact count and addresses of TVS 3W dealers in:<ul>
+<li>Lucknow</li>
+<li>Delhi</li>
+<li>Noida</li>
+<li>Gurugram</li>
+<li>Ghaziabad</li>
+<li>Faridabad</li>
+</ul>
+</li>
+<li>Existing public chargers near those dealers.</li>
+<li>IndianOil LPG distributor clusters in Lucknow/NCR.</li>
+<li>ALT/Kadam fleet deployment cities.</li>
+<li>TVS-compatible charging-standard evidence.</li>
+<li>LinkedIn/contact/reachability mapping for Rajat Gupta and Sharad Mishra.</li>
+<li>Current charging procurement/vendor details.</li>
+<li>Current Tata Power/TVS charging relationship status.</li>
+<li>Evidence of charging pain from fleet operators.</li>
+</ol>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="26-candidate-safe-strategic-conclusion">
+        <summary><span class="chev"></span><h2>26. Candidate-Safe Strategic Conclusion</h2></summary>
+        <div class="secbody prose"><p>Based purely on public information:</p>
+<blockquote>
+<p><strong>TVS is a strong strategic fit for Massive, but the opportunity is not generic electric-scooter charging. TVS already has nationwide EV distribution, home-charging convenience, connected software and a public charging ecosystem. The stronger opening is its rapidly scaling electric three-wheeler business: King EV MAX and King Kargo HD EV are entering passenger, cargo and fleet use cases where charger uptime, depot/site deployment and energy operations directly affect vehicle economics. TVS’s early E3W markets include UP and Delhi-NCR, and recent fleet partnerships with IndianOil, ALT Mobility and Kadam provide concrete deployment triggers.</strong></p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="27-internal-massive-leverage-overlay">
+        <summary><span class="chev"></span><h2>27. Internal Massive Leverage Overlay</h2></summary>
+        <div class="secbody prose"><p><strong>This section is not automatically candidate-safe. It uses working knowledge developed inside this project.</strong></p>
+</div>
+      </details>
+      <details class="sec" id="known-massive-strengths-relevant-to-tvs">
+        <summary><span class="chev"></span><h2>Known Massive strengths relevant to TVS</h2></summary>
+        <div class="secbody prose"><ul>
+<li>2W/3W charging hardware</li>
+<li>charging-station development</li>
+<li>CPO operations</li>
+<li>CMS</li>
+<li>payments</li>
+<li>O&amp;M</li>
+<li>fleet charging</li>
+<li>Delhi-NCR operating focus</li>
+<li>Lucknow operational charging footprint</li>
+<li>ability to manage third-party stations</li>
+</ul>
+</div>
+      </details>
+      <details class="sec" id="most-valuable-overlap">
+        <summary><span class="chev"></span><h2>Most valuable overlap</h2></summary>
+        <div class="secbody prose"><h3>TVS Commercial Mobility</h3>
+<ul>
+<li></li>
+</ul>
+<h3>Massive CPO / Fleet Charging</h3>
+<ul>
+<li></li>
+</ul>
+<h3>UP / Delhi-NCR overlap</h3>
+<p>=</p>
+<h3><strong>Potential city/depot charging partnership</strong></h3>
+</div>
+      </details>
+      <details class="sec" id="highest-potential-proof-point">
+        <summary><span class="chev"></span><h2>Highest-potential proof point</h2></summary>
+        <div class="secbody prose"><p>If verified and approved for external use:</p>
+<blockquote>
+<p>Massive’s existing Lucknow operating network could convert a speculative pitch into a demonstrated city-level infrastructure proposition.</p>
+</blockquote>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="28-working-priority-assessment">
+        <summary><span class="chev"></span><h2>28. Working Priority Assessment</h2></summary>
+        <div class="secbody prose"><h3>Strategic fit</h3>
+<p><strong>High</strong></p>
+<h3>Timing</h3>
+<p><strong>High</strong></p>
+<ul>
+<li>E3W scaling</li>
+<li>IndianOil agreement</li>
+<li>Hyundai JDA</li>
+<li>fleet partnerships</li>
+<li>capacity expansion</li>
+</ul>
+<h3>Charging whitespace</h3>
+<p><strong>Medium–High in E3W; Low–Medium in consumer scooters</strong></p>
+<h3>Massive geographic fit</h3>
+<p><strong>High in Delhi-NCR / Lucknow</strong></p>
+<h3>Accessibility</h3>
+<p><strong>Medium</strong>
+Large OEM, but Rajat Gupta provides a clearly relevant business-unit target.</p>
+<h3>Commercial upside</h3>
+<p><strong>High if fleet/depot model scales</strong></p>
+<h3>Main risk</h3>
+<p>TVS may already have charging/infrastructure partners not visible publicly, and Massive must prove technical compatibility plus field-service scale.</p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="29-source-register">
+        <summary><span class="chev"></span><h2>29. Source Register</h2></summary>
+        <div class="secbody prose"></div>
+      </details>
+      <details class="sec" id="primary-official-tvs-sources">
+        <summary><span class="chev"></span><h2>Primary / official TVS sources</h2></summary>
+        <div class="secbody prose"><p><strong>[S1] One Millionth TVS iQube — 25 Jun 2026</strong><br><a href="https://www.tvsmotor.com/media/press-release/one-millionth-tvs-iqube-rolled-out-reflects-tvs-motors-role-in-shaping-indias-ev-transformation">https://www.tvsmotor.com/media/press-release/one-millionth-tvs-iqube-rolled-out-reflects-tvs-motors-role-in-shaping-indias-ev-transformation</a></p>
+<p><strong>[S2] TVS Integrated Annual Report 2025-26</strong><br><a href="https://www.tvsmotor.com/ar-25-26/tvs.html">https://www.tvsmotor.com/ar-25-26/tvs.html</a></p>
+<p><strong>[S3] FY26 Management Discussion &amp; Analysis</strong><br><a href="https://www.tvsmotor.com/ar-25-26/pdf/6.%20Statutory%20Reports/04.%20Management%20Discussion%20and%20Analysis.pdf">https://www.tvsmotor.com/ar-25-26/pdf/6.%20Statutory%20Reports/04.%20Management%20Discussion%20and%20Analysis.pdf</a></p>
+<p><strong>[S4] FY26 Directors’ Report</strong><br><a href="https://www.tvsmotor.com/ar-25-26/pdf/6.%20Statutory%20Reports/03.%20Directors%27%20Report.pdf">https://www.tvsmotor.com/ar-25-26/pdf/6.%20Statutory%20Reports/03.%20Directors%27%20Report.pdf</a></p>
+<p><strong>[S5] Q1 FY27 Results — 21 Jul 2026</strong><br><a href="https://www.tvsmotor.com/media/press-release/tvs-motor-records-38-precent-growth-in-revenue-and-highest-ever-profit-in-q1-2026-27">https://www.tvsmotor.com/media/press-release/tvs-motor-records-38-precent-growth-in-revenue-and-highest-ever-profit-in-q1-2026-27</a></p>
+<p><strong>[S6] TVS–IndianOil — 8 Jul 2026</strong><br><a href="https://www.tvsmotor.com/media/press-release/tvs-motor-company-and-indian-oil-corporation-limited-join-hands-to-accelerate-sustainable-last-mile-lpg-distribution-across-india">https://www.tvsmotor.com/media/press-release/tvs-motor-company-and-indian-oil-corporation-limited-join-hands-to-accelerate-sustainable-last-mile-lpg-distribution-across-india</a></p>
+<p><strong>[S7] Hyundai–TVS E3W JDA — 20 Apr 2026</strong><br><a href="https://www.tvsmotor.com/media/press-release/hyundai-motor-tvs-motor-partnership-electric-three-wheeler-commercialization-india">https://www.tvsmotor.com/media/press-release/hyundai-motor-tvs-motor-partnership-electric-three-wheeler-commercialization-india</a></p>
+<p><strong>[S8] TVS–Tata Power charging MoU</strong><br><a href="https://www.tvsmotor.com/media/press-release/tvs-motor-company-signs-mou-with-tata-power-to-collaborate-on-electric-two-wheeler-charging-eco-system-in-india">https://www.tvsmotor.com/media/press-release/tvs-motor-company-signs-mou-with-tata-power-to-collaborate-on-electric-two-wheeler-charging-eco-system-in-india</a></p>
+<p><strong>[S9] TVS King EV MAX</strong><br><a href="https://www.tvsmotor.com/three-wheelers/king-ev-max">https://www.tvsmotor.com/three-wheelers/king-ev-max</a></p>
+<p><strong>[S10] TVS King Kargo HD EV</strong><br><a href="https://www.tvsmotor.com/three-wheelers/king-kargo-ev-hd">https://www.tvsmotor.com/three-wheelers/king-kargo-ev-hd</a></p>
+<p><strong>[S11] TVS King FAQs</strong><br><a href="https://www.tvsmotor.com/three-wheelers/faq">https://www.tvsmotor.com/three-wheelers/faq</a></p>
+<p><strong>[S12] TVS Connect app listing</strong><br><a href="https://tvsconnectapi.tvsmotor.com/webpages-domestic/ContentPages/Appstorelink.html">https://tvsconnectapi.tvsmotor.com/webpages-domestic/ContentPages/Appstorelink.html</a></p>
+<p><strong>[S13] TVS manufacturing overview</strong><br><a href="https://www.tvsmotor.com/about-us/overview">https://www.tvsmotor.com/about-us/overview</a></p>
+<p><strong>[S14] TVS 3W dealer locator — Lucknow</strong><br><a href="https://3wdealers.tvsmotor.com/location/uttar-pradesh/lucknow">https://3wdealers.tvsmotor.com/location/uttar-pradesh/lucknow</a></p>
+<p><strong>[S15] Bright Onwheels TVS 3W — Lucknow</strong><br><a href="https://3wdealers.tvsmotor.com/bright-onwheels-private-limited-tvs-3-wheeler-motor-vehicle-dealer-tp-nagar-lucknow-477587/Home">https://3wdealers.tvsmotor.com/bright-onwheels-private-limited-tvs-3-wheeler-motor-vehicle-dealer-tp-nagar-lucknow-477587/Home</a></p>
+<p><strong>[S16] Shri Gajanan Maharaj Industries TVS 3W — Lucknow</strong><br><a href="https://3wdealers.tvsmotor.com/shri-gajanan-maharaj-industries-tvs-3-wheeler-shri-gajanan-maharaj-industries-motor-vehicle-dealer-transport-nagar-lucknow-395672/Home">https://3wdealers.tvsmotor.com/shri-gajanan-maharaj-industries-tvs-3-wheeler-shri-gajanan-maharaj-industries-motor-vehicle-dealer-transport-nagar-lucknow-395672/Home</a></p>
+</div>
+      </details>
+      <details class="sec" id="market-industry-sources">
+        <summary><span class="chev"></span><h2>Market / industry sources</h2></summary>
+        <div class="secbody prose"><p><strong>[S17] FADA-derived FY26 E2W data — Autocar Professional</strong><br><a href="https://www.autocarpro.in/news/india-e2w-registrations-rise-22-to-14-million-units-in-fy26-penetration-at-65-131923">https://www.autocarpro.in/news/india-e2w-registrations-rise-22-to-14-million-units-in-fy26-penetration-at-65-131923</a></p>
+<p><strong>[S18] TVS e3W H1 CY2025 sales — Autocar Professional</strong><br><a href="https://www.autocarpro.in/analysis-sales/tvs-king-ev-max-sells-5624-units-in-h1-cy2025-captures-155-3w-market-share-127363">https://www.autocarpro.in/analysis-sales/tvs-king-ev-max-sells-5624-units-in-h1-cy2025-captures-155-3w-market-share-127363</a></p>
+<p><strong>[S19] TVS 10,000 E3W milestone — Autocar Professional</strong><br><a href="https://www.autocarpro.in/news/exclusive-tvs-motor-sells-over-10000-electric-3-wheelers-in-eight-months-128368">https://www.autocarpro.in/news/exclusive-tvs-motor-sells-over-10000-electric-3-wheelers-in-eight-months-128368</a></p>
+<p><strong>[S20] TVS 18,000 E3W milestone — Autocar Professional</strong><br><a href="https://www.autocarpro.in/news/tvs-motor-sells-18000-e-3-wheelers-in-11-months-posts-new-high-in-november-130056">https://www.autocarpro.in/news/tvs-motor-sells-18000-e-3-wheelers-in-11-months-posts-new-high-in-november-130056</a></p>
+<p><strong>[S21] April 2026 E3W performance — Autocar Professional</strong><br><a href="https://www.autocarpro.in/analysis-sales/mahindra-last-mile-mobility-sells-10292-e-3ws-in-april-bajaj-and-tvs-clock-highest-monthly-sales-132379">https://www.autocarpro.in/analysis-sales/mahindra-last-mile-mobility-sells-10292-e-3ws-in-april-bajaj-and-tvs-clock-highest-monthly-sales-132379</a></p>
+<p><strong>[S22] King Kargo launch / 60% 2030 ambition — Financial Express</strong><br><a href="https://www.financialexpress.com/auto/electric-vehicles/tvs-enters-ev-cargo-segment-expects-evs-to-make-up-60-of-heavy-three-wheeler-sales-by-2030/3953972/lite/">https://www.financialexpress.com/auto/electric-vehicles/tvs-enters-ev-cargo-segment-expects-evs-to-make-up-60-of-heavy-three-wheeler-sales-by-2030/3953972/lite/</a></p>
+<p><strong>[S23] ALT Mobility — up to 3,000 TVS E3Ws</strong><br><a href="https://www.business-standard.com/markets/capital-market-news/tvs-motor-signs-mou-with-alt-mobility-125091500576_1.html">https://www.business-standard.com/markets/capital-market-news/tvs-motor-signs-mou-with-alt-mobility-125091500576_1.html</a></p>
+<p><strong>[S24] Kadam Mobility — 500 King EV MAX</strong><br><a href="https://auto.economictimes.indiatimes.com/news/commercial-vehicle/tvs-motor-signs-pact-with-kadam-mobility-to-deploy-500-e3ws-in-fy26/121596000">https://auto.economictimes.indiatimes.com/news/commercial-vehicle/tvs-motor-signs-pact-with-kadam-mobility-to-deploy-500-e3ws-in-fy26/121596000</a></p>
+<p><strong>[S25] OOR Cabs — 500 King EV MAX reported order</strong><br><a href="https://www.electrive.com/2025/05/23/india-tvs-motor-secures-an-order-for-500-electric-three-wheelers/">https://www.electrive.com/2025/05/23/india-tvs-motor-secures-an-order-for-500-electric-three-wheelers/</a></p>
+<p><strong>[S26] FY27 ₹3,500 crore capex</strong><br><a href="https://auto.economictimes.indiatimes.com/amp/news/two-wheelers/tvs-motor-to-invest-3500-crore-in-fy27-to-expand-capacity-boost-rd/131070698">https://auto.economictimes.indiatimes.com/amp/news/two-wheelers/tvs-motor-to-invest-3500-crore-in-fy27-to-expand-capacity-boost-rd/131070698</a></p>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="30-fact-check-status">
+        <summary><span class="chev"></span><h2>30. Fact-Check Status</h2></summary>
+        <div class="secbody prose"><ul>
+<li><input checked="" disabled="" type="checkbox"> FY26 E2W leadership confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> Q1 FY27 E2W growth confirmed through official release.</li>
+<li><input checked="" disabled="" type="checkbox"> One-million iQube milestone confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> 3,300+ touchpoints / 3,000+ cities confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> 5,000+ public charging ecosystem reference confirmed in annual-report material.</li>
+<li><input checked="" disabled="" type="checkbox"> Tata Power charging partnership confirmed historically.</li>
+<li><input checked="" disabled="" type="checkbox"> King EV MAX specs confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> King Kargo HD EV specs confirmed.</li>
+<li><input checked="" disabled="" type="checkbox"> King EV initial launch geography identified.</li>
+<li><input checked="" disabled="" type="checkbox"> Kargo first-phase geography identified.</li>
+<li><input checked="" disabled="" type="checkbox"> Lucknow TVS 3W dealer presence verified.</li>
+<li><input checked="" disabled="" type="checkbox"> IndianOil fleet partnership verified.</li>
+<li><input checked="" disabled="" type="checkbox"> ALT Mobility fleet MoU identified.</li>
+<li><input checked="" disabled="" type="checkbox"> Kadam Mobility fleet MoU identified.</li>
+<li><input checked="" disabled="" type="checkbox"> Hyundai JDA verified.</li>
+<li><input checked="" disabled="" type="checkbox"> Rajat Gupta current public role verified as of Jul 2026.</li>
+<li><input checked="" disabled="" type="checkbox"> Sharad Mishra current public role verified as of Apr 2026.</li>
+<li><input disabled="" type="checkbox"> Exact King EV/Kargo charging connector standard unresolved.</li>
+<li><input disabled="" type="checkbox"> Current 2026 Tata Power partnership operational scope unresolved.</li>
+<li><input disabled="" type="checkbox"> City-level King registrations unresolved.</li>
+<li><input disabled="" type="checkbox"> Existing commercial-E3W charging vendors unresolved.</li>
+<li><input disabled="" type="checkbox"> Dealer charging equipment/vendor map unresolved.</li>
+<li><input disabled="" type="checkbox"> Public availability / compatibility of Massive hardware with King unresolved.</li>
+</ul>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="31-bottom-line-research-judgment">
+        <summary><span class="chev"></span><h2>31. Bottom-Line Research Judgment</h2></summary>
+        <div class="secbody prose"><p>TVS is not compelling because it “makes EVs and therefore needs chargers.”</p>
+<p>It is compelling because:</p>
+<ol>
+<li><strong>TVS has achieved real E2W scale.</strong></li>
+<li><strong>It is rapidly building E3W scale.</strong></li>
+<li><strong>E3Ws create an operational charging problem rather than only a consumer convenience problem.</strong></li>
+<li><strong>TVS is actively putting those vehicles into fleets through partners.</strong></li>
+<li><strong>Several priority TVS E3W geographies overlap with Massive’s strongest known operating markets.</strong></li>
+<li><strong>A city/depot pilot can be defined without requiring TVS to replace its existing nationwide charging relationships.</strong></li>
+</ol>
+<p>The strongest current strategic thesis is therefore:</p>
+<blockquote>
+<p><strong>Approach TVS through Commercial Mobility, not through a generic EV charging pitch. Start with a high-utilisation E3W charging use case in Lucknow or Delhi-NCR, prove infrastructure uptime and economics, and use that operating proof to earn a larger role in TVS’s commercial EV ecosystem.</strong></p>
+</blockquote>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>

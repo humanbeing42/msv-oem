@@ -1,0 +1,1580 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Industry Glossary — Massive — OEM Partnership Assignment</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230f7a52%22%2F%3E%3Cpath%20d%3D%22M18.4%205%209%2018h5.6L13.2%2027%2023%2013.4h-5.7z%22%20fill%3D%22%23fff%22%2F%3E%3C%2Fsvg%3E">
+<style>/* ============================================================
+   Markdown viewer — documentation layout
+   Sidebar table of contents + collapsible sections.
+   No external fonts, scripts or assets. Works from file://
+   ============================================================ */
+
+:root {
+  --bg:        #ffffff;
+  --side:      #fafaf9;
+  --ink:       #1b1f23;
+  --ink-2:     #363c44;
+  --muted:     #6b7280;
+  --faint:     #9aa1ab;
+  --line:      #e5e7e4;
+  --line-soft: #f0f1ef;
+  --accent:    #0f7a52;
+  --accent-bg: #eef6f2;
+  --code-bg:   #f4f5f3;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --side-w: 300px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #111417;
+    --side:      #0d1013;
+    --ink:       #e8ebec;
+    --ink-2:     #bcc2c8;
+    --muted:     #8d959d;
+    --faint:     #6d757d;
+    --line:      #242a2f;
+    --line-soft: #1a1f23;
+    --accent:    #4cc490;
+    --accent-bg: #14261f;
+    --code-bg:   #191d21;
+  }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink-2);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- shell --------------------------------------- */
+
+.layout { display: flex; align-items: flex-start; }
+
+.sidebar {
+  width: var(--side-w); flex: none;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: var(--side); border-right: 1px solid var(--line);
+  padding: 26px 0 60px;
+}
+.sidebar::-webkit-scrollbar { width: 8px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--line); border-radius: 4px; }
+
+.brand { padding: 0 22px 20px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+.brand .t { display: block; font-size: 15px; font-weight: 650; color: var(--ink); line-height: 1.35; }
+.brand .s { display: block; font-size: 12.5px; color: var(--faint); margin-top: 4px; }
+.brand a { color: inherit; }
+.brand a:hover { text-decoration: none; color: var(--accent); }
+
+.nav { padding: 6px 12px 0; }
+.nav .group { margin-bottom: 2px; }
+.nav .group > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: center; gap: 8px;
+  padding: 7px 10px; border-radius: 7px;
+  font-size: 14px; font-weight: 650; color: var(--ink);
+}
+.nav .group > summary::-webkit-details-marker { display: none; }
+.nav .group > summary:hover { background: var(--line-soft); }
+.nav .group[open] > summary .chev { transform: rotate(90deg); }
+.chev {
+  flex: none; width: 9px; height: 9px; transition: transform .15s ease;
+  border-right: 1.5px solid var(--faint); border-bottom: 1.5px solid var(--faint);
+  transform: rotate(-45deg); margin-left: 2px; margin-right: 2px;
+}
+.nav .group > summary .lbl { flex: 1; }
+.nav .group.current > summary { color: var(--accent); }
+
+.nav ul { list-style: none; margin: 2px 0 10px; padding: 0 0 0 20px; }
+.nav ul li a {
+  display: block; padding: 5px 10px; border-radius: 6px;
+  font-size: 13.5px; color: var(--muted); line-height: 1.45;
+  border-left: 2px solid transparent; margin-left: -2px;
+}
+.nav ul li a:hover { color: var(--ink); background: var(--line-soft); text-decoration: none; }
+.nav ul li a.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-bg); font-weight: 600; }
+
+.nav .sub { margin: 0 0 4px; }
+.nav .sub > summary {
+  list-style: none; cursor: pointer; display: flex; align-items: center; gap: 8px;
+  padding: 5px 10px 5px 10px; margin-left: 8px; border-radius: 6px;
+  font-size: 13.5px; font-weight: 600; color: var(--muted);
+}
+.nav .sub > summary::-webkit-details-marker { display: none; }
+.nav .sub > summary:hover { background: var(--line-soft); color: var(--ink); }
+.nav .sub[open] > summary .chev { transform: rotate(90deg); }
+.nav .sub ul { padding-left: 28px; }
+
+.navnote { padding: 14px 22px 0; margin-top: 10px; border-top: 1px solid var(--line); font-size: 12px; color: var(--faint); line-height: 1.5; }
+
+/* ---------- main ---------------------------------------- */
+
+.main { flex: 1; min-width: 0; }
+.page { max-width: 860px; padding: 46px 56px 100px; }
+
+.pagehead { margin: 0 0 30px; padding-bottom: 24px; border-bottom: 1px solid var(--line); }
+.eyebrow { font-size: 11.5px; letter-spacing: .13em; text-transform: uppercase; color: var(--accent); font-weight: 700; margin: 0 0 10px; }
+.pagehead h1 { font-size: clamp(27px, 4vw, 36px); line-height: 1.18; letter-spacing: -.02em; color: var(--ink); margin: 0; font-weight: 680; }
+.pagehead .src { margin: 12px 0 0; font-size: 13px; color: var(--faint); font-family: var(--mono); }
+
+.toolbar { display: flex; gap: 8px; align-items: center; margin: 0 0 26px; flex-wrap: wrap; }
+.toolbar button {
+  font: inherit; font-size: 13px; font-weight: 550;
+  padding: 6px 13px; border-radius: 7px; cursor: pointer;
+  border: 1px solid var(--line); background: var(--bg); color: var(--muted);
+}
+.toolbar button:hover { color: var(--ink); border-color: var(--faint); }
+.toolbar .count { font-size: 12.5px; color: var(--faint); margin-left: auto; }
+
+/* ---------- collapsible sections ------------------------ */
+
+.sec { border-bottom: 1px solid var(--line); scroll-margin-top: 12px; }
+.sec:first-of-type { border-top: 1px solid var(--line); }
+.sec > summary {
+  list-style: none; cursor: pointer;
+  display: flex; align-items: baseline; gap: 12px;
+  padding: 17px 4px; margin: 0;
+}
+.sec > summary::-webkit-details-marker { display: none; }
+.sec > summary:hover { background: var(--line-soft); }
+.sec > summary h2 {
+  margin: 0; font-size: 19.5px; font-weight: 650; letter-spacing: -.015em;
+  color: var(--ink); line-height: 1.35; flex: 1;
+}
+.sec > summary .chev { align-self: center; border-color: var(--muted); }
+.sec[open] > summary .chev { transform: rotate(45deg); }
+.sec[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.secbody { padding: 22px 4px 34px; }
+
+/* ---------- rendered markdown --------------------------- */
+
+.prose { font-size: 16px; color: var(--ink-2); }
+.prose > :first-child { margin-top: 0 !important; }
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5 {
+  color: var(--ink); font-weight: 660; letter-spacing: -.012em; line-height: 1.3;
+  scroll-margin-top: 16px;
+}
+.prose h1 { font-size: 24px; margin: 40px 0 14px; }
+.prose h2 { font-size: 20px; margin: 36px 0 13px; padding-bottom: 8px; border-bottom: 1px solid var(--line-soft); }
+.prose h3 { font-size: 17px; margin: 30px 0 11px; }
+.prose h4 { font-size: 15.5px; margin: 24px 0 9px; }
+.prose h5 { font-size: 14.5px; margin: 20px 0 8px; color: var(--muted); }
+.prose p { margin: 0 0 15px; }
+.prose strong { color: var(--ink); font-weight: 650; }
+.prose em { font-style: italic; }
+.prose ul, .prose ol { margin: 0 0 16px; padding-left: 24px; }
+.prose li { margin: 0 0 6px; }
+.prose li > ul, .prose li > ol { margin-top: 6px; }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: 30px 0; }
+.prose li:has(> input[type="checkbox"]) { list-style: none; margin-left: -21px; }
+.prose input[type="checkbox"] { margin-right: 9px; accent-color: var(--accent); vertical-align: baseline; }
+.prose img { max-width: 100%; height: auto; }
+
+.prose blockquote {
+  margin: 0 0 18px; padding: 13px 18px;
+  background: var(--accent-bg); border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0; color: var(--ink-2);
+}
+.prose blockquote > :last-child { margin-bottom: 0; }
+.prose blockquote strong { color: var(--ink); }
+
+.prose code {
+  font-family: var(--mono); font-size: .875em; background: var(--code-bg);
+  padding: 2px 6px; border-radius: 5px; color: var(--ink); word-break: break-word;
+}
+.prose pre { background: var(--code-bg); padding: 15px 17px; border-radius: 9px; overflow-x: auto; margin: 0 0 18px; }
+.prose pre code { background: none; padding: 0; font-size: 13.5px; }
+
+.tablewrap { overflow-x: auto; margin: 0 0 20px; border: 1px solid var(--line); border-radius: 10px; }
+.prose table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.prose thead th {
+  background: var(--side); text-align: left; font-weight: 650; color: var(--ink);
+  padding: 11px 14px; border-bottom: 1px solid var(--line); white-space: nowrap;
+}
+.prose tbody td { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); vertical-align: top; line-height: 1.5; }
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:hover td { background: var(--line-soft); }
+
+/* ---------- contents page ------------------------------- */
+
+.cards { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
+.cards a {
+  display: block; padding: 18px 20px; border: 1px solid var(--line);
+  border-radius: 11px; color: var(--ink);
+}
+.cards a:hover { border-color: var(--accent); text-decoration: none; }
+.cards .t { font-size: 16.5px; font-weight: 650; display: block; margin-bottom: 4px; }
+.cards .d { font-size: 14px; color: var(--muted); }
+
+/* ---------- mobile -------------------------------------- */
+
+.menutoggle { display: none; }
+.menubar { display: none; }
+
+@media (max-width: 900px) {
+  .layout { display: block; }
+  .menubar {
+    display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 30;
+    padding: 11px 18px; background: var(--bg); border-bottom: 1px solid var(--line);
+  }
+  .menubar label {
+    font-size: 13.5px; font-weight: 600; color: var(--ink); cursor: pointer;
+    border: 1px solid var(--line); border-radius: 7px; padding: 5px 12px;
+  }
+  .menubar .now { font-size: 13px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .sidebar {
+    display: none; position: static; width: auto; height: auto;
+    border-right: 0; border-bottom: 1px solid var(--line);
+  }
+  #menu:checked ~ .layout .sidebar { display: block; }
+  .page { padding: 26px 20px 70px; }
+  .sec > summary h2 { font-size: 17.5px; }
+}
+
+/* ---------- print --------------------------------------- */
+
+@media print {
+  .sidebar, .toolbar, .menubar { display: none !important; }
+  body { font-size: 10.5pt; color: #000; background: #fff; }
+  .page { max-width: none; padding: 0; }
+  .sec > summary { break-after: avoid; }
+  .sec > summary .chev { display: none; }
+  .tablewrap, .prose blockquote, .prose pre { break-inside: avoid; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<input type="checkbox" id="menu" class="menutoggle" hidden>
+<div class="menubar"><label for="menu">☰&nbsp; Contents</label><span class="now">EV Industry Glossary</span></div>
+<div class="layout">
+  <aside class="sidebar">
+    <div class="brand"><a href="../index.html"><span class="t">Massive — OEM Partnership Assignment</span><span class="s">Answers and supporting research</span></a></div>
+    <nav class="nav">
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-1-strategic-fit.html" style="color:inherit">Part 1 — Strategic Fit</a></span></summary>
+        <ul><li><a href="../part-1-strategic-fit.html#tvs">TVS Motor Company</a></li><li><a href="../part-1-strategic-fit.html#vida">Hero VIDA</a></li><li><a href="../part-1-strategic-fit.html#river">River Mobility</a></li><li><a href="../part-1-strategic-fit.html#kia">Kia India</a></li><li><a href="../part-1-strategic-fit.html#bmw">BMW India</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-2-contacts.html" style="color:inherit">Part 2 — Contacts, Ranked</a></span></summary>
+        <ul><li><a href="../part-2-contacts.html#contact-list-at-a-glance">Contact List — At a Glance</a></li><li><a href="../part-2-contacts.html#other-leads-wider-contact-network">Other Leads — Wider Contact Network</a></li><li><a href="../part-2-contacts.html#1-tvs-motor-company">1. TVS Motor Company</a></li><li><a href="../part-2-contacts.html#2-hero-vida">2. Hero VIDA</a></li><li><a href="../part-2-contacts.html#3-river-mobility">3. River Mobility</a></li><li><a href="../part-2-contacts.html#4-kia-india">4. Kia India</a></li><li><a href="../part-2-contacts.html#5-bmw-india">5. BMW India</a></li><li><a href="../part-2-contacts.html#overall-contact-logic">Overall Contact Logic</a></li><li><a href="../part-2-contacts.html#official-public-outreach-routes">Official Public Outreach Routes</a></li></ul>
+      </details>
+      <details class="group">
+        <summary><span class="chev"></span><span class="lbl"><a href="../part-3-ranking.html" style="color:inherit">Part 3 — Overall Priority</a></span></summary>
+        <ul><li><a href="../part-3-ranking.html#1-tvs-motor-company-1-priority-aggressive-reachout">1. TVS Motor Company — #1 Priority | Aggressive Reachout</a></li><li><a href="../part-3-ranking.html#2-kia-india-high-priority-warm-and-structurally-open">2. Kia India — High Priority | Warm and Structurally Open</a></li><li><a href="../part-3-ranking.html#3-hero-vida-high-potential-strategic-entry-into-a-larger-eco">3. Hero VIDA — High Potential | Strategic Entry into a Larger Ecosystem</a></li><li><a href="../part-3-ranking.html#4-river-mobility-attractive-emerging-partnership-build-early">4. River Mobility — Attractive Emerging Partnership | Build Early</a></li><li><a href="../part-3-ranking.html#5-bmw-india-selective-opportunity-low-immediate-priority">5. BMW India — Selective Opportunity | Low Immediate Priority</a></li><li><a href="../part-3-ranking.html#overall-ranking">Overall Ranking</a></li></ul>
+      </details>
+      <details class="group current" open>
+        <summary><span class="chev"></span><span class="lbl">Research appendix</span></summary>
+        
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">TVS Motor Company</span></summary>
+          <ul><li><a href="../research/tvs-base-research.html">Base Research File</a></li><li><a href="../research/tvs-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/tvs-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/tvs-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/tvs-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/tvs-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/tvs-contact-validation.html">Contact Validation</a></li><li><a href="../research/tvs-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Hero VIDA</span></summary>
+          <ul><li><a href="../research/vida-base-research.html">Base Research File</a></li><li><a href="../research/vida-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/vida-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/vida-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/vida-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/vida-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/vida-contact-validation.html">Contact Validation</a></li><li><a href="../research/vida-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">River Mobility</span></summary>
+          <ul><li><a href="../research/river-base-research.html">Base Research File</a></li><li><a href="../research/river-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/river-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/river-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/river-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/river-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/river-contact-validation.html">Contact Validation</a></li><li><a href="../research/river-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">Kia India</span></summary>
+          <ul><li><a href="../research/kia-base-research.html">Base Research File</a></li><li><a href="../research/kia-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/kia-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/kia-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/kia-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/kia-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/kia-contact-validation.html">Contact Validation</a></li><li><a href="../research/kia-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub">
+          <summary><span class="chev"></span><span class="lbl">BMW India</span></summary>
+          <ul><li><a href="../research/bmw-base-research.html">Base Research File</a></li><li><a href="../research/bmw-deep-dive-dossier.html">Deep-Dive Research Dossier</a></li><li><a href="../research/bmw-gap-diagnosis.html">Charging Gap Diagnosis</a></li><li><a href="../research/bmw-problem-ownership.html">Problem Ownership Map</a></li><li><a href="../research/bmw-hypothesis.html">Partnership Hypothesis</a></li><li><a href="../research/bmw-contact-longlist.html">Contact Longlist</a></li><li><a href="../research/bmw-contact-validation.html">Contact Validation</a></li><li><a href="../research/bmw-final-two.html">Final Two Contacts</a></li></ul>
+        </details>
+        <details class="sub" open>
+          <summary><span class="chev"></span><span class="lbl">Logbook</span></summary>
+          <ul><li><a href="../research/logbook-logbook.html">Project Logbook</a></li><li><a href="../research/logbook-task-list.html">Actionable Task List</a></li><li><a href="../research/logbook-glossary.html" class="on">EV Industry Glossary</a></li></ul>
+        </details>
+      </details></nav>
+    <p class="navnote">Rendered from the original markdown files. Nothing has been edited or summarised.</p>
+  </aside>
+  <main class="main">
+    <div class="page">
+      <header class="pagehead">
+        <p class="eyebrow">Logbook · Research appendix</p>
+        <h1>EV Industry Glossary</h1>
+        <p class="src">EV_Industry_Glossary.md</p>
+      </header>
+      
+      <div class="toolbar">
+        <button type="button" id="expandAll">Expand all</button>
+        <button type="button" id="collapseAll">Collapse all</button>
+        <span class="count">9 sections &middot; Ctrl+P to save as PDF</span>
+      </div>
+      
+      <details class="sec" id="level-01" open>
+        <summary><span class="chev"></span><h2>Level 01</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Electricity</td>
+<td>Energy medium used by the EV</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>Quantity of ability to do work</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Rate at which energy is transferred/used</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Unit of power</td>
+</tr>
+<tr>
+<td>kW</td>
+<td>1,000 W; EV power unit</td>
+</tr>
+<tr>
+<td>Wh</td>
+<td>Unit of energy</td>
+</tr>
+<tr>
+<td>kWh</td>
+<td>1,000 Wh; common battery-energy unit</td>
+</tr>
+<tr>
+<td>Battery</td>
+<td>Stores EV energy</td>
+</tr>
+<tr>
+<td>Battery Pack</td>
+<td>Complete vehicle battery assembly</td>
+</tr>
+<tr>
+<td>Electric Motor</td>
+<td>Converts electricity into motion</td>
+</tr>
+<tr>
+<td>Power Electronics</td>
+<td>Control and convert electrical power</td>
+</tr>
+<tr>
+<td>Inverter</td>
+<td>Key power-electronics interface controlling motor power</td>
+</tr>
+<tr>
+<td>Charging System</td>
+<td>Enables external energy to recharge battery</td>
+</tr>
+<tr>
+<td>Thermal Management</td>
+<td>Controls component temperature</td>
+</tr>
+<tr>
+<td>BMS</td>
+<td>Manages the battery</td>
+</tr>
+<tr>
+<td>VCU</td>
+<td>Coordinates vehicle functions</td>
+</tr>
+<tr>
+<td>Software</td>
+<td>Controls/supports vehicle behaviour</td>
+</tr>
+<tr>
+<td>Battery Capacity</td>
+<td>Stored energy, usually kWh</td>
+</tr>
+<tr>
+<td>Motor Power</td>
+<td>Propulsion power, usually kW</td>
+</tr>
+<tr>
+<td>Range</td>
+<td>Distance vehicle can travel</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>Energy used per distance or distance per energy</td>
+</tr>
+<tr>
+<td>Wh/km</td>
+<td>Energy consumed per km</td>
+</tr>
+<tr>
+<td>km/kWh</td>
+<td>Distance travelled per kWh</td>
+</tr>
+<tr>
+<td>Charging Power</td>
+<td>Rate of energy transfer during charging</td>
+</tr>
+<tr>
+<td>Charging Time</td>
+<td>Time needed between specified SoCs</td>
+</tr>
+<tr>
+<td>SoC</td>
+<td>How full the battery currently is</td>
+</tr>
+<tr>
+<td>ICE</td>
+<td>Combustion-powered vehicle</td>
+</tr>
+<tr>
+<td>HEV</td>
+<td>Engine + electric hybrid; normally no plug</td>
+</tr>
+<tr>
+<td>PHEV</td>
+<td>Plug-in hybrid</td>
+</tr>
+<tr>
+<td>BEV</td>
+<td>Fully battery-electric vehicle</td>
+</tr>
+<tr>
+<td>FCEV</td>
+<td>Fuel-cell-powered electric vehicle</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-02">
+        <summary><span class="chev"></span><h2>Level 02</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vehicle Segment</td>
+<td>Category of vehicle</td>
+</tr>
+<tr>
+<td>Use Case</td>
+<td>What the vehicle is actually used for</td>
+</tr>
+<tr>
+<td>Personal Mobility</td>
+<td>Vehicle used for personal transportation</td>
+</tr>
+<tr>
+<td>Commercial Mobility</td>
+<td>Vehicle used for economic activity</td>
+</tr>
+<tr>
+<td>Fleet</td>
+<td>Group of vehicles managed collectively</td>
+</tr>
+<tr>
+<td>2W</td>
+<td>Two-wheeler</td>
+</tr>
+<tr>
+<td>Electric Scooter</td>
+<td>Electric scooter-format 2W</td>
+</tr>
+<tr>
+<td>Electric Motorcycle</td>
+<td>Electric motorcycle-format 2W</td>
+</tr>
+<tr>
+<td>Commercial/Fleet 2W</td>
+<td>2W used for business operations</td>
+</tr>
+<tr>
+<td>3W</td>
+<td>Three-wheeler</td>
+</tr>
+<tr>
+<td>E-Rickshaw</td>
+<td>Electric passenger three-wheeler</td>
+</tr>
+<tr>
+<td>Passenger 3W</td>
+<td>3W used to transport people</td>
+</tr>
+<tr>
+<td>Cargo 3W</td>
+<td>3W used to transport goods</td>
+</tr>
+<tr>
+<td>Last Mile</td>
+<td>Final stage of a transport/distribution journey</td>
+</tr>
+<tr>
+<td>Last-Mile Delivery</td>
+<td>Final delivery stage to the recipient</td>
+</tr>
+<tr>
+<td>Passenger Vehicle</td>
+<td>Vehicle primarily for carrying people</td>
+</tr>
+<tr>
+<td>Mass-Market EV</td>
+<td>Broad-volume/value-oriented passenger EV</td>
+</tr>
+<tr>
+<td>Premium EV</td>
+<td>Higher-positioned EV with enhanced experience/features</td>
+</tr>
+<tr>
+<td>Luxury EV</td>
+<td>High-end EV centred on premium experience/brand</td>
+</tr>
+<tr>
+<td>Commercial Vehicle</td>
+<td>Vehicle primarily used for economic activity</td>
+</tr>
+<tr>
+<td>LCV</td>
+<td>Light Commercial Vehicle</td>
+</tr>
+<tr>
+<td>Electric Truck</td>
+<td>Battery-electric commercial truck</td>
+</tr>
+<tr>
+<td>Electric Bus</td>
+<td>Battery-electric passenger bus</td>
+</tr>
+<tr>
+<td>Fleet Vehicle</td>
+<td>Individual vehicle within a managed fleet</td>
+</tr>
+<tr>
+<td>Daily Running</td>
+<td>Distance travelled per operating day</td>
+</tr>
+<tr>
+<td>Dwell Time</td>
+<td>Time vehicle remains stationary</td>
+</tr>
+<tr>
+<td>Vehicle Utilisation</td>
+<td>How intensely the vehicle is used</td>
+</tr>
+<tr>
+<td>Payload</td>
+<td>Passengers/goods being carried</td>
+</tr>
+<tr>
+<td>Route Predictability</td>
+<td>How predictable vehicle movements are</td>
+</tr>
+<tr>
+<td>Charging Location</td>
+<td>Place where vehicle receives energy</td>
+</tr>
+<tr>
+<td>Charging Power Requirement</td>
+<td>Rate needed to replenish required energy</td>
+</tr>
+<tr>
+<td>Vehicle Downtime</td>
+<td>Time vehicle cannot perform intended work</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-03">
+        <summary><span class="chev"></span><h2>Level 03</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Battery Cell</td>
+<td>Smallest electrochemical storage unit</td>
+</tr>
+<tr>
+<td>Battery Module</td>
+<td>Group of cells</td>
+</tr>
+<tr>
+<td>Battery Pack</td>
+<td>Complete traction-battery assembly</td>
+</tr>
+<tr>
+<td>BMS</td>
+<td>Electronic battery-management system</td>
+</tr>
+<tr>
+<td>Battery Chemistry</td>
+<td>Materials/reactions defining battery behaviour</td>
+</tr>
+<tr>
+<td>Lithium-ion</td>
+<td>Broad rechargeable battery family used in EVs</td>
+</tr>
+<tr>
+<td>LFP</td>
+<td>Lithium iron phosphate chemistry</td>
+</tr>
+<tr>
+<td>NMC</td>
+<td>Nickel manganese cobalt chemistry</td>
+</tr>
+<tr>
+<td>Energy Density</td>
+<td>Energy stored relative to weight/volume</td>
+</tr>
+<tr>
+<td>Battery Degradation</td>
+<td>Gradual loss of battery capability</td>
+</tr>
+<tr>
+<td>Battery Cycle</td>
+<td>Cumulative use equal to roughly one full capacity</td>
+</tr>
+<tr>
+<td>Cycle Life</td>
+<td>Number of cycles before defined ageing threshold</td>
+</tr>
+<tr>
+<td>SoH</td>
+<td>Battery condition relative to new</td>
+</tr>
+<tr>
+<td>Thermal Management</td>
+<td>Heating/cooling of battery/components</td>
+</tr>
+<tr>
+<td>Battery Temperature</td>
+<td>Battery&#39;s thermal condition</td>
+</tr>
+<tr>
+<td>Fast Charging</td>
+<td>High-power battery replenishment</td>
+</tr>
+<tr>
+<td>C-rate</td>
+<td>Charge/discharge rate relative to battery capacity</td>
+</tr>
+<tr>
+<td>Battery Warranty</td>
+<td>OEM protection covering defined battery issues</td>
+</tr>
+<tr>
+<td>Capacity Retention</td>
+<td>Remaining capacity relative to original</td>
+</tr>
+<tr>
+<td>Battery Capacity</td>
+<td>Total stored electrical energy, usually kWh</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-04">
+        <summary><span class="chev"></span><h2>Level 04</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC</td>
+<td>Alternating current from grid/building supply</td>
+</tr>
+<tr>
+<td>DC</td>
+<td>Direct current used by battery</td>
+</tr>
+<tr>
+<td>AC-to-DC Conversion</td>
+<td>Transformation required before battery storage</td>
+</tr>
+<tr>
+<td>OBC</td>
+<td>Vehicle&#39;s onboard AC-to-DC charging hardware</td>
+</tr>
+<tr>
+<td>Off-Board Charger</td>
+<td>Conversion equipment outside vehicle</td>
+</tr>
+<tr>
+<td>AC Charging</td>
+<td>AC supplied to vehicle; OBC converts it</td>
+</tr>
+<tr>
+<td>DC Charging</td>
+<td>External equipment supplies DC to battery system</td>
+</tr>
+<tr>
+<td>DC Fast Charging</td>
+<td>High-power DC energy replenishment</td>
+</tr>
+<tr>
+<td>Home Charging</td>
+<td>Charging at residence</td>
+</tr>
+<tr>
+<td>Workplace Charging</td>
+<td>Charging while parked at work</td>
+</tr>
+<tr>
+<td>Destination Charging</td>
+<td>Charging while visiting another destination</td>
+</tr>
+<tr>
+<td>Public Charging</td>
+<td>Publicly accessible charging</td>
+</tr>
+<tr>
+<td>Highway Charging</td>
+<td>Charging supporting long-distance travel</td>
+</tr>
+<tr>
+<td>Fleet Charging</td>
+<td>Charging managed for groups of commercial vehicles</td>
+</tr>
+<tr>
+<td>Charging Power</td>
+<td>Rate of energy transfer, kW</td>
+</tr>
+<tr>
+<td>Maximum Charging Power</td>
+<td>Highest possible charging rate</td>
+</tr>
+<tr>
+<td>Actual Charging Power</td>
+<td>Power being delivered at a moment</td>
+</tr>
+<tr>
+<td>Charging Curve</td>
+<td>Charging power over course of session</td>
+</tr>
+<tr>
+<td>Taper</td>
+<td>Reduction in charging power</td>
+</tr>
+<tr>
+<td>Top-Up</td>
+<td>Partial energy replenishment</td>
+</tr>
+<tr>
+<td>LEV</td>
+<td>Light electric vehicle</td>
+</tr>
+<tr>
+<td>Portable Charger</td>
+<td>Carryable plug-in charging equipment</td>
+</tr>
+<tr>
+<td>Type 6</td>
+<td>Light-EV connector/standard family; detail in L05</td>
+</tr>
+<tr>
+<td>Type 7</td>
+<td>Light-EV combined-interface standard family; detail in L05</td>
+</tr>
+<tr>
+<td>LECCS</td>
+<td>Light Electric Combined Charging System</td>
+</tr>
+<tr>
+<td>Plug-In Charging</td>
+<td>Battery charges while installed in vehicle</td>
+</tr>
+<tr>
+<td>Battery Swapping</td>
+<td>Depleted battery exchanged for charged battery</td>
+</tr>
+</tbody></table></div>
+<hr>
+<p>Level 05</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Charging Interface</td>
+<td>Boundary connecting EV and charging equipment</td>
+</tr>
+<tr>
+<td>Vehicle Inlet</td>
+<td>Charging receptacle fixed to vehicle</td>
+</tr>
+<tr>
+<td>Vehicle Connector</td>
+<td>Cable-end device inserted into vehicle</td>
+</tr>
+<tr>
+<td>Plug</td>
+<td>Accessory mating with a socket</td>
+</tr>
+<tr>
+<td>Socket</td>
+<td>Receptacle accepting compatible plug</td>
+</tr>
+<tr>
+<td>Charging Cable</td>
+<td>Carries charging power/signalling</td>
+</tr>
+<tr>
+<td>Vehicle Coupler</td>
+<td>Connector + corresponding vehicle inlet</td>
+</tr>
+<tr>
+<td>Type 2</td>
+<td>Standard AC charging-interface family</td>
+</tr>
+<tr>
+<td>CCS</td>
+<td>Combined Charging System</td>
+</tr>
+<tr>
+<td>CCS2 / Combo 2</td>
+<td>Combined Type-2-based AC/DC interface, widely associated with DC fast charging</td>
+</tr>
+<tr>
+<td>Type 6</td>
+<td>Indian light-EV DC interface</td>
+</tr>
+<tr>
+<td>Type 7</td>
+<td>Indian light-EV combined AC/DC interface</td>
+</tr>
+<tr>
+<td>LECCS</td>
+<td>Light Electric Combined Charging System</td>
+</tr>
+<tr>
+<td>Mechanical Compatibility</td>
+<td>Does it physically fit?</td>
+</tr>
+<tr>
+<td>Electrical Compatibility</td>
+<td>Can it electrically operate safely?</td>
+</tr>
+<tr>
+<td>Power Compatibility</td>
+<td>Can vehicle accept available power?</td>
+</tr>
+<tr>
+<td>Communication Compatibility</td>
+<td>Can EV and EVSE coordinate charging?</td>
+</tr>
+<tr>
+<td>Charging Compatibility</td>
+<td>Can the complete charging session work?</td>
+</tr>
+<tr>
+<td>Interoperability</td>
+<td>Different compliant products/systems can work together</td>
+</tr>
+<tr>
+<td>CHAdeMO</td>
+<td>Alternative DC fast-charging standard</td>
+</tr>
+<tr>
+<td>GB/T</td>
+<td>Chinese charging-standard family</td>
+</tr>
+<tr>
+<td>Bharat AC-001</td>
+<td>Earlier Indian AC charging specification</td>
+</tr>
+<tr>
+<td>Bharat DC-001</td>
+<td>Earlier Indian DC charging specification</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-06">
+        <summary><span class="chev"></span><h2>Level 06</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Site</td>
+<td>Physical charging location</td>
+</tr>
+<tr>
+<td>Site Host</td>
+<td>Organisation controlling/providing the property</td>
+</tr>
+<tr>
+<td>Parking Bay</td>
+<td>Space occupied by charging vehicle</td>
+</tr>
+<tr>
+<td>Charging Station</td>
+<td>Whole charging location</td>
+</tr>
+<tr>
+<td>Electricity Connection</td>
+<td>Supply feeding the site</td>
+</tr>
+<tr>
+<td>Electrical Load</td>
+<td>Power demanded by equipment</td>
+</tr>
+<tr>
+<td>Available Capacity</td>
+<td>Spare electrical capacity at site</td>
+</tr>
+<tr>
+<td>Transformer</td>
+<td>Changes electrical voltage levels</td>
+</tr>
+<tr>
+<td>Electrical Distribution</td>
+<td>Routes power around site</td>
+</tr>
+<tr>
+<td>EVSE</td>
+<td>Electric Vehicle Supply Equipment</td>
+</tr>
+<tr>
+<td>Charger</td>
+<td>Equipment supplying controlled charging power</td>
+</tr>
+<tr>
+<td>Charging Point</td>
+<td>Position/interface capable of charging an EV</td>
+</tr>
+<tr>
+<td>Connector</td>
+<td>Physical interface plugged into vehicle</td>
+</tr>
+<tr>
+<td>Civil Work</td>
+<td>Physical construction/site preparation</td>
+</tr>
+<tr>
+<td>Electrical Installation</td>
+<td>Connection of charger into safe electrical system</td>
+</tr>
+<tr>
+<td>Cabling</td>
+<td>Conductors carrying electrical power/signals</td>
+</tr>
+<tr>
+<td>Earthing</td>
+<td>Electrical safety connection to earth</td>
+</tr>
+<tr>
+<td>Protection Equipment</td>
+<td>Equipment responding to unsafe electrical conditions</td>
+</tr>
+<tr>
+<td>Internet Connectivity</td>
+<td>Data connection for networked operation</td>
+</tr>
+<tr>
+<td>CMS</td>
+<td>Backend charging-management software</td>
+</tr>
+<tr>
+<td>Remote Monitoring</td>
+<td>Observing equipment from a distance</td>
+</tr>
+<tr>
+<td>Payment System</td>
+<td>Collects/manages charging payments</td>
+</tr>
+<tr>
+<td>Tariff</td>
+<td>Price charged for service</td>
+</tr>
+<tr>
+<td>Signage</td>
+<td>Guidance/identification around station</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Measures preventing harmful operation</td>
+</tr>
+<tr>
+<td>Maintenance</td>
+<td>Work keeping equipment functional</td>
+</tr>
+<tr>
+<td>Preventive Maintenance</td>
+<td>Planned work before failure</td>
+</tr>
+<tr>
+<td>Corrective Maintenance</td>
+<td>Repair after failure</td>
+</tr>
+<tr>
+<td>O&amp;M</td>
+<td>Operations and maintenance</td>
+</tr>
+<tr>
+<td>Commissioning</td>
+<td>Testing and activating installed infrastructure</td>
+</tr>
+<tr>
+<td>Revenue Management</td>
+<td>Tracking/collecting charging income</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-07">
+        <summary><span class="chev"></span><h2>Level 07</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPO</td>
+<td>Charge Point Operator</td>
+</tr>
+<tr>
+<td>Charging Network</td>
+<td>Collection of charging assets operated as one system</td>
+</tr>
+<tr>
+<td>Deployment</td>
+<td>Bringing charging infrastructure into operation</td>
+</tr>
+<tr>
+<td>Operations</td>
+<td>Running chargers day to day</td>
+</tr>
+<tr>
+<td>Uptime</td>
+<td>How often infrastructure is available and working</td>
+</tr>
+<tr>
+<td>Tariff</td>
+<td>Price charged for charging</td>
+</tr>
+<tr>
+<td>Tariff Management</td>
+<td>Setting/administering charging prices</td>
+</tr>
+<tr>
+<td>Charging Session</td>
+<td>One charging transaction/event</td>
+</tr>
+<tr>
+<td>Payment Collection</td>
+<td>Receiving customer payment</td>
+</tr>
+<tr>
+<td>Site-Host Management</td>
+<td>Managing property relationships</td>
+</tr>
+<tr>
+<td>Customer Support</td>
+<td>Helping charging users</td>
+</tr>
+<tr>
+<td>Asset Ownership</td>
+<td>Who owns physical infrastructure</td>
+</tr>
+<tr>
+<td>CPO-Owned Asset</td>
+<td>Charger owned by CPO</td>
+</tr>
+<tr>
+<td>Property-Owner-Owned</td>
+<td>Site owner owns charging asset</td>
+</tr>
+<tr>
+<td>Revenue Share</td>
+<td>Parties split charging revenue</td>
+</tr>
+<tr>
+<td>Lease</td>
+<td>Paid right to use site/asset</td>
+</tr>
+<tr>
+<td>Franchise</td>
+<td>Independent operator uses network model/brand</td>
+</tr>
+<tr>
+<td>Managed Service</td>
+<td>Operator runs infrastructure for asset owner</td>
+</tr>
+<tr>
+<td>Capex</td>
+<td>Upfront investment in infrastructure</td>
+</tr>
+<tr>
+<td>Electricity Cost</td>
+<td>Cost of energy supplied</td>
+</tr>
+<tr>
+<td>Rent</td>
+<td>Fixed site cost</td>
+</tr>
+<tr>
+<td>Site Revenue Share</td>
+<td>Portion of revenue paid to host</td>
+</tr>
+<tr>
+<td>O&amp;M</td>
+<td>Operations and maintenance</td>
+</tr>
+<tr>
+<td>Software Cost</td>
+<td>Cost of charging-management technology</td>
+</tr>
+<tr>
+<td>Payment Charges</td>
+<td>Cost of processing customer transactions</td>
+</tr>
+<tr>
+<td>Revenue/kWh</td>
+<td>Charging income per unit of energy sold</td>
+</tr>
+<tr>
+<td>Utilisation</td>
+<td>How much the charger is used</td>
+</tr>
+<tr>
+<td>Payback Period</td>
+<td>Time needed to recover investment</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-08">
+        <summary><span class="chev"></span><h2>Level 08</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Utilisation</td>
+<td>How much the charger is actually used</td>
+</tr>
+<tr>
+<td>Utilisation %</td>
+<td>Used capacity/time as % of availability</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>One charging event</td>
+</tr>
+<tr>
+<td>Sessions/Day</td>
+<td>Number of daily charging events</td>
+</tr>
+<tr>
+<td>Average kWh/Session</td>
+<td>Typical energy delivered per session</td>
+</tr>
+<tr>
+<td>kWh Delivered</td>
+<td>Total energy sold through charging</td>
+</tr>
+<tr>
+<td>Tariff</td>
+<td>Customer charging price</td>
+</tr>
+<tr>
+<td>Revenue/kWh</td>
+<td>Revenue generated per energy unit</td>
+</tr>
+<tr>
+<td>Charging Revenue</td>
+<td>Total charging income</td>
+</tr>
+<tr>
+<td>Revenue/Charger</td>
+<td>Revenue productivity of an asset</td>
+</tr>
+<tr>
+<td>Electricity Cost/kWh</td>
+<td>Operator&#39;s energy input cost</td>
+</tr>
+<tr>
+<td>Site Rent</td>
+<td>Fixed property cost</td>
+</tr>
+<tr>
+<td>Revenue Share</td>
+<td>Portion of revenue paid to partner/site</td>
+</tr>
+<tr>
+<td>Operating Cost</td>
+<td>Recurring cost of running infrastructure</td>
+</tr>
+<tr>
+<td>Charger Capex</td>
+<td>Upfront charger/infrastructure investment</td>
+</tr>
+<tr>
+<td>Gross Contribution</td>
+<td>Revenue less direct variable costs</td>
+</tr>
+<tr>
+<td>Payback Period</td>
+<td>Time needed to recover investment</td>
+</tr>
+<tr>
+<td>ROI</td>
+<td>Return relative to capital invested</td>
+</tr>
+<tr>
+<td>Throughput</td>
+<td>Amount of charging activity processed</td>
+</tr>
+<tr>
+<td>Idle Capacity</td>
+<td>Available but unused charging capacity</td>
+</tr>
+<tr>
+<td>Fixed Cost</td>
+<td>Cost that does not closely vary with usage</td>
+</tr>
+<tr>
+<td>Variable Cost</td>
+<td>Cost that rises with charging activity</td>
+</tr>
+<tr>
+<td>Utilisation Risk</td>
+<td>Risk demand is lower than expected</td>
+</tr>
+<tr>
+<td>Captive/Contracted Demand</td>
+<td>Known demand from a defined user/fleet base</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-09">
+        <summary><span class="chev"></span><h2>Level 09</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CMS</td>
+<td>Charging Management System</td>
+</tr>
+<tr>
+<td>CPMS</td>
+<td>Charge Point Management System</td>
+</tr>
+<tr>
+<td>Charger Management</td>
+<td>Monitoring/configuring chargers</td>
+</tr>
+<tr>
+<td>Session Management</td>
+<td>Managing charging-event lifecycle</td>
+</tr>
+<tr>
+<td>Remote Command</td>
+<td>Backend instruction sent to charger</td>
+</tr>
+<tr>
+<td>Operator Dashboard</td>
+<td>Interface used by CPO staff</td>
+</tr>
+<tr>
+<td>Network Monitoring</td>
+<td>Observing charger/network status</td>
+</tr>
+<tr>
+<td>Remote Diagnostics</td>
+<td>Diagnosing faults through remote data</td>
+</tr>
+<tr>
+<td>Fault/Error</td>
+<td>Abnormal equipment condition</td>
+</tr>
+<tr>
+<td>Alert</td>
+<td>Automated operational notification</td>
+</tr>
+<tr>
+<td>Driver App</td>
+<td>Customer charging interface</td>
+</tr>
+<tr>
+<td>Charger Discovery</td>
+<td>Finding charging locations</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Whether charging point is usable</td>
+</tr>
+<tr>
+<td>Session Start/Stop</td>
+<td>Digitally controlling charging event</td>
+</tr>
+<tr>
+<td>Charging Status</td>
+<td>Live charging-session information</td>
+</tr>
+<tr>
+<td>Charging History</td>
+<td>Record of past sessions</td>
+</tr>
+<tr>
+<td>Payment System</td>
+<td>Processes charging payments</td>
+</tr>
+<tr>
+<td>Billing</td>
+<td>Calculates amount owed</td>
+</tr>
+<tr>
+<td>Transaction</td>
+<td>Recorded financial exchange</td>
+</tr>
+<tr>
+<td>Payment Gateway</td>
+<td>Service processing digital payments</td>
+</tr>
+<tr>
+<td>Fleet Dashboard</td>
+<td>Interface for managing fleet charging</td>
+</tr>
+<tr>
+<td>Fleet Account</td>
+<td>Centrally managed commercial user group</td>
+</tr>
+<tr>
+<td>Fleet Billing</td>
+<td>Aggregated charging-cost management</td>
+</tr>
+<tr>
+<td>Tariff Management</td>
+<td>Configuring charging prices</td>
+</tr>
+<tr>
+<td>Dynamic Tariff</td>
+<td>Price changing under defined conditions</td>
+</tr>
+<tr>
+<td>Energy Management</td>
+<td>Controlling charging energy use</td>
+</tr>
+<tr>
+<td>Load Management</td>
+<td>Keeping total electrical demand controlled</td>
+</tr>
+<tr>
+<td>Load Balancing</td>
+<td>Sharing available power among chargers</td>
+</tr>
+<tr>
+<td>Smart Charging</td>
+<td>Software-controlled charging timing/power</td>
+</tr>
+<tr>
+<td>Analytics</td>
+<td>Analysis of network/charging data</td>
+</tr>
+<tr>
+<td>KPI</td>
+<td>Key Performance Indicator</td>
+</tr>
+<tr>
+<td>Reporting</td>
+<td>Structured presentation of performance data</td>
+</tr>
+<tr>
+<td>White Label</td>
+<td>Service presented under another brand</td>
+</tr>
+</tbody></table></div>
+<hr>
+</div>
+      </details>
+      <details class="sec" id="level-10">
+        <summary><span class="chev"></span><h2>Level 10</h2></summary>
+        <div class="secbody prose"><div class="tablewrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Essential Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Protocol</td>
+<td>Rules governing system communication</td>
+</tr>
+<tr>
+<td>API</td>
+<td>Interface allowing software systems to exchange data/functions</td>
+</tr>
+<tr>
+<td>Endpoint</td>
+<td>Specific API function/resource</td>
+</tr>
+<tr>
+<td>Request</td>
+<td>Message asking system for data/action</td>
+</tr>
+<tr>
+<td>Response</td>
+<td>System&#39;s answer</td>
+</tr>
+<tr>
+<td>Authentication</td>
+<td>Verify identity</td>
+</tr>
+<tr>
+<td>Authorization</td>
+<td>Verify permission</td>
+</tr>
+<tr>
+<td>OCPP</td>
+<td>Open Charge Point Protocol</td>
+</tr>
+<tr>
+<td>CSMS</td>
+<td>Charging Station Management System</td>
+</tr>
+<tr>
+<td>Vendor Lock-In</td>
+<td>Dependency making provider switching difficult</td>
+</tr>
+<tr>
+<td>CPO</td>
+<td>Operator of charging infrastructure</td>
+</tr>
+<tr>
+<td>eMSP/MSP</td>
+<td>Service provider connecting EV users to charging</td>
+</tr>
+<tr>
+<td>OCPI</td>
+<td>Open Charge Point Interface</td>
+</tr>
+<tr>
+<td>Roaming</td>
+<td>Using another operator&#39;s charging infrastructure through service relationship</td>
+</tr>
+<tr>
+<td>Roaming Hub</td>
+<td>Intermediary connecting multiple charging participants</td>
+</tr>
+<tr>
+<td>Charger Discovery</td>
+<td>Sharing/finding charger locations</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Current charger usability/status</td>
+</tr>
+<tr>
+<td>Tariff Information</td>
+<td>Charging-price information</td>
+</tr>
+<tr>
+<td>Remote Start/Stop</td>
+<td>External command to control session</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>Active/completed charging event information</td>
+</tr>
+<tr>
+<td>CDR</td>
+<td>Charge Detail Record</td>
+</tr>
+<tr>
+<td>Settlement</td>
+<td>Commercial reconciliation between parties</td>
+</tr>
+<tr>
+<td>API Integration</td>
+<td>Connecting software systems programmatically</td>
+</tr>
+<tr>
+<td>Account Integration</td>
+<td>Linking customer identities/services</td>
+</tr>
+<tr>
+<td>Aggregation</td>
+<td>Combining multiple charging networks into one service layer</td>
+</tr>
+<tr>
+<td>Abstraction Layer</td>
+<td>Hides multiple underlying systems behind one interface</td>
+</tr>
+</tbody></table></div>
+</div>
+      </details>
+    </div>
+  </main>
+</div>
+<script>
+(function(){
+  var page = document.querySelector('.page'); if(!page) return;
+  function all(){ return page.querySelectorAll('details.sec'); }
+  var ex = document.getElementById('expandAll'), co = document.getElementById('collapseAll');
+  if(ex) ex.onclick = function(){ all().forEach(function(d){ d.open = true; }); };
+  if(co) co.onclick = function(){ all().forEach(function(d){ d.open = false; }); };
+  // a link to a collapsed section should open it
+  function openHash(){
+    var h = location.hash.slice(1); if(!h) return;
+    var el = document.getElementById(h); if(!el) return;
+    if(el.tagName === 'DETAILS') el.open = true;
+    var p = el.closest && el.closest('details'); while(p){ p.open = true; p = p.parentElement.closest('details'); }
+    el.scrollIntoView();
+  }
+  window.addEventListener('hashchange', openHash); openHash();
+  // never print a collapsed section
+  var pre = [];
+  window.addEventListener('beforeprint', function(){
+    pre = []; all().forEach(function(d){ pre.push(d.open); d.open = true; });
+  });
+  window.addEventListener('afterprint', function(){
+    all().forEach(function(d,i){ if(pre.length) d.open = pre[i]; });
+  });
+})();</script>
+</body>
+</html>
